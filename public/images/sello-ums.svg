@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="goldGlow" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#D4AF37" flood-opacity="0.38"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#00F0FF" flood-opacity="0.18"/>
+    </filter>
+    <linearGradient id="goldStroke" x1="96" y1="78" x2="416" y2="434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2D675"/>
+      <stop offset="0.48" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#8C6B1F"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#goldGlow)">
+    <circle cx="256" cy="256" r="216" fill="#050505" fill-opacity="0.72" stroke="url(#goldStroke)" stroke-width="12"/>
+    <circle cx="256" cy="256" r="180" stroke="#00F0FF" stroke-opacity="0.42" stroke-width="3"/>
+    <circle cx="256" cy="256" r="146" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="2"/>
+
+    <path d="M256 54V112" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+    <path d="M256 400V458" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+    <path d="M54 256H112" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+    <path d="M400 256H458" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+
+    <path d="M158 186L256 130L354 186V326L256 382L158 326V186Z" stroke="#D4AF37" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M184 204L256 163L328 204V308L256 349L184 308V204Z" stroke="#00F0FF" stroke-opacity="0.46" stroke-width="3" stroke-linejoin="round"/>
+
+    <text x="256" y="252" text-anchor="middle" fill="#D4AF37" font-family="Oswald, Impact, sans-serif" font-size="100" font-weight="700" letter-spacing="8">UMS</text>
+    <text x="256" y="308" text-anchor="middle" fill="#F2F2F2" font-family="JetBrains Mono, monospace" font-size="22" letter-spacing="7">AUTOR</text>
+
+    <path d="M166 372C208 397 304 397 346 372" stroke="#00F0FF" stroke-opacity="0.56" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

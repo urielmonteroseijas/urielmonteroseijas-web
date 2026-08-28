@@ -2,6 +2,7 @@ import { ReactNode, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Coffee, Instagram, Mail, Map, Twitter, X, Youtube } from 'lucide-react';
 import SiteMapModal from './SiteMapModal';
+import PendingModal, { PendingModalConfig } from './PendingModal';
 
 export interface PageIndicatorItem {
   id: string | number;
@@ -191,6 +192,34 @@ export default function PageIndicatorNav({
 }: PageIndicatorNavProps) {
   const [siteMapOpen, setSiteMapOpen] = useState(false);
   const [utilityModal, setUtilityModal] = useState<UtilityModal>(null);
+  const [pendingModal, setPendingModal] = useState<PendingModalConfig | null>(null);
+
+  const handlePending = (type: 'email' | 'twitter' | 'youtube') => {
+    const configMap: Record<string, PendingModalConfig> = {
+      email: {
+        title: 'Contacto en Preparación',
+        eyebrow: 'Canal directo',
+        badge: 'Próximamente',
+        description:
+          'El formulario y canal oficial de contacto por correo electrónico está siendo configurado. Estará disponible en breve.',
+      },
+      twitter: {
+        title: 'Perfil X / Twitter en Preparación',
+        eyebrow: 'Redes Sociales',
+        badge: 'Próximamente',
+        description:
+          'La cuenta oficial en X / Twitter se publicará coincidiendo con los nuevos lanzamientos y noticias del autor.',
+      },
+      youtube: {
+        title: 'Canal de YouTube en Preparación',
+        eyebrow: 'Multimedia',
+        badge: 'Próximamente',
+        description:
+          'El canal de vídeos, booktrailers y contenidos transmedia del universo Boke Noir está en producción.',
+      },
+    };
+    setPendingModal(configMap[type]);
+  };
 
   return (
     <>
@@ -240,43 +269,49 @@ export default function PageIndicatorNav({
             </div>
           </nav>
           <div className="flex items-center justify-end gap-3">
-            <a
-              href="mailto:contacto@urielmonteroseijas.com"
+            <button
+              type="button"
+              onClick={() => handlePending('email')}
               className="grid h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold"
               aria-label="Email"
-              title="Email"
+              title="Contacto"
             >
               <Mail size={18} />
-            </a>
+            </button>
             <a
-              href="#"
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="grid h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold"
               aria-label="Instagram"
               title="Instagram"
             >
               <Instagram size={18} />
             </a>
-            <a
-              href="#"
+            <button
+              type="button"
+              onClick={() => handlePending('twitter')}
               className="hidden h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold sm:grid"
-              aria-label="Twitter"
-              title="Twitter"
+              aria-label="Twitter / X"
+              title="Twitter / X"
             >
               <Twitter size={18} />
-            </a>
-            <a
-              href="#"
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePending('youtube')}
               className="hidden h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold sm:grid"
               aria-label="YouTube"
               title="YouTube"
             >
               <Youtube size={18} />
-            </a>
+            </button>
           </div>
         </div>
       </div>
       <SiteMapModal open={siteMapOpen} onClose={() => setSiteMapOpen(false)} />
       <FooterUtilityModal type={utilityModal} onClose={() => setUtilityModal(null)} />
+      <PendingModal config={pendingModal} onClose={() => setPendingModal(null)} />
     </>
   );
 }

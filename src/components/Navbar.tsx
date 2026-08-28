@@ -2,11 +2,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import ManifestoModal from './ManifestoModal';
+import PendingModal, { PendingModalConfig } from './PendingModal';
 
 export default function Navbar() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [manifestoOpen, setManifestoOpen] = useState(false);
+  const [pendingModal, setPendingModal] = useState<PendingModalConfig | null>(null);
 
   const links = [
     { to: '/autor', label: 'Autor' },
@@ -14,6 +16,16 @@ export default function Navbar() {
     { to: '/mapa', label: 'Boke Noir' },
     { to: '/archivo', label: 'Mapa' },
   ];
+
+  const handleOpenContact = () => {
+    setPendingModal({
+      title: 'Contacto en Preparación',
+      eyebrow: 'Canal directo',
+      badge: 'Próximamente',
+      description:
+        'El canal directo de contacto y prensa se encuentra actualmente en configuración. Estará habilitado muy pronto para propuestas editoriales, colaboraciones y lectores.',
+    });
+  };
 
   return (
     <>
@@ -54,12 +66,13 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a
-          href="mailto:contacto@urielmonteroseijas.com"
+        <button
+          type="button"
+          onClick={handleOpenContact}
           className="hidden md:inline-flex btn-cyan text-xs py-2 px-4"
         >
           Contacto
-        </a>
+        </button>
 
         <button className="md:hidden text-text-main" onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -79,19 +92,23 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href="mailto:contacto@urielmonteroseijas.com"
-              className="btn-cyan text-center"
-              onClick={() => setMobileOpen(false)}
+            <button
+              type="button"
+              className="btn-cyan text-center w-full"
+              onClick={() => {
+                setMobileOpen(false);
+                handleOpenContact();
+              }}
             >
               Contacto
-            </a>
+            </button>
           </div>
         </div>
       )}
       </nav>
 
       <ManifestoModal open={manifestoOpen} onClose={() => setManifestoOpen(false)} />
+      <PendingModal config={pendingModal} onClose={() => setPendingModal(null)} />
     </>
   );
 }

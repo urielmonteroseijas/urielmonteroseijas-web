@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ChevronLeft,
   ChevronRight,
   X,
   ArrowRight,
@@ -10,6 +9,7 @@ import {
   Target,
   BookOpen,
   Compass,
+  Award,
 } from 'lucide-react';
 import EditorialHeader from '../components/EditorialHeader';
 import SectionDropdownMenu, { DropdownMenuItem } from '../components/SectionDropdownMenu';
@@ -20,6 +20,9 @@ export interface ModalDetail {
   eyebrow: string;
   lead: string;
   paragraphs: string[];
+  image?: string;
+  imageCaption?: string;
+  gallery?: Array<{ src: string; caption: string; tag: string }>;
 }
 
 export interface StageCardItem {
@@ -38,6 +41,8 @@ export interface AutorSlideDef {
   title: string;
   desc: string;
   note: string;
+  bgImage?: string;
+  teaserImage?: string;
   layout: 'four-cols' | 'three-cols' | 'two-cols';
   cards: StageCardItem[];
 }
@@ -67,14 +72,41 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     ],
   },
   'modal-autor-material': {
-    title: 'BIO, FOTOS Y NOTAS DE TALLER',
-    badge: '03. REGISTRO',
-    eyebrow: 'Dossier de Autor',
-    lead: 'Documentación gráfica, cuaderno de bitácora y la trastienda del oficio literario.',
+    title: 'BIO, FOTOS Y MITOLOGÍA NOIR',
+    badge: '03. REGISTRO OFICIAL',
+    eyebrow: 'Evidencias Documentadas',
+    lead: 'Documentación gráfica de rigor dudoso y la trastienda sin censura del autor.',
     paragraphs: [
-      'Lejos de las biografías acartonadas de solapa, aquí se documenta el proceso creativo real: descartes, localizaciones en la Costa del Sol y notas de investigación policial.',
-      'El archivo visual de mis novelas recoge la estética noir mediterránea: luz cegadora, asfalto recalentado y contrastes lumínicos duros.',
-      'Un dossier en continua ampliación para lectores curiosos y profesionales de la industria.',
+      'Lejos de las biografías acartonadas de solapa que juran que el escritor vivió en una cabaña talando pinos con las manos, aquí se expone el proceso creativo real: galardones recibidos con atuendo playero, huellas plasmadas en hormigón fresco ante el entusiasmo de la brigada municipal y portadas de prensa internacional donde la investigación noir exigió sacrificios de vestuario.',
+      'El archivo gráfico recoge la esencia de la Costa del Sol: un sol que ciega, sonrisas que cuestan dinero y la sospecha permanente de que quien se toma demasiado en serio es el primer sospechoso de la trama.',
+      'A continuación se desclasifican cinco documentos visuales de probada autenticidad (ante notario de conveniencia):',
+    ],
+    gallery: [
+      {
+        src: '/images/autor-fama/nobel-camisa-flores.jpg',
+        tag: 'PREMIO NOBEL DE LITERATURA',
+        caption: 'Defendiendo el canon en camisa hawaiana ante el estupor del comité sueco en Estocolmo.',
+      },
+      {
+        src: '/images/autor-fama/cemento-paseo-fama.jpg',
+        tag: 'PASEO DE LA FAMA · MÁLAGA',
+        caption: 'Inmortalizando la huella en hormigón fresco mientras los operarios agradecen efusivamente la interrupción.',
+      },
+      {
+        src: '/images/autor-fama/playboy-mansion.jpg',
+        tag: 'PRENSA INTERNACIONAL',
+        caption: '«Midnight in the Mansion»: Cuando la documentación sobre tramas criminales de alta cuna requiere trabajo de campo.',
+      },
+      {
+        src: '/images/autor-fama/gintonic-yate.jpg',
+        tag: 'AGUAS JURISDICCIONALES',
+        caption: 'Inspección ocular de presuntos delitos fiscales a bordo con gintonic reglamentario.',
+      },
+      {
+        src: '/images/autor-fama/nobel-academica.jpg',
+        tag: 'AUDIENCIA REAL',
+        caption: 'La solemne entrega de la medalla de oro mientras los barones nórdicos asimilan la estética mediterránea.',
+      },
     ],
   },
   'modal-autor-contacto': {
@@ -193,18 +225,73 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
       'La ficción expandida es la frontera natural de la literatura de suspense.',
     ],
   },
+  // Parada 05: Honores & Mitos
+  'modal-honores-nobel': {
+    title: 'PREMIO NOBEL DE LITERATURA',
+    badge: 'ESTOCOLMO · DISTINCIÓN MÁXIMA',
+    eyebrow: 'Academia Sueca Desbordada',
+    lead: 'Protocolo formal escandinavo dinamitado por una camisa hawaiana y rigor narrativo.',
+    paragraphs: [
+      'La Academia Sueca insistió en el frac y la corbata blanca de piqué. Se negoció una solución de compromiso: la medalla de Alfred Nobel en una mano y flores tropicales en el pecho.',
+      'El jurado alabó «la implacable disección del crimen a plena luz del día en la costa andaluza», mientras los barones nórdicos del fondo contenían el pánico ante el desenfado mediterráneo.',
+      'Un galardón recibido con la solemnidad justa que exige alguien que sabe que en la Costa del Sol nadie sale completamente limpio.',
+    ],
+    image: '/images/autor-fama/nobel-camisa-flores.jpg',
+    imageCaption: 'Estocolmo: El comité sueco asimilando el nuevo código de vestimenta del canon noir.',
+  },
+  'modal-honores-fama': {
+    title: 'PASEO DE LA FAMA EN CEMENTO',
+    badge: 'MÁLAGA · OBRA CIVIL',
+    eyebrow: 'Inmortalidad Sobre Asfalto',
+    lead: 'Hormigón fresco, sol abrasador y dos operarios al borde de la rebelión armada.',
+    paragraphs: [
+      'Poner las manos en el cemento de la acera mientras fragua es un derecho adquirido tras escribir cuatro novelas sobre gente que preferiría enterrar sus huellas.',
+      'La brigada municipal de obras aportó el coro dramático adecuado con improperios en andaluz cerrado y paletas en alto. El resultado: firma indeleble que el paso de turistas jamás borrará.',
+      'La consagración urbana del autor en su hábitat natural: entre el polvo de la calle y las miradas atónitas de los transeúntes.',
+    ],
+    image: '/images/autor-fama/cemento-paseo-fama.jpg',
+    imageCaption: 'Málaga capital: Firma y huellas en hormigón ante el fervor sindical de la cuadrilla.',
+  },
+  'modal-honores-playboy': {
+    title: 'PORTADA EN PRENSA EXTRANJERA',
+    badge: 'EDICIÓN ESPECIAL · MANSIÓN',
+    eyebrow: 'Prensa de Rigor Periodístico',
+    lead: 'Bata de terciopelo, copa en mano y el sacrificio de documentar los excesos de la jet set.',
+    paragraphs: [
+      'Investigar el blanqueo de capitales y las fiestas privadas en las urbanizaciones más exclusivas de la costa requiere mimetizarse con el entorno. A veces, la bata de seda y la pipa humeante son una exigencia del guion.',
+      'La portada de Playboy homenajeó el tono satírico y canalla del universo Boke Noir: humo, copas talladas y una estética setentera donde las apariencias engañan tanto como el detective.',
+      'Cero complejos: la literatura de género también se defiende desde los reservados más caros de la Costa del Sol.',
+    ],
+    image: '/images/autor-fama/playboy-mansion.jpg',
+    imageCaption: '«Midnight in the Mansion»: Documentación inmersiva para los próximos capítulos.',
+  },
+  'modal-honores-yate': {
+    title: 'GINTONIC EN AGUAS INTERNACIONALES',
+    badge: 'ALTA MAR · COSTA DEL SOL',
+    eyebrow: 'Inspección de Sociedades Pantalla',
+    lead: 'Brindis con vistas a la costa mientras se revisan los contratos de testaferros suizos.',
+    paragraphs: [
+      'Para escribir sobre narcotráfico, evasión fiscal y yates fondeados frente a Puerto Banús es imprescindible conocer la temperatura exacta de la tónica y el balance de la ginebra.',
+      'Una travesía al atardecer para recordar que el sol del Mediterráneo oculta más secretos de los que cualquier tribunal de cuentas podrá auditar jamás.',
+      'La vida del escritor a tiempo completo según los folletos de lujo que nadie se atreve a desmentir.',
+    ],
+    image: '/images/autor-fama/gintonic-yate.jpg',
+    imageCaption: 'A bordo: Comprobando si el horizonte encaja con las descripciones de la novela.',
+  },
 };
 
 export const AUTOR_SLIDES: AutorSlideDef[] = [
   {
     id: 'autor',
-    index: '01 / 04',
+    index: '01 / 05',
     menuTitle: 'EL AUTOR',
     navSubtitle: 'Escritor y guionista',
     separatorLabel: 'ESCRITOR Y GUIONISTA',
     title: 'URIEL MONTERO SEIJAS',
     desc: 'Autor de novelas negras, historias de misterio y proyectos narrativos con tendencia a complicarse la vida más de lo estrictamente razonable.',
     note: 'La bio breve para quien quiere saber quién firma antes de entrar en el callejón.',
+    bgImage: '/images/boke-noir-hero.png',
+    teaserImage: '/images/char-protagonist.jpg',
     layout: 'four-cols',
     cards: [
       {
@@ -220,9 +307,9 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
         modalId: 'modal-autor-formatos',
       },
       {
-        tag: '03. MATERIAL',
-        title: 'BIO, FOTOS Y NOTAS',
-        desc: 'Documentación de autor y cuaderno de bitácora.',
+        tag: '03. REGISTRO',
+        title: 'BIO & MITOLOGÍA NOIR',
+        desc: 'Evidencias fotográficas desclasificadas del autor.',
         modalId: 'modal-autor-material',
       },
       {
@@ -235,13 +322,15 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
   },
   {
     id: 'oficio',
-    index: '02 / 04',
+    index: '02 / 05',
     menuTitle: 'OFICIO',
     navSubtitle: 'Método y mala sombra',
     separatorLabel: 'MÉTODO Y MALA SOMBRA',
     title: 'ESCRIBIR PROBLEMAS',
     desc: 'Personajes con pasado, decisiones incómodas, humor seco y tramas donde nadie sale completamente limpio. Ese es el territorio.',
     note: 'La historia empieza cuando alguien toma una mala decisión y cree que podrá esconderla.',
+    bgImage: '/images/reglas-noche.jpg',
+    teaserImage: '/images/char-femme.jpg',
     layout: 'three-cols',
     cards: [
       {
@@ -266,13 +355,15 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
   },
   {
     id: 'boke',
-    index: '03 / 04',
+    index: '03 / 05',
     menuTitle: 'BOKE NOIR',
     navSubtitle: 'Crimen a sol y sombra',
     separatorLabel: 'CRIMEN A SOL Y SOMBRA',
     title: 'NOIR MEDITERRÁNEO',
     desc: 'Boke Noir mira la Costa del Sol desde el lado menos turístico: corrupción, deseo, dinero, familias rotas y sonrisas demasiado caras.',
     note: 'Un universo para novelas, fichas, mapas, empresas ficticias y futuras piezas transmedia.',
+    bgImage: '/images/sota-corazones.jpg',
+    teaserImage: '/images/char-cop.jpg',
     layout: 'three-cols',
     cards: [
       {
@@ -297,13 +388,15 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
   },
   {
     id: 'intereses',
-    index: '04 / 04',
+    index: '04 / 05',
     menuTitle: 'INTERESES',
     navSubtitle: 'Lo que alimenta la máquina',
     separatorLabel: 'LO QUE ALIMENTA LA MÁQUINA',
     title: 'FICCIÓN EXPANDIDA',
     desc: 'Novelas, guion, lectura visual, IA aplicada a procesos creativos y formatos que permitan entrar en una historia por más de una puerta.',
     note: 'No todo tiene que ser blog. Algunas ideas piden mapa, dossier, escena o archivo.',
+    bgImage: '/images/pequena-fenicia.jpg',
+    teaserImage: '/images/autor-fama/nobel-camisa-flores.jpg',
     layout: 'three-cols',
     cards: [
       {
@@ -323,6 +416,45 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
         title: 'WORLDBUILDING',
         desc: 'Historias ramificadas en documentos, mapas e interfaces web.',
         modalId: 'modal-intereses-worldbuilding',
+      },
+    ],
+  },
+  {
+    id: 'honores',
+    index: '05 / 05',
+    menuTitle: 'HONORES & MITOS',
+    navSubtitle: 'Premios y hemeroteca verídica',
+    separatorLabel: 'EVIDENCIAS DOCUMENTADAS DE RIGOR DUDOSO',
+    title: 'DISTINCIONES NOTABLES',
+    desc: 'Hemeroteca visual y archivo de honores recibidos ante el asombro de comités internacionales, cuadrillas de obra y la jet set mediterránea.',
+    note: 'Todo estrictamente riguroso, ante notario de conveniencia y con coartada verificada.',
+    bgImage: '/images/autor-fama/nobel-academica.jpg',
+    teaserImage: '/images/autor.png',
+    layout: 'four-cols',
+    cards: [
+      {
+        tag: '01. ESTOCOLMO',
+        title: 'PREMIO NOBEL',
+        desc: 'La Academia Sueca asimilando la camisa de flores.',
+        modalId: 'modal-honores-nobel',
+      },
+      {
+        tag: '02. MÁLAGA',
+        title: 'PASEO DE LA FAMA',
+        desc: 'Huellas en cemento fresco ante la cuadrilla de obras.',
+        modalId: 'modal-honores-fama',
+      },
+      {
+        tag: '03. PRENSA',
+        title: 'PORTADA PLAYBOY',
+        desc: 'Investigación noir de paisano en bata de terciopelo.',
+        modalId: 'modal-honores-playboy',
+      },
+      {
+        tag: '04. ALTA MAR',
+        title: 'GINTONIC EN YATE',
+        desc: 'Inspección ocular de presuntos delitos fiscales.',
+        modalId: 'modal-honores-yate',
       },
     ],
   },
@@ -353,6 +485,12 @@ const AUTOR_DROPDOWN_ITEMS: DropdownMenuItem[] = [
     title: 'INTERESES',
     subtitle: 'Lo que alimenta la máquina',
   },
+  {
+    id: 'honores',
+    icon: <Award size={18} />,
+    title: 'HONORES & MITOS',
+    subtitle: 'Premios y hemeroteca verídica',
+  },
 ];
 
 const renderBicolorHeadline = (title: string): React.ReactNode => {
@@ -361,6 +499,7 @@ const renderBicolorHeadline = (title: string): React.ReactNode => {
     'ESCRIBIR PROBLEMAS': ['ESCRIBIR', 'PROBLEMAS'],
     'NOIR MEDITERRÁNEO': ['NOIR', 'MEDITERRÁNEO'],
     'FICCIÓN EXPANDIDA': ['FICCIÓN', 'EXPANDIDA'],
+    'DISTINCIONES NOTABLES': ['DISTINCIONES', 'NOTABLES'],
   };
   if (customMap[title]) {
     const [goldPart, whitePart] = customMap[title];
@@ -425,6 +564,28 @@ export default function Autor() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_25%_25%,_rgba(0,229,255,0.06)_0%,_transparent_55%)] z-0 pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_75%_75%,_rgba(212,175,55,0.05)_0%,_transparent_50%)] z-0 pointer-events-none" />
       <div className="fixed inset-0 film-grain opacity-25 z-0 pointer-events-none" />
+
+      {/* Fondo cinematográfico de la diapositiva actual con fundido suave y máscara lateral */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentData.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.35 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6 }}
+          className="fixed inset-0 w-full h-full z-0 pointer-events-none"
+        >
+          <img
+            src={currentData.bgImage || '/images/boke-noir-hero.png'}
+            alt=""
+            className="w-full h-full object-cover object-right md:object-[80%_center]"
+            style={{
+              maskImage: 'linear-gradient(to left, black 25%, transparent 85%)',
+              WebkitMaskImage: 'linear-gradient(to left, black 25%, transparent 85%)',
+            }}
+          />
+        </motion.div>
+      </AnimatePresence>
 
       {/* =====================================================================
           BARRA SEPARADORA ENTRE CABECERA Y ÁREA DE CONTENIDO
@@ -530,41 +691,50 @@ export default function Autor() {
           </section>
 
           {/* -----------------------------------------------------------------
-              3. CÁPSULA DE IDENTIDAD FIJA: FRANJA DERECHA (.right-rail - 240px)
-              Avatar circular (80px), nombre, extracto y botón [VER BOKE NOIR →]
+              3. PANEL LATERAL DERECHO: Previsualización de la siguiente sección (Canon Universo)
               ----------------------------------------------------------------- */}
           <aside className="right-rail w-full max-w-[240px] flex flex-col justify-start z-20 ml-auto">
-            <article className="group rounded-xl border border-cyan/35 bg-[#0a0a0c]/85 backdrop-blur-xl p-4 shadow-[0_0_30px_rgba(0,229,255,0.1)] hover:border-cyan hover:shadow-[0_0_20px_rgba(0,229,255,0.35)] transition-all transform hover:-translate-y-0.5 relative text-center flex flex-col items-center">
-              <div className="relative mb-3">
-                <div className="w-20 h-20 rounded-full border-2 border-cyan shadow-[0_0_18px_rgba(0,229,255,0.5)] group-hover:shadow-[0_0_24px_rgba(0,229,255,0.8)] overflow-hidden bg-black/80 p-0.5 transition-shadow">
-                  <img
-                    src="/images/autor.png"
-                    alt="Uriel Montero Seijas"
-                    className="w-full h-full object-cover object-top filter grayscale contrast-125"
-                  />
-                </div>
-                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-cyan border-2 border-[#0a0a0c] shadow-[0_0_8px_rgba(0,229,255,1)] group-hover:shadow-[0_0_12px_rgba(0,229,255,1)] transition-shadow" />
-              </div>
-
-              <h2 className="font-display text-sm uppercase tracking-widest text-gold font-bold">
-                URIEL MONTERO SEIJAS
-              </h2>
-              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-cyan/90 mt-0.5 font-semibold">
-                ESCRITOR & GUIONISTA
-              </p>
-
-              <p className="text-xs text-[#8b949e] leading-relaxed mt-2.5 font-serif italic text-center">
-                “{currentData.note}”
-              </p>
-
-              <Link
-                to="/mapa"
-                className="mt-3.5 w-full py-2 px-3 rounded border border-gold/40 bg-gold/5 text-gold hover:border-gold hover:bg-gold/15 hover:shadow-[0_0_15px_rgba(212,175,55,0.35)] font-heading text-[11px] uppercase tracking-wider font-semibold transition-all inline-flex items-center justify-center gap-1.5 group"
+            <AnimatePresence mode="wait">
+              <motion.button
+                key={nextSlideData.id}
+                type="button"
+                onClick={nextPage}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                aria-label={`Ir a la siguiente sección: ${nextSlideData.menuTitle}`}
+                className="group w-full text-left rounded-xl border border-cyan/35 bg-[#0a0a0c]/85 backdrop-blur-xl p-3 shadow-[0_0_30px_rgba(0,229,255,0.1)] hover:border-cyan hover:shadow-[0_0_20px_rgba(0,229,255,0.35)] transition-all transform hover:-translate-y-0.5"
               >
-                <span>VER BOKE NOIR</span>
-                <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            </article>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gold font-bold">
+                    SIGUIENTE · {nextSlideData.index}
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan/40 group-hover:bg-cyan group-hover:shadow-[0_0_6px_#00e5ff] transition-all" />
+                </div>
+                <div className="relative w-full h-[110px] overflow-hidden rounded-lg border border-cyan/25 bg-black">
+                  <img
+                    src={nextSlideData.teaserImage || nextSlideData.bgImage || '/images/boke-noir-hero.png'}
+                    alt=""
+                    className="w-full h-full object-cover opacity-60 brightness-90 contrast-125 transition-opacity group-hover:opacity-80"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/95 via-[#0a0a0c]/30 to-transparent" />
+                </div>
+                <h4 className="font-heading text-sm uppercase tracking-wide text-white group-hover:text-cyan font-bold mt-2.5 transition-colors">
+                  {nextSlideData.menuTitle}
+                </h4>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-cyan/80 mt-0.5">
+                  {nextSlideData.navSubtitle}
+                </p>
+                <p className="font-body text-[11px] text-[#8b949e] group-hover:text-[#e6edf3]/90 mt-1.5 line-clamp-3 leading-snug transition-colors">
+                  {nextSlideData.desc}
+                </p>
+                <div className="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-cyan/70 group-hover:text-cyan">
+                  <span>Ir a {nextSlideData.menuTitle}</span>
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </div>
+              </motion.button>
+            </AnimatePresence>
           </aside>
 
         </div>
@@ -585,9 +755,8 @@ export default function Autor() {
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 text-[#8b949e] hover:text-cyan hover:border-cyan hover:shadow-[0_0_16px_rgba(0,229,255,0.4)] transition-all"
             aria-label={`Sección previa: ${prevSlideData.title}`}
           >
-            <ChevronLeft size={16} className="text-cyan transition-transform group-hover/prev:-translate-x-0.5" />
             <span className="font-mono text-xs uppercase tracking-wider font-bold">
-              ‹ ANTERIOR
+              ANTERIOR
             </span>
           </button>
 
@@ -762,6 +931,22 @@ export default function Autor() {
 
               {/* Cuerpo con scroll independiente */}
               <div className="mt-5 space-y-4 overflow-y-auto pr-3 font-body text-sm sm:text-base leading-relaxed text-[#e6edf3]/90 selection:bg-cyan selection:text-black">
+                {/* Imagen destacada si el modal la incluye */}
+                {activeModalData.image && (
+                  <div className="relative rounded-xl overflow-hidden border border-cyan/40 bg-black/60 shadow-[0_0_25px_rgba(0,229,255,0.2)]">
+                    <img
+                      src={activeModalData.image}
+                      alt={activeModalData.title}
+                      className="w-full max-h-[340px] object-cover object-center"
+                    />
+                    {activeModalData.imageCaption && (
+                      <div className="p-2.5 bg-[#0a0a0c]/90 border-t border-white/10 font-mono text-[11px] text-cyan/90 text-center">
+                        {activeModalData.imageCaption}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <blockquote className="border-l-2 border-cyan pl-4 py-1 text-base sm:text-lg italic font-serif text-white/95 bg-cyan/[0.03] rounded-r">
                   “{activeModalData.lead}”
                 </blockquote>
@@ -770,6 +955,40 @@ export default function Autor() {
                     {para}
                   </p>
                 ))}
+
+                {/* Galería visual interactiva para Bio & Material */}
+                {activeModalData.gallery && activeModalData.gallery.length > 0 && (
+                  <div className="pt-4 border-t border-white/10 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-gold font-bold">
+                        // EXPEDIENTES VISUALES DESCLASIFICADOS
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {activeModalData.gallery.map((item, gIdx) => (
+                        <div
+                          key={gIdx}
+                          className="group relative rounded-xl border border-white/10 hover:border-cyan bg-[#050507] overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,229,255,0.25)] flex flex-col justify-between"
+                        >
+                          <div className="relative h-44 sm:h-48 overflow-hidden bg-black">
+                            <img
+                              src={item.src}
+                              alt={item.tag}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-80" />
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded font-mono text-[9px] uppercase tracking-wider font-bold bg-black/80 text-gold border border-gold/40">
+                              {item.tag}
+                            </span>
+                          </div>
+                          <p className="p-2.5 text-xs text-zinc-300 font-body leading-snug">
+                            {item.caption}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Pie del modal */}

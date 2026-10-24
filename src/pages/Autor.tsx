@@ -77,7 +77,7 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     eyebrow: 'Evidencias Documentadas',
     lead: 'Documentación gráfica de rigor dudoso y la trastienda sin censura del autor.',
     paragraphs: [
-      'Lejos de las biografías acartonadas de solapa que juran que el escritor vivió en una cabaña talando pinos con las manos, aquí se expone el proceso creativo real: estatuillas del Oscar arrebatadas a Steven Spielberg en forcejeo limpio, rodajes de James Cameron en el planeta Andasulía mediando entre Boke\'ron City y Mi\'harma City con la blanquiazul del Málaga C.F., galardones de la Academia Sueca recibidos con atuendo playero, huellas plasmadas en hormigón fresco ante el estupor de la brigada municipal y portadas de prensa internacional donde la investigación noir exigió sacrificios de vestuario.',
+      'Lejos de las biografías acartonadas de solapa que juran que el escritor vivió en una cabaña talando pinos con las manos, aquí se expone el proceso creativo real: estatuillas del Oscar arrebatadas a Steven Spielberg en forcejeo limpio, rodajes de James Cameron en el planeta Andasulía encarnando a Los Na\'bo (sin pantalones y con la elástica del Málaga C.F.), el gran derbi galáctico entre Los Boke\'rone y Los Musho Beti\'eh, galardones de la Academia Sueca recibidos con atuendo playero, huellas plasmadas en hormigón fresco ante el estupor de la brigada municipal y portadas de prensa internacional donde la investigación noir exigió sacrificios de vestuario.',
       'El archivo gráfico recoge la esencia de la Costa del Sol: un sol que ciega, sonrisas que cuestan dinero y la sospecha permanente de que quien se toma demasiado en serio es el primer sospechoso de la trama.',
       'A continuación se desclasifican los documentos visuales de probada autenticidad (ante notario de conveniencia):',
     ],
@@ -88,9 +88,14 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
         caption: 'Disputa técnica con Steven Spielberg: la estatuilla de Mejor Director defendida en camisa hawaiana ante la atónita mirada de la Academia.',
       },
       {
-        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
-        tag: 'AVARATAR · PLANETA ANDASULÍA',
-        caption: 'El spinoff de James Cameron: Uri\'el mediando en el conflicto entre Boke\'ron y Mi\'harma City sobre acantilados flotantes.',
+        src: '/images/autor-fama/derbi-bokeron-betis.jpg',
+        tag: 'DERBI DE ANDASULÍA · LA ROSALEDA',
+        caption: 'El gran derbi intergaláctico: Los Boke\'rone blanquiazules frente a Los Musho Beti\'eh verdiblancos a balón cuántico sobre montañas flotantes.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-malaga-cf.jpg',
+        tag: 'LOS NA\'BO · SIN PANTALONES',
+        caption: 'Fisiología autóctona de Los Na\'bo: sin pantalones de cintura para abajo, con la elástica oficial de Los Boke\'rone y cola polivalente.',
       },
       {
         src: '/images/autor-fama/avaratar-infiltrado-picha.jpg',
@@ -98,9 +103,9 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
         caption: 'Calibración de expresiones en Andasulía: Cínico, Modo Mi\'arma (Odio) e Infiltrado, con chaleco de flores y cola bífida fosforescente.',
       },
       {
-        src: '/images/autor-fama/avaratar-malaga-cf.jpg',
-        tag: 'MÁLAGA C.F. · LA ROSALEDA',
-        caption: 'Fichaje galáctico de Uri\'el defendiendo el pabellón de Boke\'ron City frente a Mi\'harma City con la elástica blanquiazul oficial.',
+        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
+        tag: 'AVARATAR · PLANETA ANDASULÍA',
+        caption: 'El spinoff de James Cameron: Uri\'el mediando en el conflicto entre Boke\'ron y Mi\'harma City sobre acantilados flotantes.',
       },
       {
         src: '/images/autor-fama/nobel-camisa-flores.jpg',
@@ -265,37 +270,42 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     imageCaption: 'Dolby Theatre (Los Ángeles): El forcejeo técnico definitivo ante la mirada atónita del auditorio.',
   },
   'modal-honores-avaratar': {
-    title: 'AVARATAR: GUERRA ENTRE BOKE\'RON Y MI\'HARMA',
+    title: 'AVARATAR: LOS NA\'BO Y EL DERBI DE ANDASULÍA',
     badge: 'PLANETA ANDASULÍA · BLOCKBUSTER',
-    eyebrow: 'El Spin-off de James Cameron',
-    lead: '«Uri\'el, el infiltrado Na\'vi en el planeta Andasulía que medió en el conflicto intergaláctico entre Boke\'ron y Mi\'harma City con chaleco playero y la camiseta del Málaga.»',
+    eyebrow: 'El Gran Clásico: Boke\'rone vs Musho Beti\'eh',
+    lead: '«Los Na\'bo, especie autóctona de Andasulía que prescinde de pantalones porque la cola hace todas las funciones biológicas, dirimiendo la paz galáctica a golpe de balón cuántico.»',
     paragraphs: [
-      'En las profundidades cósmicas del planeta Andasulía —bautizado en célebre homenaje al mítico guiñol de Manolo Chaves en Canal Plus—, la paz galáctica pendía de un hilo finísimo: la rivalidad ancestral entre las dos grandes metrópolis flotantes, Boke\'ron City y Mi\'harma City.',
-      'Cuando James Cameron intentó imponer su visión hegemónica, el autor intervino encarnando al legendario Uri\'el: un Na\'vi de piel violeta y porte de Torremolinos, pertrechado con chaleco playero de combate y cola bífida fosforescente. Capaz de neutralizar cualquier emboscada alternando en milésimas de segundo entre el porte cínico, el implacable "Modo Mi\'arma (Odio)" y la infiltración costera más descarada.',
-      'El clímax bélico se resolvió en el estadio de La Rosaleda interplanetaria, donde el fichaje galáctico de Uri\'el con la elástica blanquiazul del Málaga C.F. selló el armisticio definitivo entre Boke\'ron y Mi\'harma City, convirtiendo la taquilla de los cines Albéniz en leyenda cósmica.',
+      'En las profundidades cósmicas del planeta Andasulía —bautizado en célebre homenaje al mítico muñeco de Manolo Chaves en Canal Plus— habita la singular raza de Los Na\'bo. A diferencia de los remilgados Na\'vi de James Cameron, los Na\'bo van completamente al aire de cintura para abajo: carecen de órganos genitales visibles, delegando todas las funciones biológicas, motrices y reproductivas en una cola prensil y fosforescente de polivalencia asombrosa.',
+      'De cintura para arriba, en cambio, la etiqueta es sagrada: camisas hawaianas con solera, reliquias de Iron Maiden o las sagradas elásticas de fútbol regional que vertebran la tensión entre las dos superpotencias enfrentadas, Boke\'ron City y Mi\'harma City.',
+      'El clímax dramático de la saga no fue una batalla con arcos, sino el Gran Derbi de Andasulía disputado en La Rosaleda intergaláctica: Los Boke\'rone blanquiazules frente a Los Musho Beti\'eh verdiblancos. Con el balón cuántico en juego y los acantilados flotantes de testigo, Uri\'el desplegó su regate cínico para firmar el armisticio diplomático más celebrado del cuadrante sur.',
     ],
-    image: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
-    imageCaption: 'Cartel internacional de "Avaratar: Planeta Andasulía": Uri\'el y la resistencia entre montañas flotantes sobre la costa de Boke\'ron.',
+    image: '/images/autor-fama/derbi-bokeron-betis.jpg',
+    imageCaption: 'El Gran Derbi de Andasulía: Uri\'el y Los Boke\'rone burlando la zaga de Los Musho Beti\'eh con balón cuántico ante las montañas flotantes.',
     gallery: [
       {
-        src: '/images/autor-fama/avaratar-infiltrado-picha.jpg',
-        tag: 'FICHA TÉCNICA · URI\'EL INFILTRADO',
-        caption: 'Desglose de laboratorio en Andasulía: Cola bífida fosforescente y las tres expresiones canónicas: Cínico, Modo Mi\'arma (Odio) e Infiltrado Pi\'cha.',
+        src: '/images/autor-fama/derbi-bokeron-betis.jpg',
+        tag: 'DERBI DE ANDASULÍA · LA ROSALEDA',
+        caption: 'Choque de titanes entre Los Boke\'rone y Los Musho Beti\'eh: regate eléctrico con balón cuántico y colas incandescentes.',
       },
       {
         src: '/images/autor-fama/avaratar-malaga-cf.jpg',
-        tag: 'MÁLAGA C.F. · LA ROSALEDA',
-        caption: 'Uri\'el luciendo la elástica de Boke\'ron City en La Rosaleda para sellar la paz frente a los enviados de Mi\'harma City.',
+        tag: 'ANATOMÍA NA\'BO · SIN PANTALONES',
+        caption: 'Uri\'el posando con la camiseta oficial blanquiazul de Los Boke\'rone: la cola prensil asumiendo con dignidad todas las funciones corporales.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-infiltrado-picha.jpg',
+        tag: 'FICHA TÉCNICA · URI\'EL INFILTRADO',
+        caption: 'Calibración en Andasulía: chaleco hawaiano, cola bífida y el registro de tres emociones: Cínico, Modo Mi\'arma (Odio) e Infiltrado Pi\'cha.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
+        tag: 'CARTEL OFICIAL · ROMANCE EN BOKE\'RON',
+        caption: 'Uri\'el y su compañera entrelazando colas en señal de alianza ante los acantilados de Boke\'ron City.',
       },
       {
         src: '/images/autor-fama/avaratar-uriel-sheet.jpg',
         tag: 'WĒTĀ FX · MODEL SHEET',
-        caption: 'Estudio de cuatro vistas en los bosques bioluminiscentes de Andasulía para la calibración de sensores de captura en Wētā FX.',
-      },
-      {
-        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
-        tag: 'CARTEL CINEMATOGRÁFICO',
-        caption: 'El póster de taquilla que reventó los cines de Boke\'ron y Mi\'harma City por igual.',
+        caption: 'Estudio anatómico de 4 vistas de Los Na\'bo para la captura de movimiento en los estudios Wētā FX.',
       },
     ],
   },
@@ -555,8 +565,8 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
       },
       {
         tag: '02. ANDASULÍA',
-        title: 'AVARATAR: BOKE\'RON VS MI\'HARMA',
-        desc: 'El spinoff de James Cameron en Andasulía: Uri\'el mediando entre Málaga y Sevilla.',
+        title: 'LOS NA\'BO & EL GRAN DERBI',
+        desc: 'Boke\'rone vs Musho Beti\'eh: Los Na\'bo sin pantalones y balón cuántico.',
         modalId: 'modal-honores-avaratar',
       },
       {

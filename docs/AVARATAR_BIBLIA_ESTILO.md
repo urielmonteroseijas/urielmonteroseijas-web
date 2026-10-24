@@ -19,6 +19,10 @@ Un programa militar espacial en la Tierra busca espías para una misión de infi
 ### 2.1. El Estilo Híbrido Fotorrealista / Animación
 * **Iluminación cinemática**: Contraste alto con paleta noir mediterránea (azul profundo `#0a0a0c`, cian bioluminiscente `#00e5ff`, dorado albero `#d4af37`, púrpura malagueño y verde andaluz).
 * **Tratamiento de personajes**: Anatomía verosímil con pieles texturizadas y poros visibles, pero con deformaciones faciales cómicas sutiles para enfatizar microexpresiones (cínico, enfado andaluz, escepticismo periodístico).
+* **Estética futbolística // El guiño a Oliver y Benji (Captain Tsubasa)**:
+  * Las secuencias de partido homenajean descaradamente el anime clásico: campos de fútbol con horizonte curvado que parece infinito, delanteros que corren durante tres capítulos para llegar al área rival.
+  * Saltos inverosímiles de 15 metros desafiando la gravedad usando la cola como resorte, volteretas acrobáticas en el aire y delanteros subiéndose de pie al travesaño para esquivar las entradas de los defensas.
+  * Tiros con efecto imposible y estela de energía cuántica que deforman el balón luminoso.
 * **El contraste de mundos**:
   * **La Tierra (Acto I)**: Grisácea, saturada de pantallas parpadeantes, burocracia deshumanizada, cabinas de hibernación con olor a cerrado y funcionarios aburridos.
   * **Anda'sulía (Acto II en adelante)**: Exuberante, cálida, acantilados flotantes sobre el Mediterráneo cuántico, chiringuitos de cañaveral luminiscente y estadios abarrotados sin techo.
@@ -32,15 +36,24 @@ La narrativa adopta una estructura fractal: la gran odisea cinematográfica de *
 ```
 TEMPORADA (100 Microepisodios)
 ├── ACTO I:   El Llamado del Sillón (Ep. 01 - 20)      [La Tierra y Pruebas Invertidas]
-├── ACTO II:  El Umbral del Apartheid (Ep. 21 - 40)    [Infiltración en Anda'sulía]
-├── ACTO III: El Tabú del Beso (Ep. 41 - 60)           [Punto Medio y Crisis Moral]
-├── ACTO IV:  La Caldera del Derbi (Ep. 61 - 80)       [Clímax Político-Deportivo]
-└── ACTO V:   El Armisticio de las Colas (Ep. 81 - 100) [Resolución y Nuevo Orden]
+├── ACTO II:  El Umbral del Fútbol (Ep. 21 - 40)       [Infiltración y Alianza con los Pi'shas]
+├── ACTO III: Las Semifinales y el Beso (Ep. 41 - 60)  [Torneo a lo Oliver y Benji + Tabú]
+├── ACTO IV:  La Caldera Previa (Ep. 61 - 80)          [Ruptura con la Tierra y Conspiración]
+└── ACTO V:   La Gran Final y el Armisticio (Ep. 81 - 100) [Boke'ron vs Mi'Harma + Quedarse en Avaratar]
 ```
 
 ---
 
-### 3.1. DESGLOSE DE LOS 5 MACROACTOS (20 CLIPS POR ACTO)
+### 3.1. GEOPOLÍTICA DEL TORNEO DE ANDA'SULÍA
+
+El fútbol es el catalizador indiscutible de toda la acción social, política y romántica:
+* **Los Boke'rones (Morados)** y **Los Pi'shas (Amarillos)**: Aliados naturales. Comparten salitre, guasa, compadreo y una antipatía visceral contra el centralismo administrativo de Mi'Harma Sity.
+* **Mi'Harma Sity (Verdes)**: La capital burocrática, favorecida históricamente por los arbitrajes, los decretos y el reparto de partidas presupuestarias.
+* **Los Malafo'llá (Rojos)**: El equipo impredecible de Sierra Nevada, jugando con cara de pocos amigos y protestando airadamente cada decisión del VAR cuántico.
+
+---
+
+### 3.2. DESGLOSE DE LOS 5 MACROACTOS (20 CLIPS POR ACTO)
 
 #### ACTO I: El Llamado del Sillón // La Tierra (Episodios 01 a 20)
 * **Objetivo dramático**: Establecer el mundo ordinario y el incidente incitador más perezoso de la historia militar.
@@ -50,39 +63,40 @@ TEMPORADA (100 Microepisodios)
   * Uri'el derrota a comandos de élite vegetando en pijama con solvencia sobrehumana.
   * Incidente Incitador (Ep. 20): Uri'el firma el contrato y es sellado en la cápsula *Siesta-Max 9000*.
 
-#### ACTO II: El Umbral del Apartheid // Llegada a Anda'sulía (Episodios 21 a 40)
-* **Objetivo dramático**: Inmersión en el mundo especial y revelación de la doble trinchera.
+#### ACTO II: El Umbral del Fútbol // Llegada a Anda'sulía (Episodios 21 a 40)
+* **Objetivo dramático**: Inmersión en el mundo especial, fichaje deportivo y revelación de la doble trinchera.
 * **Trama**:
-  * Uri'el despierta en un cuerpo Na'bo morado en Boke'ron City: descubre horrorizado que no lleva pantalones y que su cola hace ruidos al caminar.
-  * Introducción al apartheid cromático de Anda'sulía: morados de costa, verdes capitalinos, amarillos gaditanos y rojos granadinos.
-  * El cruce de caminos (Ep. 35-40): En una recepción diplomática en territorio neutral, Uri'el choca con E'va, su expareja en la Tierra, infiltrada como Na'bo verde en Mi'Harma Sity con credencial de prensa.
+  * Uri'el despierta en un cuerpo Na'bo morado en Boke'ron Sity: descubre horrorizado que no lleva pantalones y que su cola hace ruidos al caminar.
+  * Fichaje estrella: Por pura casualidad acrobática, Uri'el es fichado como delantero de Los Boke'rone, sellando una hermandad inmediata con la hinchada de Los Pi'sha de Cádiz.
+  * El cruce de caminos (Ep. 35-40): En la presentación oficial del campeonato, Uri'el choca con E'va, su expareja en la Tierra, infiltrada como Na'bo verde en Mi'Harma Sity con credencial de prensa.
   * Obligados a fingir indiferencia, el protocolo segregacionista les prohíbe respirar el mismo aire.
 
-#### ACTO III: El Tabú del Beso // Punto Medio y Crisis (Episodios 41 a 60)
-* **Objetivo dramático**: Destrucción de las defensas terrestres y colapso de las normas locales.
+#### ACTO III: Las Semifinales & El Tabú del Beso (Episodios 41 a 60)
+* **Objetivo dramático**: El gran despliegue deportivo estilo *Oliver y Benji* y la colisión íntima prohibida.
 * **Trama**:
-  * Uri'el y E'va son forzados a colaborar en una investigación encubierta en un chiringuito flotante abandonado.
-  * La vida comunitaria Na'bo (sin ego, sin acumulación material) desarma su orgullo individualista terrestre.
-  * El Gran Giro (Ep. 50): En mitad de una riña visceral sobre su ruptura en la Tierra, Uri'el calla a E'va con un beso apasionado en la boca.
-  * Pánico moral absoluto en Anda'sulía: para los Na'bo, tocarse los labios es una aberración biológica repulsiva.
-  * Crisis y clandestinidad (Ep. 55-60): La juventud Na'bo prueba el beso a escondidas en callejones; nace una revolución underground mientras las autoridades persiguen a los «frotadores de hocicos».
+  * **Semifinal 1 (Ep. 41-45)**: *Boke'ron Sity vs Malafo'llá Sity*. Partido frenético con delanteros subiéndose al larguero, quejas eternas de los granadinos y gol salvador de Uri'el con la cola en el minuto 95.
+  * **Semifinal 2 (Ep. 46-49)**: *Los Pi'sha vs Mi'Harma Sity*. Duelo cargado de guasa gaditana contra la prepotencia arbitral de la capital. Mi'Harma clasifica a la final por un penalti cuántico muy discutido.
+  * **El Punto Medio (Ep. 50-55)**: A solas tras los partidos, Uri'el y E'va se encuentran en un chiringuito abandonado. En mitad de una agria discusión sobre su pasado en la Tierra, se besan apasionadamente en la boca.
+  * **El Escándalo**: Los Na'bo quedan traumatizados al verlos frotar los orificios con los que comen espetos. Se desata una caza de brujas... mientras la juventud Na'bo empieza a practicar el beso a escondidas en callejones clandestinos.
 
-#### ACTO IV: La Caldera del Derbi // Clímax Político-Deportivo (Episodios 61 a 80)
-* **Objetivo dramático**: Conducción hacia el abismo y confrontación total.
+#### ACTO IV: La Caldera Previa // Conspiración y Boicot Terrestre (Episodios 61 a 80)
+* **Objetivo dramático**: Conducción hacia el abismo, crisis de lealtad y revelación del plan invasor.
 * **Trama**:
-  * El gobierno centralista de Mi'Harma Sity organiza el Gran Derbi en La Rosaleda intergaláctica (Los Boke'rone vs Los Musho Beti'eh) para desviar la atención de los escándalos de corrupción.
-  * Uri'el es alineado como estrella blanquiazul de Los Boke'rone; E'va cubre el palco de prensa para la televisión de Mi'Harma Sity.
-  * Descubren un plan de las corporaciones terrestres para bombardear el estadio con gas sedante y saquear el Unobtainium de los espetos.
-  * Encerrados en sus respectivos papeles, deben elegir entre cumplir sus misiones militares o salvar al pueblo de Anda'sulía.
+  * La previa de la Gran Final entre Boke'ron y Mi'Harma Sity desata una histeria colectiva en todo el país.
+  * E'va, usando su faceta de periodista de investigación, descubre que las corporaciones terrestres planean boicotear la final introduciendo un gas somnífero para saquear los yacimientos de Unobtainium de la costa.
+  * Los mandos militares en la Tierra le ordenan a Uri'el facilitar el sabotaje bajo amenaza de desenchufarlo de la cápsula.
+  * Uri'el rompe con los humanos: prefiere defender su nueva vida Na'bo antes que volver a la mediocridad del sofá terrestre.
+  * Uri'el y E'va deciden jugárselo todo en el partido para salvar a Anda'sulía y exponer la conspiración.
 
-#### ACTO V: El Armisticio de las Colas // Resolución (Episodios 81 a 100)
-* **Objetivo dramático**: Catarsis, clímax de acción y establecimiento del nuevo canon.
+#### ACTO V: La Gran Final, el Armisticio y la Decisión de Quedarse (Episodios 81 a 100)
+* **Objetivo dramático**: Catarsis deportiva total, caída del régimen segregacionista y elección de destino.
 * **Trama**:
-  * Minuto 90 del derbi: empate 3-3 con balón cuántico. Uri'el se detiene en seco frente a la portería contraria.
-  * E'va salta de la cabina de prensa al césped flotante.
-  * Frente a 70.000 Na'bos y millones de espectadores en directo, Uri'el y E'va entrelazan la cola bífida morada con la cola floral verde, sellando un beso en la boca a cámara lenta.
-  * La grada estalla: el derbi se convierte en fiesta de insumisión civil contra las élites. Las cuatro comunidades cromáticas rompen las vallas y se mezclan.
-  * Epílogo (Ep. 98-100): En la Tierra, los generales observan atónitos en los monitores cómo los dos mayores vagos y cínicos de la plantilla han derrocado un régimen alienígena sin disparar un tiro... mientras en Anda'sulía se legaliza el beso y el matrimonio interprovincial.
+  * **La Gran Final**: *Boke'ron Sity vs Mi'Harma Sity* en La Rosaleda intergaláctica ante 70.000 Na'bos. Fútbol extremo a lo *Oliver y Benji*: carreras interminables, disparos con efecto huracanado y defensas voladoras.
+  * Minuto 90 (3-3): Uri'el neutraliza a los saboteadores terrestres con un despeje acrobático usando la cola.
+  * E'va invade el césped con el micrófono de prensa destapando la corrupción de las élites.
+  * En el círculo central, frente a todo el estadio, Uri'el y E'va entrelazan la cola bífida morada con la cola floral verde y se besan en la boca.
+  * La afición estalla: las hinchadas moradas, verdes, amarillas y rojas invaden el campo en una fiesta popular que deroga la ley de segregación interprovincial.
+  * **Desenlace definitivo (Ep. 98-100)**: Con el régimen centralista derrocado y Anda'sulía unida, Uri'el y E'va deciden **cortar para siempre el enlace con la Tierra**, abandonando sus cuerpos humanos para permanecer eternamente en Avaratar como Na'bos libres, enamorados y sin pantalones.
 
 ---
 

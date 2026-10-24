@@ -128,6 +128,28 @@ TIEMPO (0 a 75 Segundos)
 
 ---
 
+### 3.3. DUALIDAD DE PACKAGING Y DISTRIBUCIÓN MODULAR
+
+La gran ventaja técnica de esta arquitectura fractal es que permite dos modelos de explotación audiovisual sin tener que regrabar una sola escena:
+
+```
+MODELO DUAL DE DISTRIBUCIÓN
+├── OPCIÓN A: PÍLDORA VERTICAL (TikTok / Reels / Shorts)
+│   └── 100 clips × 60-75s (20 clips por acto) ─── Dopamina ultra-rápida, retención móvil
+└── OPCIÓN B: MICRODRAMA DE AUTOR (Web / YouTube / Streaming vertical)
+    └── 50 episodios × 120-140s (10 por acto)  ─── Mayor reposo para la retranca y el diálogo
+```
+
+#### El Truco de Guion // La Estructura en Dípticos (A + B)
+Para que el rodaje y el montaje sean compatibles al 100%, los 100 clips de 1 minuto se escriben en **parejas temáticas indisociables**:
+* **Clip Impár (Parte A - 60s)**: Plantea el problema y escala el gag hasta un *mini-cliffhanger*.
+* **Clip Par (Parte B - 60s)**: Resuelve el entuerto anterior con una salida cómica y remata con un *cliffhanger mayor*.
+* **Resultado**:
+  * Para redes sociales se publican como **100 clips independientes**.
+  * Para la plataforma web oficial o YouTube se empaquetan en parejas (Parte A + Parte B con fundido encadenado), generando **50 capítulos redondos de 2 minutos** con ritmo televisivo de comedia de situación.
+
+---
+
 ## 4. FICHAS DE PERSONAJES PRINCIPALES
 
 ### 4.1. URI'EL // EL VAGO SUPREMO

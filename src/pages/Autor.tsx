@@ -275,14 +275,15 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     imageCaption: 'Dolby Theatre (Los Ángeles): El forcejeo técnico definitivo ante la mirada atónita del auditorio.',
   },
   'modal-honores-avaratar': {
-    title: 'AVARATAR: SEGREGACIÓN, AMOR Y EL DERBI DE ANDA\'SULÍA',
-    badge: 'PLANETA AVARATAR · BLOCKBUSTER',
-    eyebrow: 'Boke\'ron vs Mi\'Harma Sity: Tabú Cromático y Revolución',
-    lead: '«Dos humanos desubicados en cuerpos alienígenas que dinamitan el régimen de segregación interprovincial entrelazando sus colas prohibidas en La Rosaleda.»',
+    title: 'AVARATAR: SEGREGACIÓN, BESOS EN LA BOCA Y MICRODRAMA',
+    badge: 'PLANETA AVARATAR · 100 EPISODIOS',
+    eyebrow: 'Boke\'ron vs Mi\'Harma Sity: Tabú Cromático y Formato Vertical',
+    lead: '«Dos humanos desubicados en cuerpos alienígenas que dinamitan el régimen de segregación de Anda\'sulía a golpe de beso terrestre y microdrama serializado.»',
     paragraphs: [
       'En el planeta Avaratar, el país de Anda\'sulía vive sometido a un férreo apartheid cromático donde las comunidades provinciales tienen estrictamente vetada la mezcla: los Boke\'rone (morados de costa), los de Mi\'Harma Sity (verdes capitalinos), los Pi\'cha (amarillos gaditanos) y los Malafo\'llá (rojos granadinos) habitan compartimentos estancos bajo la amenaza de contaminación cultural y deportiva. Aunque la especie Na\'bo conserva una pureza comunitaria ancestral libre del egocentrismo terrestre, las élites políticas y administrativas de Mi\'Harma Sity utilizan este dogma segregacionista y los fanatismos futbolísticos para perpetuar su monopolio centralista sobre los recursos.',
       'En este polvorín aterrizan dos impostores completos: Uri\'el y E\'va. Ninguno de los dos es un Na\'bo real; son agentes humanos encubiertos en cuerpos sintéticos que arrastran el desgaste de una relación sentimental rota en la Tierra por culpa de sus propios egos. Desubicados en una tierra que no entienden, Uri\'el asume la piel morada en Boke\'ron con chaleco playero, mientras E\'va se infiltra con piel verde en los despachos de Mi\'Harma Sity como periodista de investigación. Obligados por el protocolo a ignorarse y guardar las distancias en lados opuestos de la trinchera, la honestidad despojada de artificios de los Na\'bo empieza a demoler sus prejuicios terrestres.',
-      'El conflicto estalla en el Gran Derbi de La Rosaleda intergaláctica: Los Boke\'rone frente a Los Musho Beti\'eh. Lo que debía ser la enésima batalla para reforzar el odio entre morados y verdes se transforma en un acontecimiento histórico. En mitad del césped flotante y a la vista de todo el estadio, Uri\'el y E\'va desafían las leyes de segregación entrelazando la cola bífida morada con la cola floral verde. Un gesto de insumisión que no solo redime su amor frente al cinismo de la Tierra, sino que desata la revolución civil definitiva contra el centralismo de Anda\'sulía.',
+      'El choque cultural adquiere tintes cómicos mayúsculos por la anatomía local: para un Na\'bo, que gestiona toda su vida social y afectiva mediante la cola, besarse en los labios es un acto biológicamente aberrante («¡Qué asco, están frotando los mismos orificios con los que mastican sardinas!»). Cuando Uri\'el y E\'va ceden al impulso humano y se besan en la boca en mitad de una discusión, el pánico moral sacude Anda\'sulía... hasta que los jóvenes Na'bo deciden probarlo a escondidas y descubren que «la guarrería terrestre tiene su puntito», convirtiendo el beso en la mayor moda clandestina del planeta.',
+      'El conflicto culmina en el Gran Derbi de La Rosaleda intergaláctica: Los Boke\'rone frente a Los Musho Beti\'eh. Conscientes de que una superproducción de Hollywood de tres horas es inasumible, el proyecto se concibe en formato de microdrama vertical: 100 capítulos de 90 segundos por temporada, con cliffhangers feroces, sátira política andaluza y la insumisión de dos colas entrelazadas que tumban el régimen centralista pantalla a pantalla.',
     ],
     image: '/images/autor-fama/derbi-bokeron-betis.jpg',
     imageCaption: 'El Gran Derbi de Anda\'sulía: Tensión máxima entre Los Boke\'rone y Los Musho Beti\'eh con balón cuántico sobre el césped flotante.',
@@ -575,8 +576,8 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
       },
       {
         tag: '02. ANDA\'SULÍA',
-        title: 'AVARATAR: EL AMOR PROHIBIDO',
-        desc: 'Apartheid cromático, impostores terrestres y revolución en La Rosaleda.',
+        title: 'AVARATAR: EL MICRODRAMA',
+        desc: 'Tabú de besos en la boca, apartheid cromático y 100 microepisodios.',
         modalId: 'modal-honores-avaratar',
       },
       {

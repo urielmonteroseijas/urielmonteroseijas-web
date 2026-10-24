@@ -1,7 +1,9 @@
-# BIBLIA DE ESTILO Y PRODUCCIÓN // AVARATAR: CRÓNICAS DE ANDA'SULÍA
+# BIBLIA DE ESTILO Y PRODUCCIÓN // AVARATAR: THE ANDASU'LIAN CHRONICLES (VOL. 1)
 
+> **Título Oficial**: *Avaratar: The Andasu'lian Chronicles. Vol. 1*  
 > **Formato**: Microdrama vertical serializado (100 capítulos x 60-90 segundos por temporada).  
-> **Género**: Sátira de ciencia ficción, comedia costumbrista andaluza, romance encubierto.  
+> **Modelo de Franquicia**: *Avaratar* es un planeta colosal. *Anda'sulía* representa únicamente una de sus regiones continentales. El éxito de esta primera entrega asienta las bases para futuras temporadas en otras geografías del planeta (*Vol. 2*, *Vol. 3*).  
+> **Género**: Sátira de ciencia ficción, comedia costumbrista andaluza, romance encubierto, anime deportivo.  
 > **Estilo visual**: Híbrido fotorrealista / animación 3D estilizada (acabado hiperdetallado con iluminación dramática y expresividad caricaturesca, en la línea de *Spider-Verse*, *Love, Death & Robots* y *Arcane*).
 
 ---
@@ -10,7 +12,7 @@
 
 Un programa militar espacial en la Tierra busca espías para una misión de infiltración en el planeta **Avaratar**, dentro del país de **Anda'sulía**. Como el operador humano debe permanecer meses tumbado inmóvil en una cabina sensorial mientras controla a su avatar a millones de años luz, las pruebas de selección no premian a marines hiperactivos, sino al ser más vago, apático y ermitaño de la especie humana.
 
-**Uri'el**, un procrastinador profesional capaz de vegetar 72 horas seguidas en el sofá sin parpadear, es seleccionado con honores. Su misión en el cuerpo de un **Na'bo** morado en la rebelde **Boke'ron City** colisiona cuando descubre que la periodista infiltrada en la capital centralista de **Mi'Harma Sity** es **E'va**, su expareja en la Tierra. Ambos deben ocultar su pasado y desafiar el férreo apartheid cromático de Anda'sulía a golpe de besos prohibidos y fútbol cuántico en el Gran Derbi de La Rosaleda.
+**Uri'el**, un procrastinador profesional capaz de vegetar 72 horas seguidas en el sofá sin parpadear, es seleccionado con honores. Su misión en el cuerpo de un **Na'bo** morado en la rebelde **Boke'ron City** colisiona cuando es capturado en las redes de los verdes al cruzar la frontera —en un claro guiño a *El Planeta de los Simios*—, descubriendo en las mazmorras que la periodista infiltrada en la capital centralista de **Mi'Harma Sity** es **E'va**, su expareja en la Tierra. Ambos deben ocultar su pasado y desafiar el férreo apartheid cromático de Anda'sulía a golpe de besos prohibidos y fútbol acrobático en el Gran Derbi de La Rosaleda.
 
 ---
 
@@ -63,13 +65,14 @@ El fútbol es el catalizador indiscutible de toda la acción social, política y
   * Uri'el derrota a comandos de élite vegetando en pijama con solvencia sobrehumana.
   * Incidente Incitador (Ep. 20): Uri'el firma el contrato y es sellado en la cápsula *Siesta-Max 9000*.
 
-#### ACTO II: El Umbral del Fútbol // Llegada a Anda'sulía (Episodios 21 a 40)
+#### ACTO II: El Umbral del Fútbol & El Planeta de los Simios (Episodios 21 a 40)
 * **Objetivo dramático**: Inmersión en el mundo especial, fichaje deportivo y revelación de la doble trinchera.
 * **Trama**:
   * Uri'el despierta en un cuerpo Na'bo morado en Boke'ron Sity: descubre horrorizado que no lleva pantalones y que su cola hace ruidos al caminar.
-  * Fichaje estrella: Por pura casualidad acrobática, Uri'el es fichado como delantero de Los Boke'rone, sellando una hermandad inmediata con la hinchada de Los Pi'sha de Cádiz.
-  * El cruce de caminos (Ep. 35-40): En la presentación oficial del campeonato, Uri'el choca con E'va, su expareja en la Tierra, infiltrada como Na'bo verde en Mi'Harma Sity con credencial de prensa.
-  * Obligados a fingir indiferencia, el protocolo segregacionista les prohíbe respirar el mismo aire.
+  * Fichaje providencial: Por pura carambola acrobática esquivando carritos de espetos, Uri'el es fichado como delantero de Los Boke'rone, sellando una hermandad inmediata con la hinchada de Los Pi'sha de Cádiz.
+  * **El guiño a El Planeta de los Simios (Ep. 30-35)**: Uri'el se desorienta y cruza la frontera hacia territorio centralista. Una patrulla de Mi'Harmas verdes lo caza con redes como a un salvaje en la maleza. Encarcelado en una jaula de mimbre cuántico, Uri'el ruge la frase canónica de Charlton Heston adaptada: *«¡Quítame tus verdes zarpas de encima, mi'harma asqueroso!»*.
+  * **El reencuentro en las celdas (Ep. 36-40)**: E'va, infiltrada en la corte de Mi'Harma como periodista estrella con credencial, lo descubre en la celda. Desesperada, fuerza el cerrojo pero le espeta furiosa: *«¡Lárgate de aquí ahora mismo! Estoy detrás de una exclusiva interplanetaria y tú solo sabes meter la pata... como siempre en la Tierra»*.
+  * Uri'el escapa por los pelos regresando a la costa con el odio y el deseo renovados. Obligados a fingir indiferencia en público, el protocolo segregacionista les prohíbe respirar el mismo aire.
 
 #### ACTO III: Las Semifinales & El Tabú del Beso (Episodios 41 a 60)
 * **Objetivo dramático**: El gran despliegue deportivo estilo *Oliver y Benji* y la colisión íntima prohibida.

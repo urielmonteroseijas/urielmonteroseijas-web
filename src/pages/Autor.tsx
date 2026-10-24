@@ -275,14 +275,14 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     imageCaption: 'Dolby Theatre (Los Ángeles): El forcejeo técnico definitivo ante la mirada atónita del auditorio.',
   },
   'modal-honores-avaratar': {
-    title: 'AVARATAR: PRUEBAS INVERTIDAS, BESOS Y MICRODRAMA',
-    badge: 'PLANETA AVARATAR · 100 EPISODIOS',
-    eyebrow: 'De la Tierra a Anda\'sulía: El Vago Supremo y la Revolución',
-    lead: '«Dos humanos desubicados en cuerpos alienígenas que dinamitan el régimen de segregación de Anda\'sulía tras pasar las pruebas de selección más perezosas de la historia aeroespacial.»',
+    title: 'THE ANDASU\'LIAN CHRONICLES (VOL. 1)',
+    badge: 'PLANETA AVARATAR · VOL. 1',
+    eyebrow: 'El Planeta de los Simios, Oliver y Benji y 100 Microepisodios',
+    lead: '«Dos humanos desubicados en cuerpos alienígenas que dinamitan el régimen de segregación de Anda\'sulía a golpe de fuga carcelaria, beso terrestre y fútbol acrobático.»',
     paragraphs: [
       'PRÓLOGO EN LA TIERRA // LAS PRUEBAS INVERTIDAS: Antes de saltar al espacio, el programa militar de avaratados requería un perfil insólito. Como el operador humano debe pasar semanas inmóvil en una cabina sensorial mientras su avatar actúa a millones de años luz, las pruebas de la agencia espacial se invirtieron por completo: se descartó a los marines de élite por hiperactivos y se buscó al espécimen más vago, apático y socialmente desconectado de la Tierra. El examen consistía en aguantar tumbado el máximo tiempo posible sin inmutarse ante estímulos externos y acreditar una destreza absoluta para ghostear a familiares y exparejas. Uri\'el fue seleccionado con matrícula de honor por su capacidad para permanecer 72 horas en el sofá sin pestañear.',
-      'LLEGADA A ANDA\'SULÍA // APARTHEID CROMÁTICO: En el planeta Avaratar, el país de Anda\'sulía vive bajo una estricta segregación por colores donde la mezcla está prohibida: los Boke\'rone (morados de costa), los de Mi\'Harma Sity (verdes capitalinos), los Pi\'cha (amarillos gaditanos) y los Malafo\'llá (rojos granadinos). Aunque los Na\'bo conservan una sabiduría tribal colectiva que deja en ridículo el egocentrismo terrestre, las élites centralistas de Mi\'Harma Sity utilizan este dogma y el fútbol para monopolizar las subvenciones.',
-      'DOS IMPOSTORES Y EL TABÚ DEL BESO: Uri\'el asume la piel morada en Boke\'ron con chaleco playero, mientras E\'va —su expareja en la Tierra, que también ha superado las pruebas encubiertas— se infiltra con piel verde en Mi\'Harma Sity con credencial de prensa. Obligados a fingir que no se conocen, la convivencia tribal dinamita sus corazas. El choque cultural estalla cuando, en mitad de una riña, se besan en la boca: para los Na\'bo, cuya vida íntima reside exclusivamente en la cola, besarse en los labios es una porquería indecente («¡Están frotando los agujeros por donde comen espetos!»)... hasta que los jóvenes locales lo prueban a escondidas y descubren que «la guarrería terrestre tiene su puntito».',
+      'LLEGADA Y EL PLANETA DE LOS SIMIOS: En el inmenso planeta Avaratar, la región de Anda\'sulía vive bajo un apartheid cromático estricto: Boke\'rone morados, Mi\'Harmas verdes, Pi\'chas amarillos y Malafo\'llás rojos. Al cruzar la frontera por error, Uri\'el es cazado con redes por los verdes en un homenaje directo a El Planeta de los Simios: enjaulado como un salvaje, ruge la réplica de Charlton Heston («¡Quítame tus verdes zarpas de encima, mi\'harma asqueroso!») hasta que E\'va —infiltrada como periodista estrella— lo rescata enfurecida advirtiéndole que no le arruine su exclusiva interplanetaria.',
+      'DOS IMPOSTORES Y EL TABÚ DEL BESO: Obligados a guardar las apariencias en lados opuestos de la trinchera, la convivencia tribal de Los Na\'bo dinamita sus corazas. El choque cultural estalla cuando, en mitad de una riña, se besan en la boca: para los Na\'bo, cuya vida íntima reside exclusivamente en la cola, besarse en los labios es una porquería indecente («¡Están frotando los agujeros por donde comen espetos!»)... hasta que los jóvenes locales lo prueban a escondidas y descubren que «la guarrería terrestre tiene su puntito».',
       'EL CAMPEONATO A LO OLIVER Y BENJI Y EL MICRODRAMA: El campeonato enfrenta a Boke\'ron Sity contra Malafo\'llá Sity y a Los Pi\'shas contra Mi\'Harma Sity en semifinales épicas a lo Oliver y Benji (carreras infinitas, saltos al larguero y volteretas de 15 metros). La gran final entre Boke\'ron y Mi\'Harma desata la revolución: Uri\'el y E\'va entrelazan sus colas en el centro del campo, derogan la ley de segregación y eligen romper con la Tierra para quedarse en Avaratar para siempre. Todo articulado en 5 macroactos de cine divididos en 100 microepisodios verticales (de 75 segundos, con sus 3 microactos correspondientes).',
     ],
     image: '/images/autor-fama/derbi-bokeron-betis.jpg',
@@ -575,9 +575,9 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
         modalId: 'modal-honores-oscar',
       },
       {
-        tag: '02. ANDA\'SULÍA',
-        title: 'AVARATAR: EL MICRODRAMA',
-        desc: 'Pruebas de selección invertidas, tabú del beso y 100 microepisodios.',
+        tag: '02. ANDASU\'LÍA VOL. 1',
+        title: 'AVARATAR CHRONICLES',
+        desc: 'El Planeta de los Simios, Oliver y Benji y 100 microepisodios.',
         modalId: 'modal-honores-avaratar',
       },
       {

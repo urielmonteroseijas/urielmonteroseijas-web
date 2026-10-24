@@ -275,14 +275,14 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     imageCaption: 'Dolby Theatre (Los Ángeles): El forcejeo técnico definitivo ante la mirada atónita del auditorio.',
   },
   'modal-honores-avaratar': {
-    title: 'AVARATAR: URI\'EL, E\'VA Y EL DERBI DE ANDA\'SULÍA',
+    title: 'AVARATAR: SEGREGACIÓN, AMOR Y EL DERBI DE ANDA\'SULÍA',
     badge: 'PLANETA AVARATAR · BLOCKBUSTER',
-    eyebrow: 'Boke\'ron vs Mi\'Harma Sity: Amor, Fútbol y Sátira Social',
-    lead: '«Dos agentes terrestres infiltrados como Na\'bos que descubren que su amor sólo puede ser libre entre el balón cuántico de Anda\'sulía y la ausencia total de pantalones.»',
+    eyebrow: 'Boke\'ron vs Mi\'Harma Sity: Tabú Cromático y Revolución',
+    lead: '«Dos humanos desubicados en cuerpos alienígenas que dinamitan el régimen de segregación interprovincial entrelazando sus colas prohibidas en La Rosaleda.»',
     paragraphs: [
-      'En el planeta Avaratar, dentro del país de Anda\'sulía, la cultura de Los Na\'bo funciona como un espejo subversivo del individualismo terrestre. Inspirada en la sabiduría colectiva de comunidades ancestrales de África y América, su sociedad prescinde del egocentrismo, la acumulación voraz y la burocracia jerárquica: el clan y el apoyo mutuo prevalecen sobre cualquier vanidad personal. Sin embargo, Anda\'sulía arrastra su propia falla histórica: la fricción constante entre el centralismo institucional de Mi\'Harma Sity —donde se concentran las sedes administrativas y las partidas presupuestarias— y el secular agravio periférico de la rebelde Boke\'ron.',
-      'En este polvorín encubierto aterrizan dos agentes terrestres con demasiado pasado a cuestas: Uri\'el, camuflado en Boke\'ron con chaleco playero de flores y camiseta blanquiazul, y E\'va, una mordaz periodista de investigación que opera en Mi\'Harma Sity con credencial de prensa en la cartuchera y chaleco táctico. Tras romper abruptamente en la Tierra a causa de sus respectivos egos profesionales, ambos se reencuentran en bandos opuestos intentando fingir una gélida indiferencia profesional. Pero en una sociedad Na\'bo que vive en comunidad abierta y sin artificios, las corazas terrestres terminan cayendo por su propio peso.',
-      'La sátira social y deportiva alcanza su clímax en el Gran Derbi de La Rosaleda intergaláctica: Los Boke\'rone frente a Los Musho Beti\'eh. El partido expone con humor canalla cómo el poder instrumentaliza el fútbol y los piques provinciales para anestesiar la protesta contra el centralismo. Sobre el césped flotante, entre quiebros con balón cuántico y la efervescencia de la grada, Uri\'el y E\'va eligen renunciar al cinismo de la Tierra: entrelazando sus colas fosforescentes, sellan un armisticio donde el amor colectivo derrota a la manipulation política.',
+      'En el planeta Avaratar, el país de Anda\'sulía vive sometido a un férreo apartheid cromático donde las comunidades provinciales tienen estrictamente vetada la mezcla: los Boke\'rone (morados de costa), los de Mi\'Harma Sity (verdes capitalinos), los Pi\'cha (amarillos gaditanos) y los Malafo\'llá (rojos granadinos) habitan compartimentos estancos bajo la amenaza de contaminación cultural y deportiva. Aunque la especie Na\'bo conserva una pureza comunitaria ancestral libre del egocentrismo terrestre, las élites políticas y administrativas de Mi\'Harma Sity utilizan este dogma segregacionista y los fanatismos futbolísticos para perpetuar su monopolio centralista sobre los recursos.',
+      'En este polvorín aterrizan dos impostores completos: Uri\'el y E\'va. Ninguno de los dos es un Na\'bo real; son agentes humanos encubiertos en cuerpos sintéticos que arrastran el desgaste de una relación sentimental rota en la Tierra por culpa de sus propios egos. Desubicados en una tierra que no entienden, Uri\'el asume la piel morada en Boke\'ron con chaleco playero, mientras E\'va se infiltra con piel verde en los despachos de Mi\'Harma Sity como periodista de investigación. Obligados por el protocolo a ignorarse y guardar las distancias en lados opuestos de la trinchera, la honestidad despojada de artificios de los Na\'bo empieza a demoler sus prejuicios terrestres.',
+      'El conflicto estalla en el Gran Derbi de La Rosaleda intergaláctica: Los Boke\'rone frente a Los Musho Beti\'eh. Lo que debía ser la enésima batalla para reforzar el odio entre morados y verdes se transforma en un acontecimiento histórico. En mitad del césped flotante y a la vista de todo el estadio, Uri\'el y E\'va desafían las leyes de segregación entrelazando la cola bífida morada con la cola floral verde. Un gesto de insumisión que no solo redime su amor frente al cinismo de la Tierra, sino que desata la revolución civil definitiva contra el centralismo de Anda\'sulía.',
     ],
     image: '/images/autor-fama/derbi-bokeron-betis.jpg',
     imageCaption: 'El Gran Derbi de Anda\'sulía: Tensión máxima entre Los Boke\'rone y Los Musho Beti\'eh con balón cuántico sobre el césped flotante.',
@@ -575,8 +575,8 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
       },
       {
         tag: '02. ANDA\'SULÍA',
-        title: 'AVARATAR: URI\'EL & E\'VA',
-        desc: 'Amor libre entre Boke\'ron y Mi\'Harma Sity, periodismo y el Gran Derbi.',
+        title: 'AVARATAR: EL AMOR PROHIBIDO',
+        desc: 'Apartheid cromático, impostores terrestres y revolución en La Rosaleda.',
         modalId: 'modal-honores-avaratar',
       },
       {

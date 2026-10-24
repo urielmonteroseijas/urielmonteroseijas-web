@@ -77,11 +77,31 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     eyebrow: 'Evidencias Documentadas',
     lead: 'Documentación gráfica de rigor dudoso y la trastienda sin censura del autor.',
     paragraphs: [
-      'Lejos de las biografías acartonadas de solapa que juran que el escritor vivió en una cabaña talando pinos con las manos, aquí se expone el proceso creativo real: galardones recibidos con atuendo playero, huellas plasmadas en hormigón fresco ante el entusiasmo de la brigada municipal y portadas de prensa internacional donde la investigación noir exigió sacrificios de vestuario.',
+      'Lejos de las biografías acartonadas de solapa que juran que el escritor vivió en una cabaña talando pinos con las manos, aquí se expone el proceso creativo real: estatuillas del Oscar arrebatadas a Steven Spielberg en forcejeo limpio, rodajes de James Cameron en Pandora con camiseta del Málaga C.F., galardones de la Academia Sueca recibidos con atuendo playero, huellas plasmadas en hormigón fresco ante el estupor de la brigada municipal y portadas de prensa internacional donde la investigación noir exigió sacrificios de vestuario.',
       'El archivo gráfico recoge la esencia de la Costa del Sol: un sol que ciega, sonrisas que cuestan dinero y la sospecha permanente de que quien se toma demasiado en serio es el primer sospechoso de la trama.',
-      'A continuación se desclasifican cinco documentos visuales de probada autenticidad (ante notario de conveniencia):',
+      'A continuación se desclasifican los documentos visuales de probada autenticidad (ante notario de conveniencia):',
     ],
     gallery: [
+      {
+        src: '/images/autor-fama/oscar-spielberg.jpg',
+        tag: 'PREMIO OSCAR · HOLLYWOOD',
+        caption: 'Disputa técnica con Steven Spielberg: la estatuilla de Mejor Director defendida en camisa hawaiana ante la atónita mirada de la Academia.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
+        tag: 'AVARATAR · BLOCKBUSTER',
+        caption: 'El spinoff malaguita de James Cameron: Uri\'el y el romance pandoriano con colas entrelazadas sobre acantilados flotantes.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-infiltrado-picha.jpg',
+        tag: 'AVARATAR · INFILTRADO PI\'CHA',
+        caption: 'Calibración de expresiones de Uri\'el: Cínico, Modo Mi\'arma (Odio) e Infiltrado, luciendo chaleco de flores y cola bífida fosforescente.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-malaga-cf.jpg',
+        tag: 'MÁLAGA C.F. · LA ROSALEDA',
+        caption: 'Fichaje galáctico de Uri\'el con la camiseta blanquiazul reglamentaria para defender el honor del fútbol interplanetario.',
+      },
       {
         src: '/images/autor-fama/nobel-camisa-flores.jpg',
         tag: 'PREMIO NOBEL DE LITERATURA',
@@ -106,6 +126,11 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
         src: '/images/autor-fama/nobel-academica.jpg',
         tag: 'AUDIENCIA REAL',
         caption: 'La solemne entrega de la medalla de oro mientras los barones nórdicos asimilan la estética mediterránea.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-uriel-sheet.jpg',
+        tag: 'WĒTĀ FX · MODEL SHEET',
+        caption: 'Ficha anatómica de cuatro vistas en los bosques bioluminiscentes para los sensores de captura de movimiento de James Cameron.',
       },
     ],
   },
@@ -226,6 +251,54 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     ],
   },
   // Parada 05: Honores & Mitos
+  'modal-honores-oscar': {
+    title: 'EL OSCAR ARREBATADO A SPIELBERG',
+    badge: 'HOLLYWOOD · ACADEMY AWARDS',
+    eyebrow: 'Tensión en el Dolby Theatre',
+    lead: '«Steven no quería soltar la estatuilla dorada, pero el plano secuencia de la Costa del Sol no admitía discusión técnica.»',
+    paragraphs: [
+      'El cineasta de Cincinnati defendía su candidatura convencional con esmoquin de gala y décadas de prestigio institucional. Sin embargo, cuando la Academia comprendió la trascendencia del noir mediterráneo, el desenlace fue tan inevitable como tenso.',
+      'La instantánea oficial inmortalizó el momento cumbre en que la diplomacia de Los Ángeles cedió el paso a la fuerza física: un forcejeo cuerpo a cuerpo donde Spielberg apretó las mandíbulas mientras comprendía que nadie le discute un encuadre ni una estatuilla a un director malagueño con camisa hawaiana bien planchada.',
+      'El codiciado Oscar a Mejor Director reposa hoy en una repisa de pladur, escoltado por dos latas de refresco y una copia en VHS de Tiburón firmada con recelo.',
+    ],
+    image: '/images/autor-fama/oscar-spielberg.jpg',
+    imageCaption: 'Dolby Theatre (Los Ángeles): El forcejeo técnico definitivo ante la mirada atónita del auditorio.',
+  },
+  'modal-honores-avaratar': {
+    title: 'AVARATAR: PLANETA BOKE\'RON',
+    badge: 'SUPERPRODUCCIÓN · PANDORA',
+    eyebrow: 'El Spin-off de James Cameron',
+    lead: '«Uri\'el, el primer Na\'vi con chaleco playero de flores, cola bífida fosforescente y abono de tribuna en La Rosaleda.»',
+    paragraphs: [
+      'Cuando James Cameron concibió el universo de Pandora, no sospechaba que el yacimiento más valioso de Unobtainium se encontraba bajo los espetos de sardinas de El Palo. Así se fraguó "Avaratar: Planeta Boke\'ron", la superproducción transmedia que combinó tecnología CGI puntera con solera y guasa andaluza.',
+      'El autor asumió el papel estelar de Uri\'el, un Na\'vi violeta infiltrado capaz de transitar en milésimas de segundo entre el porte cínico, el temido "Modo Mi\'arma (Odio)" y la infiltración costera más desvergonzada, entrelazando su cola bífida con la resistencia nativa entre montañas flotantes.',
+      'El clímax de la saga llegó con el fichaje interplanetario del Málaga C.F., consagrando la camiseta blanquiazul como la armadura oficial para defender el canon frente a los colonizadores del espacio.',
+    ],
+    image: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
+    imageCaption: 'Cartel internacional de "Avaratar: Planeta Boke\'ron": Amor, suspense y montañas flotantes sobre la costa malagueña.',
+    gallery: [
+      {
+        src: '/images/autor-fama/avaratar-infiltrado-picha.jpg',
+        tag: 'FICHA TÉCNICA · URI\'EL',
+        caption: 'Desglose de laboratorio: Cola bífida fosforescente y las tres expresiones canónicas: Cínico, Modo Mi\'arma (Odio) e Infiltrado.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-malaga-cf.jpg',
+        tag: 'FICHAJE OFICIAL · MÁLAGA C.F.',
+        caption: 'Uri\'el luciendo la elástica blanquiazul en La Rosaleda antes de disputar los tres puntos galácticos.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-uriel-sheet.jpg',
+        tag: 'MODEL SHEET DE RODAJE',
+        caption: 'Estudio de cuatro vistas en los bosques bioluminiscentes para la calibración de sensores de captura en Wētā FX.',
+      },
+      {
+        src: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
+        tag: 'CARTEL CINEMATOGRÁFICO',
+        caption: 'El póster de taquilla que reventó los cines Albéniz y el Dolby Theatre de Los Ángeles.',
+      },
+    ],
+  },
   'modal-honores-nobel': {
     title: 'PREMIO NOBEL DE LITERATURA',
     badge: 'ESTOCOLMO · DISTINCIÓN MÁXIMA',
@@ -238,6 +311,48 @@ export const MODAL_DATA_AUTOR: Record<string, ModalDetail> = {
     ],
     image: '/images/autor-fama/nobel-camisa-flores.jpg',
     imageCaption: 'Estocolmo: El comité sueco asimilando el nuevo código de vestimenta del canon noir.',
+    gallery: [
+      {
+        src: '/images/autor-fama/nobel-academica.jpg',
+        tag: 'AUDIENCIA REAL',
+        caption: 'La solemne entrega de la medalla de oro mientras los barones nórdicos asimilan la estética mediterránea.',
+      },
+      {
+        src: '/images/autor-fama/nobel-camisa-flores.jpg',
+        tag: 'RUEDA DE PRENSA',
+        caption: 'Defendiendo el canon en camisa de flores ante la perplejidad de los periodistas escandinavos.',
+      },
+    ],
+  },
+  'modal-honores-fama-jetset': {
+    title: 'PASEO DE LA FAMA, PLAYBOY & YATE',
+    badge: 'MÁLAGA & JET SET · EVIDENCIAS',
+    eyebrow: 'Crónica Urbana & Trastienda de Lujo',
+    lead: '«Cemento fresco en la acera, batas de terciopelo en mansiones exclusivas y gintonics de inspección fiscal en alta mar.»',
+    paragraphs: [
+      'El trabajo de campo de un escritor noir no se limita a observar desde la barrera: exige pisar el barro urbano y conocer a fondo los lujos de las tramas de blanqueo que nutren los manuscritos.',
+      'Desde inmortalizar las huellas en hormigón fresco en el Paseo de la Fama de Málaga ante la exasperación de la cuadrilla municipal, hasta posar en portada de Playboy con pipa y bata de seda, el archivo acredita un compromiso documental sin censura.',
+      'La travesía al atardecer frente a Puerto Banús con gintonic reglamentario certifica que el autor audita personalmente el balance de las sociedades pantalla antes de convertirlas en novela.',
+    ],
+    image: '/images/autor-fama/cemento-paseo-fama.jpg',
+    imageCaption: 'Paseo de la Fama de Málaga: Huellas indelebles en hormigón fresco ante el entusiasmo sindical de la brigada de obras.',
+    gallery: [
+      {
+        src: '/images/autor-fama/cemento-paseo-fama.jpg',
+        tag: 'PASEO DE LA FAMA',
+        caption: 'Málaga capital: Firma y huellas en hormigón ante el fervor sindical de la cuadrilla municipal.',
+      },
+      {
+        src: '/images/autor-fama/playboy-mansion.jpg',
+        tag: 'PORTADA PLAYBOY',
+        caption: '«Midnight in the Mansion»: Documentación encubierta de paisano para tramas de alta cuna.',
+      },
+      {
+        src: '/images/autor-fama/gintonic-yate.jpg',
+        tag: 'ALTA MAR',
+        caption: 'Inspección técnica de sociedades pantalla con tónica reglamentaria al atardecer.',
+      },
+    ],
   },
   'modal-honores-fama': {
     title: 'PASEO DE LA FAMA EN CEMENTO',
@@ -426,35 +541,35 @@ export const AUTOR_SLIDES: AutorSlideDef[] = [
     navSubtitle: 'Premios y hemeroteca verídica',
     separatorLabel: 'EVIDENCIAS DOCUMENTADAS DE RIGOR DUDOSO',
     title: 'DISTINCIONES NOTABLES',
-    desc: 'Hemeroteca visual y archivo de honores recibidos ante el asombro de comités internacionales, cuadrillas de obra y la jet set mediterránea.',
+    desc: 'Hemeroteca visual y archivo de honores recibidos ante el asombro de comités internacionales, directores de Hollywood, cuadrillas de obra y la jet set mediterránea.',
     note: 'Todo estrictamente riguroso, ante notario de conveniencia y con coartada verificada.',
-    bgImage: '/images/autor-fama/nobel-academica.jpg',
-    teaserImage: '/images/autor.png',
+    bgImage: '/images/autor-fama/oscar-spielberg.jpg',
+    teaserImage: '/images/autor-fama/avaratar-planeta-bokeron.jpg',
     layout: 'four-cols',
     cards: [
       {
-        tag: '01. ESTOCOLMO',
+        tag: '01. HOLLYWOOD',
+        title: 'EL OSCAR A SPIELBERG',
+        desc: 'Forcejeo técnico con Steven Spielberg en plena gala.',
+        modalId: 'modal-honores-oscar',
+      },
+      {
+        tag: '02. BLOCKBUSTER',
+        title: 'AVARATAR EN PANDORA',
+        desc: 'El spinoff malaguita de James Cameron: Uri\'el y el Málaga CF.',
+        modalId: 'modal-honores-avaratar',
+      },
+      {
+        tag: '03. ESTOCOLMO',
         title: 'PREMIO NOBEL',
         desc: 'La Academia Sueca asimilando la camisa de flores.',
         modalId: 'modal-honores-nobel',
       },
       {
-        tag: '02. MÁLAGA',
-        title: 'PASEO DE LA FAMA',
-        desc: 'Huellas en cemento fresco ante la cuadrilla de obras.',
-        modalId: 'modal-honores-fama',
-      },
-      {
-        tag: '03. PRENSA',
-        title: 'PORTADA PLAYBOY',
-        desc: 'Investigación noir de paisano en bata de terciopelo.',
-        modalId: 'modal-honores-playboy',
-      },
-      {
-        tag: '04. ALTA MAR',
-        title: 'GINTONIC EN YATE',
-        desc: 'Inspección ocular de presuntos delitos fiscales.',
-        modalId: 'modal-honores-yate',
+        tag: '04. HEMEROTECA',
+        title: 'FAMA, PLAYBOY & YATE',
+        desc: 'Huellas en cemento, batas de terciopelo y gintonics en alta mar.',
+        modalId: 'modal-honores-fama-jetset',
       },
     ],
   },

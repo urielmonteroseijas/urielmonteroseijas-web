@@ -1,0 +1,37 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_II.sce_008",
+  "parent_urn": "avaratar.andasulian_vol1.act_II",
+  "level": "SCENE",
+  "clip_number": 40,
+  "title": "La Fuga de las Celdas Mi'Harma y el Beso del Escándalo",
+  "duration_target_sec": 75,
+  "style_id": "style.avaratar_3d",
+  "location_id": "loc.frontera_verja",
+  "entities": [
+    "char.uriel_nabo",
+    "char.eva_nabo",
+    "char.bokeron_preso_01",
+    "char.bokeron_preso_02"
+  ],
+  "dramatic_premise": "E'va abre las jaulas para librarse de Uri'el antes de que arruine su tapadera periodística en Mi'Harma Sity. Con ellos se escapan dos presos Boke'rones veteranos. Al despedirse en la verja fronteriza, Uri'el besa a E'va en los labios y desata el horror biológico de los dos testigos morados.",
+  "beats": [
+    {
+      "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_001",
+      "microact": "1_HOOK",
+      "time_window": "00s-12s",
+      "goal": "Huida a la carrera de las jaulas cuánticas con dos polizones morados pegados a sus talones."
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_002",
+      "microact": "2_ESCALATION",
+      "time_window": "12s-60s",
+      "goal": "Discusión venenosa de expareja en plena persecución hasta alcanzar la verja fronteriza de Boke'ron."
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_003",
+      "microact": "3_CLIFFHANGER",
+      "time_window": "60s-75s",
+      "goal": "El beso impulsivo en la boca y el grito de asco de los dos Boke'rones al ver frotar los morros con una verde."
+    }
+  ]
+}

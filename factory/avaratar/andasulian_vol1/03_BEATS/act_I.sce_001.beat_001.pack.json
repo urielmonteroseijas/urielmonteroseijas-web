@@ -1,0 +1,58 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_001",
+  "parent_scene_urn": "avaratar.andasulian_vol1.act_I.sce_001",
+  "level": "BEAT",
+  "microact": "1_HOOK",
+  "time_window_sec": [0, 12],
+  "duration_sec": 12,
+  "status": "APPROVED",
+  "context_injected": {
+    "style": "style.tierra_hybrid",
+    "location": "loc.tierra_laboratorio",
+    "characters": ["char.uriel_human"]
+  },
+  "builder_payload": {
+    "visual_action": "Primerísimo plano de una taza militar de aluminio estampándose contra un panel holográfico de constantes vitales planas. La cámara hace un whip-pan hacia el interior de la urna de cristal: entre doce marines musculosos convulsionando de claustrofobia en sus cápsulas, Uriel duerme plácidamente despatarrado en un sofá roído con camisa de flores y pantalón de pijama.",
+    "dialogue": [
+      {
+        "speaker": "COMANDANTE TERRESTRE (OFF)",
+        "emotion": "Indignación incrédula, al borde del infarto",
+        "text": "¡¿Me estás diciendo que el candidato número uno para infiltrarse a cuarenta años luz lleva setenta y dos horas roncando en bata sin cambiar de postura?!"
+      }
+    ],
+    "prompts": {
+      "keyframe_initial": "Stylized semi-photorealistic 3D animation hybrid, Arcane meets Fincher sci-fi laboratory aesthetic, close-up of a furious military commander slamming a metal coffee mug on a glowing holographic console showing flat heart-rate telemetry, Behind glass a 40-year-old Spanish man in an open Hawaiian floral shirt and pajama bottoms sleeps peacefully on a worn-out sofa inside a high-tech stasis chamber, 9:16 vertical aspect ratio",
+      "video_motion": "Fast camera whip-pan from the vibrating coffee mug on the hologram through the observation glass, zooming in on the sleeping man scratching his belly without opening his eyes while red military alarms flash around him.",
+      "audio_sfx": "Golpe metálico seco de taza + zumbido de telemetría espacial + ronquido grave y compasado con eco de laboratorio."
+    }
+  },
+  "parallel_reviews": {
+    "REV_01_CANON": {
+      "status": "PASS",
+      "score": 98,
+      "notes": "Respeta la estética híbrida fotorrealista/animación de la Tierra y el vestuario canónico de Uriel humano."
+    },
+    "REV_02_DRAMATURGY": {
+      "status": "PASS",
+      "score": 96,
+      "notes": "Hook inmediato en menos de 3 segundos mediante contraste visual (marines colapsando vs sofá)."
+    },
+    "REV_03_CADENCE": {
+      "status": "PASS",
+      "score": 95,
+      "word_count": 26,
+      "estimated_speech_sec": 8.5,
+      "notes": "Encaja con holgura en la ventana de 12 segundos dejando aire para el golpe de taza y el ronquido final."
+    },
+    "REV_04_ANTISLOP_VFX": {
+      "status": "PASS",
+      "score": 97,
+      "notes": "Cero léxico de IA. Prompt 9:16 limpio con movimiento de cámara único."
+    }
+  },
+  "approver_gate": {
+    "verdict": "APPROVED",
+    "human_intervention_required": false,
+    "timestamp": "2026-10-24T15:15:00+02:00"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_003",
+  "parent_scene_urn": "avaratar.andasulian_vol1.act_II.sce_008",
+  "level": "BEAT",
+  "microact": "3_CLIFFHANGER",
+  "time_window_sec": [60, 75],
+  "duration_sec": 15,
+  "status": "APPROVED",
+  "context_injected": {
+    "style": "style.avaratar_3d",
+    "location": "loc.frontera_verja",
+    "characters": [
+      "char.uriel_nabo",
+      "char.eva_nabo",
+      "char.bokeron_preso_01",
+      "char.bokeron_preso_02"
+    ]
+  },
+  "builder_payload": {
+    "visual_action": "Al cruzar el hueco de la verja fronteriza hacia los acantilados de Boke'ron, E'va empuja a Uri'el para que se marche. Antes de soltarla, Uri'el —actuando por puro reflejo humano— la sujeta por el chaleco de prensa y le planta un beso sonoro en los labios. Detrás de él, los dos presos Boke'rones fugados derrapan en seco: sus ojos amarillos casi se salen de las cuencas y sus colas moradas bífidas se ponen rígidas como pararrayos del espanto.",
+    "dialogue": [
+      {
+        "speaker": "EL BOQUERÓN VIEJO (char.bokeron_preso_01)",
+        "emotion": "Horror biológico absoluto, llevándose las manos a la cabeza",
+        "text": "¡Virgen de la Victoria cuántica! ¡Un beso en los morros, qué asco más grande! ¡¿Pero tú has visto esa marranería, compadre?!"
+      },
+      {
+        "speaker": "EL CHANQUETE CUÁNTICO (char.bokeron_preso_02)",
+        "emotion": "Con arcadas de pura indignación tribal",
+        "text": "¡Frotando los buches de comer espetos... y encima con una Mi'Harma verde de la capital!"
+      }
+    ],
+    "prompts": {
+      "keyframe_initial": "High-end Weta FX 3D cinematic render blended with stylized Pixar expressive animation, at a glowing sci-fi border fence a tall purple-skinned Na'bo alien male in a yellow floral vest (no pants, bifid purple tail) kisses an emerald-green Na'bo alien female journalist in a press vest on the lips, In the foreground two shocked purple Na'bo alien prisoners freeze with wide horrified eyes and rigid tails grabbing their heads in disgust, bioluminescent jungle night, 9:16 vertical aspect ratio",
+      "video_motion": "Quick dramatic zoom from the kiss at the glowing fence to a comic extreme close-up of the two purple alien fugitives gagging in disbelief while their bifid tails tremble like tuning forks.",
+      "audio_sfx": "Sonido de beso sonoro -> frenazo de neumáticos sobre tierra -> acorde estridente de violín psicosis + grito ahogado de gaviota cuántica."
+    }
+  },
+  "parallel_reviews": {
+    "REV_01_CANON": {
+      "status": "PASS",
+      "score": 100,
+      "notes": "Cumple las 4 reglas de oro: anatomía sin pantalones, tabú del beso labial, segregación morado/verde y presencia de los dos presos fugados."
+    },
+    "REV_02_DRAMATURGY": {
+      "status": "PASS",
+      "score": 98,
+      "notes": "Transforma un rescate privado en un conflicto público: ahora hay dos testigos que llevarán el chisme a Boke'ron Sity."
+    },
+    "REV_03_CADENCE": {
+      "status": "PASS",
+      "score": 97,
+      "word_count": 35,
+      "estimated_speech_sec": 11.5,
+      "notes": "El contrapunto entre los dos compadres entra en 11,5 segundos con musicalidad de carnaval y callejón."
+    },
+    "REV_04_ANTISLOP_VFX": {
+      "status": "PASS",
+      "score": 99,
+      "notes": "Diálogo 100 % vernáculo y orgánico. El prompt de imagen detalla colores de piel, ausencia de pantalones y expresión de los testigos en primer término."
+    }
+  },
+  "approver_gate": {
+    "verdict": "APPROVED",
+    "human_intervention_required": false,
+    "timestamp": "2026-10-24T15:15:30+02:00"
+  }
+}

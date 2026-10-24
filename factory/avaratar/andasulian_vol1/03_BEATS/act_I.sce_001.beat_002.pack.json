@@ -1,0 +1,68 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_002",
+  "parent_scene_urn": "avaratar.andasulian_vol1.act_I.sce_001",
+  "level": "BEAT",
+  "microact": "2_ESCALATION",
+  "time_window_sec": [12, 60],
+  "duration_sec": 48,
+  "status": "APPROVED",
+  "context_injected": {
+    "style": "style.tierra_hybrid",
+    "location": "loc.tierra_laboratorio",
+    "characters": ["char.uriel_human"]
+  },
+  "builder_payload": {
+    "visual_action": "Montaje rítmico en pantalla dividida vertical (Split-Screen) de las Pruebas Invertidas: 1) Un marine de élite salta de la cápsula a las dos horas pidiendo hacer flexiones; Uriel ni pestañea cuando le sueltan una sirena antiaérea junto a la oreja. 2) Prueba de sigilo emocional: el teléfono de Uriel proyecta 47 llamadas perdidas de 'EVA (NO COGER)' y un mensaje de Hacienda; sus pulsaciones bajan de 52 a 48 por minuto.",
+    "dialogue": [
+      {
+        "speaker": "CIENTÍFICA JEFE",
+        "emotion": "Fascinación clínica",
+        "text": "Es que el protocolo cambió, mi general. Para manejar un cuerpo Na'bo desde aquí hay que estar semanas hibernado sin mover un dedo. Los atletas se vuelven locos en veinte minutos."
+      },
+      {
+        "speaker": "COMANDANTE TERRESTRE",
+        "emotion": "Perplejo mirando el monitor",
+        "text": "¿Y por qué le acaban de bajar las pulsaciones cuando ha sonado el móvil?"
+      },
+      {
+        "speaker": "CIENTÍFICA JEFE",
+        "emotion": "Admiración científica",
+        "text": "Le hemos lanzado el test supremo de infiltración: cuarenta audios seguidos de su expareja preguntándole dónde está. Ni una gota de sudor. Tiene el sistema nervioso de un ficus. Es una máquina de escaqueo biológico."
+      }
+    ],
+    "prompts": {
+      "keyframe_initial": "Stylized semi-photorealistic 3D animation hybrid, holographic screen floating over a sleeping 40-year-old man in floral shirt showing '47 MISSED CALLS - EVA' in red letters while his biometric heart monitor drops to a calm 48 BPM green line, two scientists watching in awe from control booth, 9:16 vertical aspect ratio",
+      "video_motion": "Dynamic split-screen montage: top half shows red sirens and missed-call holograms flashing frantically; bottom half shows Uriel in slow-motion pulling a blanket over his shoulder with total serenity.",
+      "audio_sfx": "Ráfaga de vibraciones de móvil + alarma submarina amortiguada + pitido relajante de monitor cardíaco."
+    }
+  },
+  "parallel_reviews": {
+    "REV_01_CANON": {
+      "status": "PASS",
+      "score": 99,
+      "notes": "Fidelidad total al gag de las pruebas invertidas y la habilidad para ocultar secretos a parejas."
+    },
+    "REV_02_DRAMATURGY": {
+      "status": "PASS",
+      "score": 95,
+      "notes": "Planta la semilla dramática de Eva sin exposición forzada, integrada en la comedia del test militar."
+    },
+    "REV_03_CADENCE": {
+      "status": "PASS",
+      "score": 96,
+      "word_count": 94,
+      "estimated_speech_sec": 34.0,
+      "notes": "Ritmo ágil de comedia de laboratorio, deja 14 segundos para los gags visuales del montaje."
+    },
+    "REV_04_ANTISLOP_VFX": {
+      "status": "PASS",
+      "score": 96,
+      "notes": "La metáfora 'sistema nervioso de un ficus' aporta voz propia y evita lugares comunes."
+    }
+  },
+  "approver_gate": {
+    "verdict": "APPROVED",
+    "human_intervention_required": false,
+    "timestamp": "2026-10-24T15:15:10+02:00"
+  }
+}

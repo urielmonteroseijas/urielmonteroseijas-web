@@ -1,0 +1,109 @@
+{
+  "urn": "avaratar.andasulian_vol1",
+  "title": "Avaratar: The Andasu'lian Chronicles. Vol. 1",
+  "packaging": {
+    "vertical_clips_count": 100,
+    "clip_duration_sec": 75,
+    "diptych_episodes_count": 50,
+    "microacts_per_clip": 3
+  },
+  "acts": [
+    {
+      "urn": "avaratar.andasulian_vol1.act_I",
+      "title": "ACTO I // La Tierra, las Pruebas Invertidas y el Despertar Morado",
+      "clip_range": "001-020",
+      "status": "IN_PROGRESS",
+      "spec_path": "01_ACTS/act_I.spec.json",
+      "scenes": [
+        {
+          "urn": "avaratar.andasulian_vol1.act_I.sce_001",
+          "title": "El Triunfo de la Horizontalidad (Las Pruebas Invertidas)",
+          "status": "APPROVED",
+          "spec_path": "02_SCENES/act_I.sce_001.spec.json",
+          "beats": [
+            {
+              "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_001",
+              "microact": "1_HOOK",
+              "time_window": "00s-12s",
+              "status": "APPROVED",
+              "pack_path": "03_BEATS/act_I.sce_001.beat_001.pack.json"
+            },
+            {
+              "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_002",
+              "microact": "2_ESCALATION",
+              "time_window": "12s-60s",
+              "status": "APPROVED",
+              "pack_path": "03_BEATS/act_I.sce_001.beat_002.pack.json"
+            },
+            {
+              "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_003",
+              "microact": "3_CLIFFHANGER",
+              "time_window": "60s-75s",
+              "status": "APPROVED",
+              "pack_path": "03_BEATS/act_I.sce_001.beat_003.pack.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_II",
+      "title": "ACTO II // El Umbral del Fútbol, Planeta de los Simios y la Fuga con Testigos",
+      "clip_range": "021-040",
+      "status": "IN_PROGRESS",
+      "spec_path": "01_ACTS/act_II.spec.json",
+      "scenes": [
+        {
+          "urn": "avaratar.andasulian_vol1.act_II.sce_008",
+          "title": "La Fuga de las Celdas Mi'Harma y el Beso del Escándalo",
+          "status": "APPROVED",
+          "spec_path": "02_SCENES/act_II.sce_008.spec.json",
+          "beats": [
+            {
+              "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_001",
+              "microact": "1_HOOK",
+              "time_window": "00s-12s",
+              "status": "SPEC_READY",
+              "pack_path": "03_BEATS/act_II.sce_008.beat_001.pack.json"
+            },
+            {
+              "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_002",
+              "microact": "2_ESCALATION",
+              "time_window": "12s-60s",
+              "status": "SPEC_READY",
+              "pack_path": "03_BEATS/act_II.sce_008.beat_002.pack.json"
+            },
+            {
+              "urn": "avaratar.andasulian_vol1.act_II.sce_008.beat_003",
+              "microact": "3_CLIFFHANGER",
+              "time_window": "60s-75s",
+              "status": "APPROVED",
+              "pack_path": "03_BEATS/act_II.sce_008.beat_003.pack.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_III",
+      "title": "ACTO III // Las Semifinales a lo Oliver y Benji y la Epidemia Clandestina del Beso",
+      "clip_range": "041-060",
+      "status": "PENDING",
+      "scenes": []
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_IV",
+      "title": "ACTO IV // La Caldera Previa, Crisis de Identidad y el Sabotaje Terrestre",
+      "clip_range": "061-080",
+      "status": "PENDING",
+      "scenes": []
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_V",
+      "title": "ACTO V // La Gran Final, Derogación del Apartheid y Desconexión Definitiva",
+      "clip_range": "081-100",
+      "status": "PENDING",
+      "scenes": []
+    }
+  ]
+}

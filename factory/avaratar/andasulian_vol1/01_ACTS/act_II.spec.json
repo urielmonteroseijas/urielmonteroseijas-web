@@ -1,0 +1,20 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_II",
+  "parent_urn": "avaratar.andasulian_vol1",
+  "level": "ACT",
+  "act_number": "II",
+  "title": "El Umbral del Fútbol, El Planeta de los Simios y la Fuga con Testigos",
+  "clip_range": [21, 40],
+  "diptych_range": [11, 20],
+  "dramatic_goal": "Establecer el apartheid cromático de Anda'sulía, el fichaje acrobático de Uri'el por el Boke'ron Sity, su captura al estilo Charlton Heston en territorio Mi'Harma, el rescate por parte de E'va y el beso impulsivo ante los dos presos Boke'rones fugados.",
+  "visual_regime_transition": {
+    "clips_21_to_40": "style.avaratar_3d"
+  },
+  "key_milestones": [
+    "sce_001 (Clip 21): Carambola acrobática esquivando carritos de espetos y fichaje por Los Boke'rone.",
+    "sce_004 (Clip 28): Hermandad en la grada con la hinchada amarilla de Los Pi'sha.",
+    "sce_006 (Clip 33): Captura con redes en territorio Mi'Harma ('¡Quítame tus verdes zarpas de encima, mi'harma asqueroso!').",
+    "sce_007 (Clip 37): Reencuentro con E'va en las jaulas de mimbre cuántico.",
+    "sce_008 (Clip 40): Fuga junto a dos presos Boke'rones y el beso del escándalo en la verja fronteriza."
+  ]
+}

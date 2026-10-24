@@ -1,0 +1,63 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_003",
+  "parent_scene_urn": "avaratar.andasulian_vol1.act_I.sce_001",
+  "level": "BEAT",
+  "microact": "3_CLIFFHANGER",
+  "time_window_sec": [60, 75],
+  "duration_sec": 15,
+  "status": "APPROVED",
+  "context_injected": {
+    "style": "style.tierra_hybrid",
+    "location": "loc.tierra_laboratorio",
+    "characters": ["char.uriel_human", "char.eva_nabo"]
+  },
+  "builder_payload": {
+    "visual_action": "Uriel entreabre un solo ojo cuando le acercan el contrato por la ranura de la cápsula. Firma con el pulgar sin levantar la cabeza de la almohada. En la pantalla del fondo, oculta para él, se ilumina la ficha de 'AGENTE PRE-INFILTRADA EN SECTOR MI'HARMA: EVA'. La cúpula de criogenia se cierra de golpe y lanza el destello azul de salto cuántico.",
+    "dialogue": [
+      {
+        "speaker": "URIEL",
+        "emotion": "Voz pastosa de recién despertado, medio bostezo",
+        "text": "Mientras no haya que madrugar ni cruzarme con mi ex... enchúfame a donde quieras, jefe."
+      },
+      {
+        "speaker": "COMANDANTE TERRESTRE",
+        "emotion": "Sonrisa malévola en penumbra",
+        "text": "Concedido. Destino: Anda'sulía."
+      }
+    ],
+    "prompts": {
+      "keyframe_initial": "Stylized semi-photorealistic 3D animation hybrid, sleepy Spanish man in Hawaiian shirt giving a lazy thumbs-up inside a glowing blue neural stasis pod while in the background a giant monitor displays a green alien female journalist labeled 'AGENT E'VA - ACTIVE', dramatic sci-fi lighting, 9:16 vertical aspect ratio",
+      "video_motion": "The neural pod glass slams shut with heavy hydraulic steam, blue quantum lightning engulfs the lens, hard cut to black on the electrical flash.",
+      "audio_sfx": "Cierre hidráulico pesado + carga de turbina cuántica + corte seco a negro."
+    }
+  },
+  "parallel_reviews": {
+    "REV_01_CANON": {
+      "status": "PASS",
+      "score": 98,
+      "notes": "Conecta el prólogo terrestre con el destino en Anda'sulía y la presencia previa de E'va."
+    },
+    "REV_02_DRAMATURGY": {
+      "status": "PASS",
+      "score": 97,
+      "notes": "Ironía dramática clásica: el espectador ve en el monitor lo que Uriel ignora."
+    },
+    "REV_03_CADENCE": {
+      "status": "PASS",
+      "score": 98,
+      "word_count": 21,
+      "estimated_speech_sec": 7.5,
+      "notes": "Remate seco y contundente para cerrar el segundo 75."
+    },
+    "REV_04_ANTISLOP_VFX": {
+      "status": "PASS",
+      "score": 97,
+      "notes": "Transición visual limpia mediante destello azul para enlazar con el Clip 002."
+    }
+  },
+  "approver_gate": {
+    "verdict": "APPROVED",
+    "human_intervention_required": false,
+    "timestamp": "2026-10-24T15:15:20+02:00"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_I",
+  "parent_urn": "avaratar.andasulian_vol1",
+  "level": "ACT",
+  "act_number": "I",
+  "title": "La Tierra, las Pruebas Invertidas y el Despertar Morado",
+  "clip_range": [1, 20],
+  "diptych_range": [1, 10],
+  "dramatic_goal": "Presentar la sátira de las pruebas espaciales invertidas en la Tierra, coronar a Uriel como el candidato más vago del planeta y lanzarlo sin previo aviso al cuerpo morado y sin pantalones de un Na'bo en Boke'ron Sity.",
+  "visual_regime_transition": {
+    "clips_01_to_10": "style.tierra_hybrid",
+    "clips_11_to_20": "style.avaratar_3d"
+  },
+  "key_milestones": [
+    "sce_001: El fracaso de los astronautas de élite por hiperactivos y el récord de Uriel tumbado 72 horas.",
+    "sce_005: El test del polígrafo del escaqueo (capacidad de ocultar secretos a exparejas).",
+    "sce_010: Conexión neuronal en la cama-cápsula creyendo que es un ensayo remunerado de colchones.",
+    "sce_011: Despertar en Boke'ron Sity: el trauma de no llevar pantalones y descubrir la cola bífida.",
+    "sce_020: Cruce accidental hacia el interior verdiblanco y emboscada de los Mi'Harmas."
+  ]
+}

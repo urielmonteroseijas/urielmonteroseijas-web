@@ -1,0 +1,149 @@
+{
+  "project_id": "avaratar",
+  "project_title": "AVARATAR UNIVERSE",
+  "schema_version": "1.0.0",
+  "global_invariants": [
+    "Los Na'bo NUNCA llevan pantalones ni ropa de cintura para abajo: toda su anatomía social, pudor, afecto y reproducción reside exclusivamente en la cola.",
+    "El color de piel en Anda'sulía determina la comunidad y está sujeto a una ley estricta de segregación cromática interprovincial.",
+    "Para los Na'bo, besarse en la boca es una aberración repulsiva ('frotar los orificios por donde entran los espetos y el gazpacho').",
+    "En la Tierra, las pruebas de selección de avaratados están invertidas: ganan los candidatos más vagos, pasotas y capaces de permanecer inmóviles en una cama-cápsula y ocultar secretos a sus parejas."
+  ],
+  "styles": {
+    "style.tierra_hybrid": {
+      "id": "style.tierra_hybrid",
+      "name": "Tierra // Híbrido Fotorrealista-Animación",
+      "prompt_prefix": "Stylized semi-photorealistic 3D animation hybrid, Arcane and Spider-Verse meets Fincher sci-fi laboratory aesthetic, cinematic volumetric lighting, subtle painterly skin textures, 9:16 vertical aspect ratio",
+      "negative_prompt": "flat 2D cartoon, anime, blurry, deformed hands, watermark, text overlay"
+    },
+    "style.avaratar_3d": {
+      "id": "style.avaratar_3d",
+      "name": "Planeta Avaratar // Bioluminiscencia Mediterránea",
+      "prompt_prefix": "High-end Weta FX 3D cinematic render blended with stylized Pixar/DreamWorks expressive facial animation, bioluminescent pores, floating karst mountains over Mediterranean turquoise sea, warm golden-hour sunlight, 9:16 vertical aspect ratio",
+      "negative_prompt": "pants, trousers, shorts on aliens, dull colors, low poly, watermark"
+    },
+    "style.oliver_benji_fx": {
+      "id": "style.oliver_benji_fx",
+      "name": "Fútbol Épico // Dinámica Captain Tsubasa",
+      "prompt_prefix": "Extreme dynamic sports cinematography inspired by Captain Tsubasa in 3D CGI, curved horizon football pitch, kinetic speed lines, 15-meter acrobatic bicycle kicks, glowing quantum football, dramatic fish-eye lens, 9:16 vertical aspect ratio",
+      "negative_prompt": "static pose, pants on aliens, boring flat camera"
+    }
+  },
+  "factions": {
+    "fac.bokeron": {
+      "id": "fac.bokeron",
+      "name": "Los Boke'rone (Málaga / Boke'ron Sity)",
+      "skin_color": "Morado intenso con puntos bioluminiscentes cian",
+      "jersey": "Camiseta blanquiazul a rayas verticales",
+      "allies": ["fac.pisha"],
+      "rivals": ["fac.miharma", "fac.malafolla"],
+      "cultural_traits": "Hedonistas de acantilado, maestros del espeto cuántico, alérgicos al centralismo."
+    },
+    "fac.miharma": {
+      "id": "fac.miharma",
+      "name": "Los Mi'Harmas (Sevilla / Mi'Harma Sity)",
+      "skin_color": "Verde esmeralda con motas violetas",
+      "jersey": "Camiseta verdiblanca con ribetes dorados",
+      "allies": [],
+      "rivals": ["fac.bokeron", "fac.pisha", "fac.malafolla"],
+      "cultural_traits": "Élite burocrática y centralista de Anda'sulía, solemnes, engominados y guardianes de las leyes de segregación."
+    },
+    "fac.pisha": {
+      "id": "fac.pisha",
+      "name": "Los Pi'sha (Cádiz / Tacita Cuántica)",
+      "skin_color": "Amarillo cadmio luminoso",
+      "jersey": "Camiseta amarilla con cuello azul",
+      "allies": ["fac.bokeron"],
+      "rivals": ["fac.miharma"],
+      "cultural_traits": "Guasa inagotable, maestros del contragolpe verbal y hermanos de sangre de los Boke'rone."
+    },
+    "fac.malafolla": {
+      "id": "fac.malafolla",
+      "name": "Los Malafo'llá (Granada / Sierra Cuántica)",
+      "skin_color": "Rojo carmesí volcánico",
+      "jersey": "Camiseta rojiblanca horizontal",
+      "allies": [],
+      "rivals": ["fac.bokeron", "fac.miharma"],
+      "cultural_traits": "Secos, escépticos crónicos, protestan cada decisión arbitral desde el calentamiento."
+    }
+  },
+  "characters": {
+    "char.uriel_human": {
+      "id": "char.uriel_human",
+      "name": "Uriel (Cuerpo Humano en la Tierra)",
+      "role": "Infiltrado / Campeón Mundial de Apatía y Sofá",
+      "visual_token": "40-year-old Spanish man with messy dark hair, five o'clock shadow, cynical sleepy expression, wearing an open Hawaiian floral shirt over a faded t-shirt and pajama bottoms",
+      "voice_profile": "Voz masculina grave, arrastrada, irónica, acento malagueño relajado",
+      "reference_asset": "/images/autor-fama/oscar-spielberg.jpg"
+    },
+    "char.uriel_nabo": {
+      "id": "char.uriel_nabo",
+      "name": "Uri'el (Avatar Na'bo en Boke'ron)",
+      "role": "Infiltrado en Boke'ron Sity y Delantero Estrella Acrobático",
+      "faction": "fac.bokeron",
+      "visual_token": "Tall purple-skinned Na'bo alien male, bioluminescent cyan freckles, pointed ears, cynical half-smile, wearing EITHER a yellow Hawaiian floral vest OR a blue-and-white striped Boke'ron football jersey on top, NO pants from waist down, long muscular purple tail ending in a sharp bifid spearhead tip",
+      "expressions": ["Cínico", "Modo Mi'arma (Odio)", "Infiltrado"],
+      "voice_profile": "Misma voz de Uriel humano con resonancia alienígena sutil",
+      "reference_asset": "/images/autor-fama/avaratar-infiltrado-picha.jpg"
+    },
+    "char.eva_human": {
+      "id": "char.eva_human",
+      "name": "Eva (Cuerpo Humano en la Tierra)",
+      "role": "Periodista de Investigación / Expareja de Uriel",
+      "visual_token": "Sharp-eyed 35-year-old woman with dark hair in a tactical bun, intense analytical gaze, wearing a press utility jacket, holding a digital recorder",
+      "voice_profile": "Voz femenina incisiva, rápida, elegante, con mordiente sarcástico"
+    },
+    "char.eva_nabo": {
+      "id": "char.eva_nabo",
+      "name": "E'va (Avatar Na'bo en Mi'Harma Sity)",
+      "role": "Periodista Estrella Infiltrada en la capital centralista",
+      "faction": "fac.miharma",
+      "visual_token": "Slender emerald-green-skinned Na'bo alien female, violet bioluminescent speckles on cheekbones, braids with beads, wearing an olive-green multi-pocket press vest with a PRESS badge and leather satchel, NO pants from waist down, long green tail ending in a glowing bioluminescent flower calyx that opens and closes",
+      "expressions": ["Escéptica", "Exclusiva", "Infectada"],
+      "voice_profile": "Voz femenina incisiva, tono de reportera en racha que pierde los papeles cuando aparece Uri'el",
+      "reference_asset": "/images/autor-fama/eva-periodista-infiltrada.jpg"
+    },
+    "char.bokeron_preso_01": {
+      "id": "char.bokeron_preso_01",
+      "name": "El Boquerón Viejo (Compadre 1)",
+      "role": "Preso veterano de Boke'ron fugado con Uri'el",
+      "faction": "fac.bokeron",
+      "visual_token": "Stocky middle-aged purple-skinned Na'bo alien male with a scarred ear, wearing a tattered blue-and-white striped fisherman vest, no pants, bifid purple tail",
+      "voice_profile": "Acento malagueño cerrado de barrio pesquero, escandalizado y exagerado"
+    },
+    "char.bokeron_preso_02": {
+      "id": "char.bokeron_preso_02",
+      "name": "El Chanquete Cuántico (Compadre 2)",
+      "role": "Segundo preso de Boke'ron fugado con Uri'el",
+      "faction": "fac.bokeron",
+      "visual_token": "Thin tall purple-skinned Na'bo alien male with wide expressive yellow eyes, wearing a shell necklace and faded blue vest, no pants, bifid purple tail",
+      "voice_profile": "Voz aguda de comparsa, secunda cada barbaridad de su compadre"
+    }
+  },
+  "locations": {
+    "loc.tierra_laboratorio": {
+      "id": "loc.tierra_laboratorio",
+      "name": "Centro Espacial de Pruebas Invertidas (Tierra)",
+      "style": "style.tierra_hybrid",
+      "visual_token": "High-tech military neural-link laboratory with rows of glowing stasis pods, holographic telemetry screens, and a ridiculous worn-out sofa in the center of the test chamber"
+    },
+    "loc.miharma_celdas": {
+      "id": "loc.miharma_celdas",
+      "name": "Jaulas de Mimbre Cuántico (Territorio Mi'Harma)",
+      "style": "style.avaratar_3d",
+      "visual_token": "Planet of the Apes inspired outdoor prison compound inside giant glowing olive trees, bamboo and quantum-laser cages, green-skinned simian-like Mi'Harma guards patrolling with net-launchers"
+    },
+    "loc.frontera_verja": {
+      "id": "loc.frontera_verja",
+      "name": "Verja Fronteriza del Apartheid Cromático",
+      "style": "style.avaratar_3d",
+      "visual_token": "Glowing neon border checkpoint separating the lush green Mi'Harma interior jungle from the purple bioluminescent coastal cliffs of Boke'ron, warning signs prohibiting inter-color contact"
+    },
+    "loc.estadio_rosaleda": {
+      "id": "loc.estadio_rosaleda",
+      "name": "La Rosaleda Intergaláctica",
+      "style": "style.oliver_benji_fx",
+      "visual_token": "Colossal floating bio-stadium suspended between floating karst cliffs over the ocean, 70,000 cheering purple and green Na'bo fans, glowing holographic pitch lines",
+      "reference_asset": "/images/autor-fama/derbi-bokeron-betis.jpg"
+    }
+  }
+}

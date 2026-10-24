@@ -1,0 +1,32 @@
+{
+  "urn": "avaratar.andasulian_vol1.act_I.sce_001",
+  "parent_urn": "avaratar.andasulian_vol1.act_I",
+  "level": "SCENE",
+  "clip_number": 1,
+  "title": "El Triunfo de la Horizontalidad (Las Pruebas Invertidas)",
+  "duration_target_sec": 75,
+  "style_id": "style.tierra_hybrid",
+  "location_id": "loc.tierra_laboratorio",
+  "entities": ["char.uriel_human"],
+  "dramatic_premise": "Mientras los marines fracasan en las cápsulas de Avaratar por exceso de vitalidad, Uriel pulveriza todos los récords de la agencia espacial simplemente haciendo lo que mejor sabe: no mover un músculo en 72 horas.",
+  "beats": [
+    {
+      "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_001",
+      "microact": "1_HOOK",
+      "time_window": "00s-12s",
+      "goal": "Detener el scroll con la paradoja militar: el mejor soldado intergaláctico lleva tres días en pijama."
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_002",
+      "microact": "2_ESCALATION",
+      "time_window": "12s-60s",
+      "goal": "Mostrar las Pruebas Invertidas: alarmas de incendio, tentaciones y llamadas de su ex que Uriel ignora sin alterar su pulso."
+    },
+    {
+      "urn": "avaratar.andasulian_vol1.act_I.sce_001.beat_003",
+      "microact": "3_CLIFFHANGER",
+      "time_window": "60s-75s",
+      "goal": "Uriel acepta la misión creyendo que va a cobrar por dormir, sin saber que su ex ya está infiltrada en el planeta destino."
+    }
+  ]
+}

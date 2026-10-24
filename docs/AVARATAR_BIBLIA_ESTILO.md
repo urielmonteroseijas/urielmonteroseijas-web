@@ -25,36 +25,92 @@ Un programa militar espacial en la Tierra busca espías para una misión de infi
 
 ---
 
-## 3. ARQUITECTURA DEL RELATO (ACTOS & TEMPORADAS)
+## 3. ARQUITECTURA FRACTAL: 5 MACROACTOS DE CINE × 3 MICROACTOS POR CLIP
 
-### Acto I: La Tierra y las Pruebas Invertidas (Episodios 1 a 20)
-* **Las Cápsulas Siesta-Max**: El dispositivo de enlace cuántico exige atrofia voluntaria. Cualquier movimiento muscular del operador humano provocaría interferencias catastróficas en el avatar.
-* **Las 3 Pruebas Invertidas**:
-  1. *El Reto Horizontal*: Aguantar 72 horas bocarriba en un jergón militar sin rascarse ni ir al baño.
-  2. *Apatía Sensorial Máxima*: Soportar despertadores estridentes, alarmas de incendios y visitas sorpresa sin que suban las pulsaciones.
-  3. *Maestría en Ghosting*: Acreditar un historial impecable de silencios de WhatsApp, excusas peregrinas y mentiras a parejas y amistades sin pestañear.
-* **La Selección**: Uri'el barre a todos los candidatos de las fuerzas especiales gracias a una vida entera de entrenamiento involuntario en el sillón.
+La narrativa adopta una estructura fractal: la gran odisea cinematográfica de **5 Actos clásicos** se divide en bloques equilibrados de **20 microepisodios** (100 en total), donde cada clip individual de 75 segundos reproduce a su vez la clásica estructura tripartita (*Presentación, Nudo y Desenlace con Cliffhanger*).
 
-### Acto II: Llegada a Anda'sulía y el Apartheid Cromático (Episodios 21 a 50)
-* **Los Na'bo**: Especie tribal sin ego individual, guiada por el apoyo mutuo y la vida al aire libre.
-* **La Ley de Segregación**:
-  * **Morados**: Los *Boke'rone* (Málaga, costa rebelde, espetos de sardinas cuánticas).
-  * **Verdes**: Los de *Mi'Harma Sity* (Sevilla, sede de las consejerías y los presupuestos oficiales).
-  * **Amarillos**: Los *Pi'cha* (Cádiz, sol, ironía pura y carnaval galáctico).
-  * **Rojos**: Los *Malafo'llá* (Granada, carácter seco, cumbres heladas y quejío ancestral).
-* **El Reencuentro**: Uri'el (en Boke'ron) y E'va (en Mi'Harma Sity) se cruzan en una cumbre diplomática. Intentan fingir que son alienígenas que jamás se han visto, pero sus tics terrestres los delatan.
+```
+TEMPORADA (100 Microepisodios)
+├── ACTO I:   El Llamado del Sillón (Ep. 01 - 20)      [La Tierra y Pruebas Invertidas]
+├── ACTO II:  El Umbral del Apartheid (Ep. 21 - 40)    [Infiltración en Anda'sulía]
+├── ACTO III: El Tabú del Beso (Ep. 41 - 60)           [Punto Medio y Crisis Moral]
+├── ACTO IV:  La Caldera del Derbi (Ep. 61 - 80)       [Clímax Político-Deportivo]
+└── ACTO V:   El Armisticio de las Colas (Ep. 81 - 100) [Resolución y Nuevo Orden]
+```
 
-### Acto III: El Escándalo del Beso en la Boca (Episodios 51 a 75)
-* **La Anatomía Social Na'bo**: Cero prendas de cintura para abajo; la cola prensil y bioluminiscente asume todas las funciones de comunicación, afecto y reproducción.
-* **El Tabú del Beso**: Para los Na'bo, tocarse o besarse en los labios es un acto higiénicamente repugnante (*«¡Están frotando los orificios con los que mastican!»*).
-* En una discusión a solas, Uri'el y E'va se besan en la boca llevados por la frustración. El escándalo público desata un terremoto moral.
-* La juventud Na'bo empieza a probar el beso a escondidas en callejones y descampados: *«La marranería terrestre tiene su puntito»*, naciendo la mayor contracultura clandestina de Anda'sulía.
+---
 
-### Acto IV: El Gran Derbi y la Revolución (Episodios 76 a 100)
-* **El Gran Derbi en La Rosaleda intergaláctica**: Los Boke'rone blanquiazules frente a Los Musho Beti'eh verdiblancos.
-* El partido es un montaje de las élites de Mi'Harma Sity para desviar la atención de los recortes sanitarios y de infraestructuras en la costa.
-* **El Clímax**: Con el balón cuántico en disputa, Uri'el y E'va saltan al círculo central y entrelazan sus colas bífida y floral ante millones de espectadores.
-* El armisticio amoroso derriba el apartheid provincial y prende la revolución civil contra el centralismo administrativo.
+### 3.1. DESGLOSE DE LOS 5 MACROACTOS (20 CLIPS POR ACTO)
+
+#### ACTO I: El Llamado del Sillón // La Tierra (Episodios 01 a 20)
+* **Objetivo dramático**: Establecer el mundo ordinario y el incidente incitador más perezoso de la historia militar.
+* **Trama**:
+  * La agencia aeroespacial descubre que los marines hiperactivos colapsan los pods de hibernación sensorial.
+  * Convocatoria secreta de las *Pruebas Invertidas*: 72 horas de inmovilidad en jergón, tolerancia a alarmas estridentes y máster en *ghosting*.
+  * Uri'el derrota a comandos de élite vegetando en pijama con solvencia sobrehumana.
+  * Incidente Incitador (Ep. 20): Uri'el firma el contrato y es sellado en la cápsula *Siesta-Max 9000*.
+
+#### ACTO II: El Umbral del Apartheid // Llegada a Anda'sulía (Episodios 21 a 40)
+* **Objetivo dramático**: Inmersión en el mundo especial y revelación de la doble trinchera.
+* **Trama**:
+  * Uri'el despierta en un cuerpo Na'bo morado en Boke'ron City: descubre horrorizado que no lleva pantalones y que su cola hace ruidos al caminar.
+  * Introducción al apartheid cromático de Anda'sulía: morados de costa, verdes capitalinos, amarillos gaditanos y rojos granadinos.
+  * El cruce de caminos (Ep. 35-40): En una recepción diplomática en territorio neutral, Uri'el choca con E'va, su expareja en la Tierra, infiltrada como Na'bo verde en Mi'Harma Sity con credencial de prensa.
+  * Obligados a fingir indiferencia, el protocolo segregacionista les prohíbe respirar el mismo aire.
+
+#### ACTO III: El Tabú del Beso // Punto Medio y Crisis (Episodios 41 a 60)
+* **Objetivo dramático**: Destrucción de las defensas terrestres y colapso de las normas locales.
+* **Trama**:
+  * Uri'el y E'va son forzados a colaborar en una investigación encubierta en un chiringuito flotante abandonado.
+  * La vida comunitaria Na'bo (sin ego, sin acumulación material) desarma su orgullo individualista terrestre.
+  * El Gran Giro (Ep. 50): En mitad de una riña visceral sobre su ruptura en la Tierra, Uri'el calla a E'va con un beso apasionado en la boca.
+  * Pánico moral absoluto en Anda'sulía: para los Na'bo, tocarse los labios es una aberración biológica repulsiva.
+  * Crisis y clandestinidad (Ep. 55-60): La juventud Na'bo prueba el beso a escondidas en callejones; nace una revolución underground mientras las autoridades persiguen a los «frotadores de hocicos».
+
+#### ACTO IV: La Caldera del Derbi // Clímax Político-Deportivo (Episodios 61 a 80)
+* **Objetivo dramático**: Conducción hacia el abismo y confrontación total.
+* **Trama**:
+  * El gobierno centralista de Mi'Harma Sity organiza el Gran Derbi en La Rosaleda intergaláctica (Los Boke'rone vs Los Musho Beti'eh) para desviar la atención de los escándalos de corrupción.
+  * Uri'el es alineado como estrella blanquiazul de Los Boke'rone; E'va cubre el palco de prensa para la televisión de Mi'Harma Sity.
+  * Descubren un plan de las corporaciones terrestres para bombardear el estadio con gas sedante y saquear el Unobtainium de los espetos.
+  * Encerrados en sus respectivos papeles, deben elegir entre cumplir sus misiones militares o salvar al pueblo de Anda'sulía.
+
+#### ACTO V: El Armisticio de las Colas // Resolución (Episodios 81 a 100)
+* **Objetivo dramático**: Catarsis, clímax de acción y establecimiento del nuevo canon.
+* **Trama**:
+  * Minuto 90 del derbi: empate 3-3 con balón cuántico. Uri'el se detiene en seco frente a la portería contraria.
+  * E'va salta de la cabina de prensa al césped flotante.
+  * Frente a 70.000 Na'bos y millones de espectadores en directo, Uri'el y E'va entrelazan la cola bífida morada con la cola floral verde, sellando un beso en la boca a cámara lenta.
+  * La grada estalla: el derbi se convierte en fiesta de insumisión civil contra las élites. Las cuatro comunidades cromáticas rompen las vallas y se mezclan.
+  * Epílogo (Ep. 98-100): En la Tierra, los generales observan atónitos en los monitores cómo los dos mayores vagos y cínicos de la plantilla han derrocado un régimen alienígena sin disparar un tiro... mientras en Anda'sulía se legaliza el beso y el matrimonio interprovincial.
+
+---
+
+### 3.2. LA MICROESTRUCTURA FRACTAL DEL CLIP (75 SEGUNDOS)
+
+Cada uno de los 100 microepisodios debe ejecutarse con una precisión cronométrica de tres microactos:
+
+```
+TIEMPO (0 a 75 Segundos)
+├─ [00s - 12s] MICROACTO 1: El Gancho (Presentación / Cold Open)
+├─ [12s - 60s] MICROACTO 2: La Escalada (Nudo / Conflicto Cómico / Pique)
+└─ [60s - 75s] MICROACTO 3: El Remate (Desenlace / Cliffhanger Vertical)
+```
+
+1. **Microacto 1: El Gancho (00 - 12s)**:
+   * **Función**: Detener el scroll en los primeros 3 segundos.
+   * **Herramientas**: Primer plano extremo, sonido diegético impactante o réplica demoledora.
+   * *Ejemplo*: El general estampa una taza de café en la mesa: *«¡¿Me estás diciendo que el candidato número uno para salvar la Tierra lleva 48 horas roncando con una bata de franela?!»*.
+
+2. **Microacto 2: La Escalada (12 - 60s)**:
+   * **Función**: Desarrollar la tensión cómica o dramática con ritmo picado y alternancia de planos.
+   * **Herramientas**: Diálogos con retranca andaluza, equívocos corporales (la cola golpeando muebles, miradas furtivas de rencor entre exparejas), contrastes culturales.
+   * *Ejemplo*: Uri'el intentando caminar sin pantalones por Boke'ron City mientras dos ancianos Na'bo debaten si su cola bífida tiene pedigree o si es un defecto de fábrica de Fuengirola.
+
+3. **Microacto 3: El Remate & Cliffhanger (60 - 75s)**:
+   * **Función**: Provocar la necesidad compulsiva de deslizar hacia el siguiente clip.
+   * **Herramientas**: Revelación inesperada, entrada súbita de un personaje amenazante o corte seco a negro en mitad de un gesto prohibido.
+   * *Ejemplo*: E'va saca su libreta de periodista, apunta a Uri'el con la mirada y susurra: *«Si abres la boca, le digo a todo el comando que en la Tierra me dejaste plantada en el Ikea de Málaga»*. Corte a negro con compás de percusión.
 
 ---
 

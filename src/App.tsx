@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
-import LandingHome from './pages/LandingHome';
+import Portada from './pages/Portada';
 import ObrasBoke from './pages/ObrasBoke';
 import NovelaDetail from './pages/NovelaDetail';
 import Ensayos from './pages/Ensayos';
@@ -29,7 +29,7 @@ function App() {
         <Navbar />
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<LandingHome />} />
+            <Route path="/" element={<Portada />} />
             <Route path="/novelas" element={<ObrasBoke />} />
             <Route path="/novelas/:slug" element={<NovelaDetail />} />
             <Route path="/universo" element={<Universo />} />

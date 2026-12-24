@@ -1,7 +1,10 @@
 .portada {
   --lateral: clamp(1.25rem, 6vw, 7rem);
   --texto: 'Newsreader', Georgia, serif;
-  --cartel: 'Oswald', Impact, sans-serif;
+  --pulp: 'Shrikhand', 'Cooper Black', serif;
+  --guion: 'Courier Prime', 'Courier New', monospace;
+  --sol: #ffd21f;
+  --coral: #ff5a45;
   font-family: var(--texto);
 }
 .portada h1, .portada h2 { color: inherit; text-wrap: balance; }
@@ -22,19 +25,50 @@
     linear-gradient(to bottom, rgb(4 6 10 / .6) 0, transparent 48%);
 }
 .escena-nombre { position: relative; padding: clamp(5.5rem, 13vh, 8rem) var(--lateral) 0; text-shadow: 0 2px 24px rgb(0 0 0 / .55); }
-.escena-nombre h1 { font: 700 clamp(3.1rem, 7vw, 8.5rem)/.98 var(--cartel); text-transform: uppercase; letter-spacing: -.01em; }
-.escena-oficio { margin-top: .9rem; font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.2; }
+.escena-nombre h1 { font: 400 clamp(3.7rem, 8.1vw, 10rem)/1 var(--pulp); }
+.voz-canalla { font-family: var(--pulp); color: var(--sol); }
+.voz-psico { display: inline-block; font: italic 800 1.02em/1 'Bodoni Moda', serif; color: var(--coral); -webkit-text-stroke: .028em var(--coral); filter: url(#mal-viaje); }
+.voz-reflexiva { font: italic 300 1.08em/1 var(--texto); color: #fff; }
+.voz-guion { font-family: var(--guion); font-weight: 700; }
+.escena-oficio { margin-top: .9rem; font-size: clamp(1.5rem, 2.4vw, 2.3rem); line-height: 1.2; font-style: italic; color: #ffe7a1; }
+.escena-oficio span { color: #fff; }
+.escena-oficio b { font: 700 .9em/1 var(--guion); text-transform: uppercase; color: #8fd8e8; }
 .escena-pie { position: relative; padding: 0 var(--lateral) clamp(1.25rem, 3.5vh, 2.25rem); }
 .escena-subtitulo {
   min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center;
-  max-width: 34ch; margin: 0 auto clamp(1rem, 3vh, 2rem); font-size: clamp(1.3rem, 2.1vw, 1.9rem); line-height: 1.3;
+  max-width: 36ch; margin: 0 auto clamp(1rem, 3vh, 2rem); font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.3;
+  font-style: italic; color: #ffe7a1;
   text-shadow: 0 1px 3px #000, 0 0 16px rgb(0 0 0 / .8);
 }
 .escena-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; font-size: 1.125rem; }
-.escena-leer { background: #fff; color: #0a0a0c; padding: .6rem 1.35rem; font-weight: 500; }
-.escena-leer:hover { background: #ffd43b; }
-.escena-enlace { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
-.escena-enlace:hover { text-decoration-thickness: 3px; }
+.escena-subtitulo strong { display: inline-block; font: 400 1.12em/1.2 var(--pulp); color: var(--coral); }
+.escena-subtitulo > span { animation: entra .35s ease-out; }
+.escena-remate strong { font-size: clamp(2.1rem, 4vw, 3.6rem); color: var(--sol); transform: rotate(-3deg); animation: golpe .4s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes golpe { from { opacity: 0; transform: rotate(6deg) scale(1.7); } }
+
+/* La carta */
+.carta { position: relative; isolation: isolate; transform: rotate(-2.5deg); margin: .5rem .6rem .5rem 0; transition: transform .25s; }
+.carta::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 9px; border: 3px solid #fff;
+  background: repeating-linear-gradient(45deg, #b3261e 0 5px, #e5584b 5px 10px); transform: rotate(4deg); transition: transform .25s;
+}
+.carta-cara {
+  display: flex; align-items: center; gap: .9rem; min-height: 58px; padding: .45rem .7rem; border-radius: 9px;
+  background: #fff; color: #b3151a; font: 400 1.3rem/1.1 var(--pulp); box-shadow: 0 2px 10px rgb(0 0 0 / .35);
+}
+.carta-indice { font: 700 .95rem/.95 var(--texto); text-align: center; align-self: flex-start; }
+.carta-vuelta { align-self: flex-end; transform: rotate(180deg); }
+.carta:hover, .carta:focus-visible { transform: rotate(1deg) translateY(-5px); }
+.carta:hover::before, .carta:focus-visible::before { transform: rotate(-9deg) translate(-12px, 4px); }
+
+.enlace-ronda { font: 400 1.2rem/1.2 var(--pulp); color: var(--sol); padding-bottom: .3rem; background: no-repeat 0 100% / 100% 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath d='M1 6C22 1 34 2 52 5s40 3 66-3' fill='none' stroke='%23ff5a45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); transition: transform .2s; }
+.enlace-ronda:hover { transform: rotate(-3deg) scale(1.06); }
+.enlace-cable { position: relative; font: 400 1.1rem/1.2 var(--guion); color: #8fd8e8; padding-bottom: .55rem; }
+.enlace-cable svg { position: absolute; left: 0; bottom: -4px; width: calc(100% + 34px); height: 20px; fill: none; stroke: #8fd8e8; stroke-width: 2.2; overflow: visible; }
+.enlace-cable .enchufe { transition: transform .2s; }
+.enlace-cable:hover { color: #fff; }
+.enlace-cable:hover .enchufe { transform: translateX(12px); stroke: var(--sol); }
 .escena-aviso { margin-left: auto; font-size: 1rem; color: #dfe3e8; }
 
 /* 2. Canalla: sol a plomo */
@@ -44,10 +78,9 @@
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center;
   padding: clamp(4rem, 11vh, 8rem) var(--lateral);
 }
-.canalla h2 { font: 700 clamp(2.3rem, 5.2vw, 5.4rem)/1.16 var(--cartel); text-transform: uppercase; }
+.canalla h2 { font: 400 clamp(2.4rem, 5.1vw, 5.4rem)/1.12 var(--pulp); }
+.canalla h2 em { font-style: normal; color: #b3151a; display: block; }
 .canalla p { margin: 1.75rem 0 2rem; max-width: 40ch; font-size: clamp(1.2rem, 1.5vw, 1.45rem); line-height: 1.5; }
-.canalla button { background: #14110a; color: #fff; padding: .7rem 1.4rem; font-size: 1.125rem; }
-.canalla button:hover { background: #a3170f; }
 .canalla img { width: min(100%, 380px); height: auto; justify-self: center; transform: rotate(2deg); box-shadow: -34px 40px 0 rgb(20 17 10 / .85); }
 
 /* 3. Psicotrópico: la página se porta mal */
@@ -63,20 +96,20 @@
   transition: transform 7s cubic-bezier(.6, 0, .9, .4) var(--retraso), color 6s linear var(--retraso), filter 6s linear var(--retraso);
 }
 .psico h2 { max-width: 24ch; font: 400 clamp(1.25rem, 1.9vw, 1.7rem)/1.35 var(--texto); }
-.psico button { border-bottom: 1px solid #c9574b; font-size: 1.125rem; padding: .4rem 0; }
-.psico button:hover { color: #ff8475; }
+.psico button { font: italic 800 1.35rem/1.3 'Bodoni Moda', serif; color: #ff6a58; padding: .4rem 0; }
+.psico button:hover { filter: url(#mal-viaje); }
 
 /* 4. Reflexivo: papel y silencio */
 .reflexivo { background: #eceeee; color: #1c2224; padding: clamp(6rem, 20vh, 13rem) var(--lateral); }
 .reflexivo > div { max-width: 44rem; margin: 0 auto; }
 .reflexivo h2 { font: 400 clamp(2.3rem, 4.6vw, 4.2rem)/1.12 var(--texto); letter-spacing: -.015em; }
 .reflexivo p { margin: 1.75rem 0 2rem; font-size: clamp(1.3rem, 1.8vw, 1.65rem); line-height: 1.55; }
-.reflexivo button { border-bottom: 1px solid currentColor; font-size: 1.125rem; padding: .4rem 0; text-align: left; }
-.reflexivo button:hover { border-bottom-width: 3px; }
+.reflexivo button { font-size: 1.3rem; font-style: italic; padding: .4rem .5rem; margin-left: -.5rem; text-align: left; background: linear-gradient(#ffe066, #ffe066) no-repeat 0 78% / 100% 38%; transition: background-size .25s; }
+.reflexivo button:hover { background-size: 100% 82%; }
 
 /* 5. Novelas */
 .estante { background: #0b0d12; color: #f1f3f5; padding: clamp(4rem, 11vh, 8rem) var(--lateral); }
-.estante h2 { font: 700 clamp(2.2rem, 4.4vw, 4rem)/1 var(--cartel); text-transform: uppercase; }
+.estante h2 { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
 .estante-intro { margin: .9rem 0 2.5rem; font-size: 1.25rem; color: #c4cad1; }
 .estante ul { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.25rem); align-items: end; }
 .estante li button { display: flex; flex-direction: column; text-align: left; width: 100%; }
@@ -94,11 +127,14 @@
 }
 .firma > img { width: 100%; height: clamp(24rem, 62vh, 36rem); object-fit: cover; object-position: top; align-self: end; }
 .firma > div { padding-bottom: clamp(3rem, 8vh, 5rem); padding-right: clamp(0rem, 9vw, 9rem); }
-.firma h2 { font: 700 clamp(2.2rem, 4.6vw, 4.4rem)/1.16 var(--cartel); text-transform: uppercase; }
+.firma h2 { font: 400 clamp(2.4rem, 4.8vw, 4.6rem)/1.15 var(--texto); }
+.firma .voz-reflexiva { color: #1f5a86; }
+.firma .voz-guion { font-size: .92em; }
+.firma .voz-canalla { color: #b3261e; }
 .firma p { margin: 1.25rem 0 2rem; font-size: clamp(1.25rem, 1.7vw, 1.55rem); line-height: 1.45; }
 .firma-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; font-size: 1.125rem; }
-.firma-acciones button { background: #14171a; color: #fff; padding: .6rem 1.4rem; }
-.firma-acciones button:hover { background: #b3261e; }
+.firma-acciones button { background: #b3261e; color: #fff; padding: .5rem 1.5rem; font: 400 1.4rem/1.2 var(--pulp); transform: rotate(-2deg); transition: transform .2s; }
+.firma-acciones button:hover { transform: rotate(2deg) scale(1.05); }
 .firma-acciones a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .3em; }
 .tabla { position: absolute; right: clamp(.75rem, 3vw, 3.5rem); bottom: -14px; height: clamp(11rem, 34vh, 19rem); transform: rotate(9deg); transform-origin: bottom; }
 
@@ -122,8 +158,16 @@
   .firma > div { order: -1; padding: 0; }
   .firma > img { width: 68%; height: 20rem; }
   .tabla { height: 10.5rem; right: 1.75rem; }
-  .escena-nombre h1 { max-width: 5em; }
+  .escena-nombre h1 > span { display: block; width: fit-content; line-height: 1.12; }
+  .carta-cara { font-size: 1.15rem; }
+  .escena-aviso { margin-top: .6rem; }
+  .escena-acciones { column-gap: 1.25rem; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .escena { min-height: 640px; }
+  .escena-nombre { padding-top: 4.5rem; }
+  .escena-nombre h1 { font-size: 3.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .diario-palabra, .diario-mal .diario-palabra, .estante img { transition: none; }
+  .portada *, .carta::before { transition: none; animation: none; }
 }

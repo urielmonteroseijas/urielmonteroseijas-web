@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Carta from '../components/Carta';
 import EscenaApertura from '../components/EscenaApertura';
 import ContactModal from '../components/ContactModal';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
@@ -80,14 +81,12 @@ export default function Portada() {
 
       <section className="canalla" aria-labelledby="canalla-titulo">
         <div className="canalla-texto">
-          <h2 id="canalla-titulo">¿Me afeito? Las fuerzas del orden no merecen tanta atención.</h2>
+          <h2 id="canalla-titulo"><em>¿Me afeito?</em> Las fuerzas del orden no merecen tanta atención.</h2>
           <p>
             Son las cinco menos cuarto de la mañana, hay un cadáver en el acantilado y el comisario pide un detective.
             Le ha tocado este.
           </p>
-          <button type="button" onClick={() => openPiece('la-sota-de-corazones')}>
-            Leer La Sota de Corazones
-          </button>
+          <Carta onClick={() => openPiece('la-sota-de-corazones')}>Leer La Sota de Corazones</Carta>
         </div>
         <img src="/images/sota-corazones.webp" alt="Portada de La Sota de Corazones" loading="lazy" width={1024} height={1536} />
       </section>
@@ -142,7 +141,10 @@ export default function Portada() {
       <section className="firma" aria-labelledby="firma-titulo">
         <img src="/images/autor.webp" alt="Retrato ilustrado de Uriel Montero Seijas con camisa de flores" loading="lazy" width={768} height={1344} />
         <div>
-          <h2 id="firma-titulo">Escribo novelas, guiones y coartadas.</h2>
+          <h2 id="firma-titulo">
+            Escribo <span className="voz-reflexiva">novelas,</span> <span className="voz-guion">guiones</span> y{' '}
+            <span className="voz-canalla">coartadas.</span>
+          </h2>
           <p>Novela negra, terror y otras formas de no ir al psicólogo.</p>
           <div className="firma-acciones">
             <button type="button" onClick={() => setContactOpen(true)}>

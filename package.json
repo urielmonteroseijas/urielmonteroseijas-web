@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm install --prefer-offline && vite",
-    "build": "pnpm install --prefer-offline && node -e \"fs.rmSync('node_modules/.vite-temp',{recursive:true,force:true})\" && tsc -b && vite build",
-    "build:prod": "pnpm install --prefer-offline && node -e \"fs.rmSync('node_modules/.vite-temp',{recursive:true,force:true})\" && vite build",
+    "build": "pnpm install --prefer-offline && node -e \"fs.rmSync('node_modules/.vite-temp',{recursive:true,force:true})\" && tsc -b && vite build && node scripts/generate-route-html.mjs",
+    "build:prod": "pnpm install --prefer-offline && node -e \"fs.rmSync('node_modules/.vite-temp',{recursive:true,force:true})\" && vite build && node scripts/generate-route-html.mjs",
     "lint": "pnpm install --prefer-offline && eslint .",
     "preview": "pnpm install --prefer-offline && vite preview",
     "install-deps": "pnpm install --prefer-offline",

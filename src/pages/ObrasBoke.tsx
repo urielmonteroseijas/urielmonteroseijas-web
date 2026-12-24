@@ -1,402 +1,377 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Landmark, X } from 'lucide-react';
-import { novelasBokeNoir, novelasOtras, Novela } from '../data/novelas';
-import EditorialHeader from '../components/EditorialHeader';
-import PageIndicatorNav from '../components/PageIndicatorNav';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, BookOpen, Check, ChevronRight, ExternalLink, Film, Sparkles } from 'lucide-react';
+import { allNovelas, novelasBokeNoir, novelasOtras, type Novela } from '../data/novelas';
+import { getNovelVideoPieceId } from '../data/mediaShowcase';
+import { getReaderPiece } from '../data/readerCatalog';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { trackPortalEvent } from '../lib/portalAnalytics';
+import AtmosphereBackdrop from '../components/AtmosphereBackdrop';
+import ContentReaderModal from '../components/reader/ContentReaderModal';
 
-type WorkItem = Novela & {
-  family: 'Boke Noir' | 'Independiente';
-  detailPath: string;
-  shortSynopsis: string;
-};
-
-const synopsisBySlug: Record<string, string> = {
-  'siete-noches-en-el-castillo': 'Siete noches, un castillo y un grupo de invitados que pronto entiende que algunas paredes recuerdan demasiado.',
-  'la-bestia': 'Una historia oscura sobre culpa, instinto y esa parte de nosotros que conviene no dejar sin vigilancia.',
-  'las-reglas-de-la-noche': 'Un detective con precio sobre su cabeza descubre que sobrevivir exige romper las reglas antes de que lo hagan otros.',
-  'la-sota-de-corazones': 'Un asesino deja una carta sobre la mesa y convierte la Costa del Sol en una partida demasiado personal.',
-  'la-pequena-fenicia': 'El crimen organizado mira hacia sus origenes en una Costa del Sol donde el pasado nunca esta del todo enterrado.',
-};
-
-const familyBySlug: Record<string, WorkItem['family']> = {
-  'siete-noches-en-el-castillo': 'Independiente',
-  'la-bestia': 'Independiente',
-  'las-reglas-de-la-noche': 'Boke Noir',
-  'la-sota-de-corazones': 'Boke Noir',
-  'la-pequena-fenicia': 'Boke Noir',
-};
-
-const detailPathBySlug: Record<string, string> = {
-  'siete-noches-en-el-castillo': '/obras/otras/siete-noches-en-el-castillo',
-  'la-bestia': '/obras/otras/la-bestia',
-  'las-reglas-de-la-noche': '/obras/boke-noir/las-reglas-de-la-noche',
-  'la-sota-de-corazones': '/obras/boke-noir/la-sota-de-corazones',
-  'la-pequena-fenicia': '/obras/boke-noir/la-pequena-fenicia',
-};
-
-const shortTitleBySlug: Record<string, string> = {
-  'siete-noches-en-el-castillo': 'Siete Noches',
-  'la-bestia': 'La Bestia',
-  'las-reglas-de-la-noche': 'Las reglas',
-  'la-sota-de-corazones': 'La Sota',
-  'la-pequena-fenicia': 'Fenicia',
-};
-
-const allNovels = [...novelasOtras, ...novelasBokeNoir];
-const workOrder = [
-  'siete-noches-en-el-castillo',
-  'la-bestia',
-  'las-reglas-de-la-noche',
-  'la-sota-de-corazones',
-  'la-pequena-fenicia',
-];
-
-const obras: WorkItem[] = workOrder
-  .map((slug) => allNovels.find((novela) => novela.slug === slug))
-  .filter((novela): novela is Novela => Boolean(novela))
-  .map((novela) => ({
-    ...novela,
-    family: familyBySlug[novela.slug],
-    detailPath: detailPathBySlug[novela.slug],
-    shortSynopsis: synopsisBySlug[novela.slug],
-  }));
-
-const displayYear = (obra: WorkItem) => (
-  obra.estado === 'desarrollo' ? `Previsto en ${obra.año}` : String(obra.año)
-);
-
-const renderWorkTitle = (title: string) => {
-  const words = title.split(' ');
+function renderShelfGroup(
+  heading: string,
+  novels: Novela[],
+  selectedSlug: string,
+  onSelect: (slug: string) => void,
+) {
   return (
-    <>
-      <span className="text-gold">{words[0]}</span>{' '}
-      <span className="text-white">{words.slice(1).join(' ')}</span>
-    </>
+    <div>
+      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-cyan mb-2 px-1">
+        {heading}
+      </p>
+      <div className="space-y-1.5">
+        {novels.map((novela) => {
+          const active = novela.slug === selectedSlug;
+          return (
+            <button
+              key={novela.slug}
+              type="button"
+              onClick={() => onSelect(novela.slug)}
+              aria-current={active ? 'true' : undefined}
+              className={`w-full flex items-center gap-2.5 rounded-xl border p-2 text-left transition-all backdrop-blur-md ${
+                active
+                  ? 'border-gold/70 bg-gold/15 shadow-[0_0_22px_rgba(212,175,55,0.18)]'
+                  : 'border-white/10 bg-[#0d1016]/85 hover:border-cyan/40 hover:bg-[#12161f]/90'
+              }`}
+            >
+              <img
+                src={novela.portada_url}
+                alt=""
+                className="h-11 w-8 rounded object-cover shrink-0 border border-white/10"
+              />
+              <div className="min-w-0 flex-1">
+                <p
+                  className={`font-heading text-sm leading-snug truncate ${
+                    active ? 'text-gold' : 'text-zinc-200'
+                  }`}
+                >
+                  {novela.titulo}
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 mt-0.5 truncate">
+                  {novela.estado === 'desarrollo'
+                    ? `Prevista ${novela.año} · Avance Inédito`
+                    : `${novela.año} · ${
+                        novela.moodFilter === 'noir-sol'
+                          ? 'Boke Noir'
+                          : novela.moodFilter === 'belico-terror'
+                            ? 'Terror Psicotrópico'
+                            : 'Thriller Delirante'
+                      }`}
+                </p>
+              </div>
+              {active ? (
+                <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_#00e5ff] shrink-0" />
+              ) : (
+                <ChevronRight size={14} className="text-zinc-600 shrink-0" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
-};
+}
 
 export default function ObrasBoke() {
-  const [currentWork, setCurrentWork] = useState(0);
-  const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const obra = obras[currentWork];
+  usePageMeta(
+    'Novelas y Extractos · Uriel Montero Seijas',
+    'Catálogo completo de novelas Boke Noir e independientes con capítulos iniciales reales para leer gratis en línea.',
+  );
 
-  const goToWork = (index: number) => {
-    if (index >= 0 && index < obras.length) {
-      setCurrentWork(index);
-      setMenuOpen(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialSlug = searchParams.get('libro');
+  const [selectedSlug, setSelectedSlug] = useState<string>(() =>
+    allNovelas.some((n) => n.slug === initialSlug)
+      ? (initialSlug as string)
+      : allNovelas[0].slug,
+  );
+  const [readerPieceId, setReaderPieceId] = useState<string | null>(() => {
+    const ver = searchParams.get('ver');
+    return ver && getReaderPiece(ver) ? ver : null;
+  });
+
+  useEffect(() => {
+    const libroParam = searchParams.get('libro');
+    if (libroParam && allNovelas.some((n) => n.slug === libroParam)) {
+      setSelectedSlug(libroParam);
+    }
+    const verParam = searchParams.get('ver');
+    if (verParam && getReaderPiece(verParam)) {
+      setReaderPieceId(verParam);
+    }
+  }, [searchParams]);
+
+  const selectedNovel =
+    allNovelas.find((n) => n.slug === selectedSlug) ?? allNovelas[0];
+  const amazonUrl = selectedNovel.enlaces_compra?.Amazon;
+  const videoPieceId = getNovelVideoPieceId(selectedNovel.slug);
+  const activePiece = getReaderPiece(readerPieceId);
+
+  const handleSelectNovel = (slug: string) => {
+    setSelectedSlug(slug);
+    const next = new URLSearchParams(searchParams);
+    next.set('libro', slug);
+    setSearchParams(next, { replace: true });
+  };
+
+  const openReader = (pieceId: string) => {
+    setReaderPieceId(pieceId);
+    const next = new URLSearchParams(searchParams);
+    next.set('ver', pieceId);
+    setSearchParams(next, { replace: false });
+  };
+
+  const closeReader = () => {
+    setReaderPieceId(null);
+    if (searchParams.has('ver')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('ver');
+      setSearchParams(next, { replace: true });
     }
   };
 
-  const nextWork = () => goToWork(currentWork + 1);
-  const prevWork = () => goToWork(currentWork - 1);
+  return (
+    <div className="relative min-h-screen lg:h-dvh lg:overflow-hidden bg-noir-deep text-text-main flex flex-col justify-between">
+      <AtmosphereBackdrop
+        imageSrc={selectedNovel.portada_url}
+        imageKey={selectedNovel.slug}
+        opacity={0.22}
+      />
 
-  const indicatorItems = obras.map((item) => ({
-    id: item.slug,
-    title: item.titulo,
-    subtitle: `${displayYear(item)} · ${item.family}`,
-    preview: (
-      <div className="h-screen w-screen bg-noir-deep relative flex items-center justify-center overflow-hidden px-12">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan/5 via-transparent to-transparent" />
-        <div className="relative flex items-center gap-8">
-          <img src={item.portada_url} alt="" className="h-72 w-48 rounded-lg object-cover shadow-2xl shadow-cyan/20" />
-          <div className="max-w-xl">
-            <EditorialHeader
-              eyebrow={item.family}
-              title={<span className="text-gold">{item.titulo}</span>}
-              titleClassName="text-5xl"
-            />
-            <p className="mt-4 text-lg italic text-cyan">"{item.frase_gancho}"</p>
+      <div className="relative z-10 flex-1 pt-24 pb-8 px-5 sm:px-8 lg:pt-[104px] lg:pb-4 flex flex-col justify-start">
+        <div className="mx-auto w-full max-w-[1220px]">
+          <div className="grid gap-6 lg:gap-10 xl:gap-14 lg:grid-cols-[305px_1fr] items-stretch">
+            {/* Columna izquierda: Cabecera + Estantería de novelas */}
+            <div className="flex flex-col justify-between gap-6">
+              <header>
+                <p className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan shadow-[0_0_16px_rgba(0,229,255,0.14)]">
+                  Librería escenográfica · 5 títulos
+                </p>
+                <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[38px] uppercase tracking-tight text-white leading-[1.03] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+                  Novelas y <span className="text-gold">extractos gratis.</span>
+                </h1>
+                <div className="mt-3 h-[2px] w-36 bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_12px_rgba(0,240,255,0.55)]" />
+              </header>
+
+              {/* Selector rápido horizontal en móvil */}
+              <div className="lg:hidden flex gap-2 overflow-x-auto pb-2" aria-label="Selector rápido de novelas">
+                {allNovelas.map((novela) => {
+                  const active = novela.slug === selectedNovel.slug;
+                  return (
+                    <button
+                      key={novela.slug}
+                      type="button"
+                      onClick={() => handleSelectNovel(novela.slug)}
+                      className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                        active
+                          ? 'border-gold bg-gold text-black font-bold'
+                          : 'border-white/15 bg-[#0d1016] text-zinc-300'
+                      }`}
+                    >
+                      {novela.titulo}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Estantería lateral izquierda en escritorio */}
+              <aside aria-label="Estantería de novelas" className="hidden lg:block space-y-4">
+                {renderShelfGroup('Saga Boke Noir', novelasBokeNoir, selectedNovel.slug, handleSelectNovel)}
+                {renderShelfGroup('Independientes', novelasOtras, selectedNovel.slug, handleSelectNovel)}
+              </aside>
+            </div>
+
+            {/* Columna derecha: Mesa de exhibición alineada con el título y separada a la derecha */}
+            <section
+              aria-label={`Ficha destacada de ${selectedNovel.titulo}`}
+              className="relative overflow-hidden rounded-2xl border border-cyan/30 bg-gradient-to-br from-[#121620]/90 via-[#0c0f15]/90 to-[#080a0e]/90 backdrop-blur-md p-6 sm:p-7 shadow-[0_0_50px_rgba(0,0,0,0.7),0_0_24px_rgba(0,229,255,0.08)] lg:mt-[38px] lg:h-[542px] flex flex-col justify-between"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedNovel.slug}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  className="grid gap-7 md:grid-cols-[220px_1fr] items-stretch flex-1"
+                >
+                  {/* Portada con proporción fija y mayor presencia editorial */}
+                  <div className="mx-auto w-44 sm:w-48 md:w-full max-w-[220px] flex flex-col justify-start">
+                    <div className="aspect-[2/3] relative overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl">
+                      <img
+                        src={selectedNovel.portada_url}
+                        alt={`Portada de ${selectedNovel.titulo}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span
+                        className={`absolute top-2.5 right-2.5 rounded px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider border bg-black/85 ${
+                          selectedNovel.estado === 'desarrollo'
+                            ? 'border-gold/50 text-gold'
+                            : 'border-cyan/40 text-cyan'
+                        }`}
+                      >
+                        {selectedNovel.estado === 'desarrollo' ? 'Inédita 2026' : 'Publicada'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Detalles + acciones anclados arriba y botonera abajo (0 px de salto) */}
+                  <div className="flex flex-col h-full space-y-3.5">
+                    <div>
+                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] min-h-[1.25rem] whitespace-nowrap overflow-hidden">
+                        <span className="text-cyan truncate">
+                          {selectedNovel.subtitulo ||
+                            (selectedNovel.saga === 'boke-noir' ? 'Saga Boke Noir' : 'Independiente')}
+                        </span>
+                        <span className="text-zinc-600 shrink-0">·</span>
+                        <span className="text-gold shrink-0">{selectedNovel.readTimeLabel}</span>
+                        {selectedNovel.isbn ? (
+                          <>
+                            <span className="text-zinc-600 shrink-0">·</span>
+                            <span className="text-zinc-400 shrink-0">ISBN {selectedNovel.isbn}</span>
+                          </>
+                        ) : null}
+                      </div>
+
+                      <h2 className="mt-1.5 font-heading text-2xl sm:text-3xl text-gold leading-tight">
+                        {selectedNovel.titulo}
+                      </h2>
+                    </div>
+
+                    <blockquote className="border-l-2 border-cyan/60 pl-3.5 text-xs sm:text-sm italic text-cyan/95 leading-snug line-clamp-2 md:min-h-[2.75rem] flex items-center">
+                      «{selectedNovel.frase_gancho}»
+                    </blockquote>
+
+                    <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed line-clamp-6 md:min-h-[7.5rem]">
+                      {selectedNovel.sinopsis}
+                    </p>
+
+                    {/* Para quién y orden de lectura */}
+                    <div className="rounded-xl border border-white/10 bg-black/35 p-3.5 space-y-2">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
+                        Te gustará si buscas:
+                      </p>
+                      <ul className="flex flex-wrap gap-1.5 md:min-h-[3.25rem] content-start">
+                        {selectedNovel.paraQuien.map((item) => (
+                          <li
+                            key={item}
+                            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-zinc-200"
+                          >
+                            <Check size={11} className="text-cyan shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-[11px] text-gold/90 pt-0.5 line-clamp-1">
+                        Orden de lectura: <span className="text-zinc-300">{selectedNovel.ordenLectura}</span>
+                      </p>
+                    </div>
+
+                    {/* Botones de acción anclados en el borde inferior */}
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2 mt-auto">
+                      {selectedNovel.extracto && selectedNovel.extracto.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => openReader(selectedNovel.slug)}
+                          className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all shadow-[0_0_24px_rgba(212,175,55,0.22)]"
+                        >
+                          <BookOpen size={15} />
+                          {selectedNovel.estado === 'desarrollo'
+                            ? 'Leer avance inédito gratis'
+                            : 'Leer extracto gratis'}
+                        </button>
+                      )}
+
+                      {videoPieceId && (
+                        <button
+                          type="button"
+                          onClick={() => openReader(videoPieceId)}
+                          className="inline-flex items-center gap-2 rounded-lg border border-gold/45 bg-gold/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/20 transition-colors"
+                        >
+                          <Film size={14} />
+                          Ver booktrailer
+                        </button>
+                      )}
+
+                      {amazonUrl ? (
+                        <a
+                          href={amazonUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackPortalEvent('amazon_click', {
+                              pieceId: selectedNovel.slug,
+                              meta: { origin: 'novelas-showcase' },
+                            })
+                          }
+                          className="inline-flex items-center gap-2 rounded-lg border border-cyan/45 bg-cyan/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-cyan hover:bg-cyan/20 transition-colors"
+                        >
+                          Comprar en Amazon
+                          <ExternalLink size={13} />
+                        </a>
+                      ) : (
+                        <Link
+                          to="/universo"
+                          className="inline-flex items-center gap-2 rounded-lg border border-cyan/45 bg-cyan/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-cyan hover:bg-cyan/20 transition-colors"
+                        >
+                          <Sparkles size={13} />
+                          Votar avances en Universo
+                        </Link>
+                      )}
+
+                      <Link
+                        to={`/novelas/${selectedNovel.slug}`}
+                        className="inline-flex items-center gap-1 text-xs text-zinc-300 underline underline-offset-4 hover:text-gold"
+                      >
+                        Ver ficha completa →
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </section>
           </div>
         </div>
       </div>
-    ),
-  }));
 
-  return (
-    <div className="min-h-screen bg-noir-deep film-grain relative overflow-hidden">
-      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan/5 via-transparent to-transparent z-0" />
-
-      {/* Imagen de fondo con opacidad y transición a negro dinámica por obra */}
-      <AnimatePresence mode="wait">
-        <motion.div 
-          key={obra.slug + '-bg'}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.15 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.5 }}
-          className="fixed right-0 bottom-0 top-0 w-full md:w-[70%] z-0 pointer-events-none mix-blend-luminosity grayscale"
-        >
-          <img 
-            src={obra.portada_url || ''} 
-            alt="" 
-            className="w-full h-full object-cover object-right md:object-right-bottom"
-            style={{ maskImage: 'linear-gradient(to left, black 10%, transparent 80%)', WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 80%)' }}
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="fixed top-24 left-8 md:left-12 z-50">
-        <button
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-          className="relative flex h-10 w-56 items-center gap-2 px-4 py-2 backdrop-blur-xl bg-noir-deep/80 border border-cyan/30 rounded-lg hover:border-cyan transition-all duration-300"
-        >
-          <span className="text-cyan"><BookOpen size={18} /></span>
-          <span className="min-w-0 flex-1 truncate font-heading text-sm uppercase tracking-wide">
-            <span className="text-gold">{shortTitleBySlug[obra.slug]}</span>
-          </span>
-          <ChevronDown
-            size={16}
-            className={`text-cyan transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}`}
-          />
-        </button>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 mt-3 z-50"
-            >
-              <div className="absolute -top-2 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-cyan/30" />
-              <div className="absolute -top-[6px] left-[25px] w-0 h-0 border-l-[7px] border-r-[7px] border-b-[7px] border-l-transparent border-r-transparent border-b-noir-deep/95" />
-              <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/20 rounded-xl p-3 shadow-2xl shadow-cyan/10 min-w-[220px]">
-                <nav className="space-y-1">
-                  {obras.map((item, idx) => (
-                    <button
-                      key={item.slug}
-                      type="button"
-                      onClick={() => goToWork(idx)}
-                      className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-all duration-300 text-left group ${
-                        currentWork === idx ? 'bg-cyan/10 border border-cyan/30' : 'hover:bg-white/5'
-                      }`}
-                    >
-                      <span className={`font-heading text-sm uppercase tracking-wide ${currentWork === idx ? 'text-cyan' : 'text-gold'}`}>
-                        {shortTitleBySlug[item.slug]}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
-                        {item.estado === 'desarrollo' ? '2026' : item.año}
-                      </span>
-                    </button>
-                  ))}
-                </nav>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <div className="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 z-40 hidden md:block group">
-        <button
-          onClick={prevWork}
-          disabled={currentWork === 0}
-          className={`w-12 h-12 rounded-full border border-cyan/50 flex items-center justify-center transition-all duration-300 ${
-            currentWork === 0
-              ? 'opacity-30 cursor-not-allowed'
-              : 'hover:bg-cyan/20 hover:border-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]'
-          }`}
-        >
-          <ChevronLeft className="text-cyan" size={24} />
-        </button>
-        {currentWork > 0 && (
-          <div className="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-            <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/30 rounded-lg p-2 shadow-xl">
-              <img src={obras[currentWork - 1].portada_url} alt="" className="w-16 h-24 object-cover rounded mb-2" />
-              <p className="text-xs font-heading text-gold max-w-[110px] truncate">{obras[currentWork - 1].titulo}</p>
-              <p className="text-gray-500 text-[10px]">{displayYear(obras[currentWork - 1])} · {obras[currentWork - 1].family}</p>
-            </div>
+      {/* Pie de página reducido — barra horizontal informativa en una sola línea */}
+      <footer className="relative z-10 border-t border-white/10 bg-[#07090d]/85 backdrop-blur-md">
+        <div className="mx-auto w-full max-w-[1220px] px-5 sm:px-8 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+            <span className="text-gold font-bold whitespace-nowrap">4 publicadas · 1 inédita (2026)</span>
+            <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
+            <span className="text-zinc-300 whitespace-nowrap">
+              Orden Boke Noir:{' '}
+              <span className="text-cyan">Reglas → Sota → Fenicia (precuela)</span>
+            </span>
           </div>
-        )}
-      </div>
 
-      <div className="fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:block group">
-        <button
-          onClick={nextWork}
-          disabled={currentWork === obras.length - 1}
-          className={`w-12 h-12 rounded-full border border-cyan/50 flex items-center justify-center transition-all duration-300 ${
-            currentWork === obras.length - 1
-              ? 'opacity-30 cursor-not-allowed'
-              : 'hover:bg-cyan/20 hover:border-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]'
-          }`}
-        >
-          <ChevronRight className="text-cyan" size={24} />
-        </button>
-        {currentWork < obras.length - 1 && (
-          <div className="absolute right-14 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-            <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/30 rounded-lg p-2 shadow-xl">
-              <img src={obras[currentWork + 1].portada_url} alt="" className="w-16 h-24 object-cover rounded mb-2" />
-              <p className="text-xs font-heading text-gold max-w-[110px] truncate">{obras[currentWork + 1].titulo}</p>
-              <p className="text-gray-500 text-[10px]">{displayYear(obras[currentWork + 1])} · {obras[currentWork + 1].family}</p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="min-h-screen flex items-center justify-center px-4 pt-44 pb-24 md:px-24 md:pt-40 md:pb-24 lg:px-40 xl:px-52 relative z-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={obra.slug}
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
-            transition={{ duration: 0.4 }}
-            className="w-full max-w-4xl"
-          >
-            <div className={`flex flex-col gap-5 md:gap-10 items-center justify-center ${currentWork % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-              <div className="relative h-64 w-44 md:h-[22rem] md:w-60 rounded-lg overflow-hidden shadow-2xl shadow-cyan/20 transition-shadow duration-500 hover:shadow-cyan/40 shrink-0">
-                <img
-                  src={obra.portada_url}
-                  alt={obra.titulo}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute top-2 left-2">
-                  <span className="text-cyan text-[10px] font-bold uppercase tracking-wider bg-noir-deep/80 px-2 py-1 rounded">
-                    {obra.family}
-                  </span>
-                </div>
-                <div className="absolute bottom-2 right-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded ${
-                    obra.estado === 'publicada' ? 'text-cyan bg-cyan/20' : 'text-gold bg-gold/20'
-                  }`}>
-                    {obra.estado === 'publicada' ? 'Publicada' : 'En desarrollo'}
-                  </span>
-                </div>
-              </div>
-
-              <div className={`w-full md:w-auto md:max-w-lg text-center ${currentWork % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
-                <EditorialHeader
-                  eyebrow={obra.family === 'Boke Noir' ? 'Universo Boke Noir' : 'Novela independiente'}
-                  title={renderWorkTitle(obra.titulo)}
-                  align={currentWork % 2 === 0 ? 'left' : 'right'}
-                  eyebrowClassName="text-cyan"
-                  titleClassName="text-3xl md:text-4xl lg:text-5xl"
-                />
-                <div className={`mt-4 flex items-center justify-center gap-2 text-gray-400 text-xs md:text-sm mb-3 ${currentWork % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
-                  <Calendar size={14} />
-                  <span>{displayYear(obra)}</span>
-                </div>
-                <p className="text-cyan italic mb-3 text-sm md:text-base">
-                  "{obra.frase_gancho}"
-                </p>
-                <p className="text-text-muted leading-relaxed mb-4 text-sm md:max-w-lg">
-                  {obra.shortSynopsis}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSelectedWork(obra)}
-                  className="inline-flex items-center gap-2 text-cyan text-sm font-medium transition-all border border-cyan/30 px-4 py-2 rounded-lg hover:gap-3 hover:bg-cyan/10"
-                >
-                  VER FICHA <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <AnimatePresence>
-        {selectedWork && (
-          <motion.div
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedWork(null)}
-          >
-            <motion.article
-              role="dialog"
-              aria-modal="true"
-              aria-label={`Ficha de ${selectedWork.titulo}`}
-              className="relative w-full max-w-3xl overflow-hidden rounded-lg border border-cyan/30 bg-noir-deep shadow-[0_0_40px_rgba(0,240,255,0.12)]"
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 18, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              onClick={(event) => event.stopPropagation()}
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] shrink-0">
+            <Link
+              to="/universo"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-cyan/35 bg-cyan/10 px-3 py-1 text-cyan hover:border-cyan hover:bg-cyan/20 transition-colors whitespace-nowrap"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedWork(null)}
-                className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-cyan/30 bg-noir-deep/80 text-cyan transition-colors hover:bg-cyan/10"
-                aria-label="Cerrar ficha"
-              >
-                <X size={18} />
-              </button>
+              <span>Siguiente: Universos</span>
+              <ArrowRight size={11} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link to="/delirios" className="text-zinc-400 hover:text-gold transition-colors whitespace-nowrap">
+              Mil Vueltas
+            </Link>
+            <Link to="/autor" className="text-zinc-400 hover:text-gold transition-colors whitespace-nowrap">
+              El Autor
+            </Link>
+            <span className="hidden 2xl:inline text-zinc-600 whitespace-nowrap">© 2026</span>
+          </div>
+        </div>
+      </footer>
 
-              <div className="grid md:grid-cols-[220px_1fr]">
-                <div className="hidden bg-noir-surface/70 p-5 md:block">
-                  <img
-                    src={selectedWork.portada_url}
-                    alt={selectedWork.titulo}
-                    className="h-80 w-full rounded-lg object-cover shadow-2xl shadow-cyan/10"
-                  />
-                </div>
-
-                <div className="p-6 md:p-7">
-                  <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-cyan">
-                    {selectedWork.family} · {displayYear(selectedWork)}
-                  </p>
-                  <h2 className="font-display text-4xl uppercase tracking-wide text-gold md:text-5xl">
-                    {selectedWork.titulo}
-                  </h2>
-                  <p className="mt-3 text-base italic text-cyan">
-                    "{selectedWork.frase_gancho}"
-                  </p>
-
-                  <div className="my-5 h-px w-full bg-gradient-to-r from-cyan via-cyan/40 to-transparent" />
-
-                  <p className="max-h-40 overflow-y-auto pr-2 text-sm leading-relaxed text-text-main md:max-h-52 md:text-base">
-                    {selectedWork.sinopsis}
-                  </p>
-
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    <div className="border border-gold-border/80 p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">Estado</p>
-                      <p className="mt-2 font-heading text-lg text-gold">
-                        {selectedWork.estado === 'publicada' ? 'Publicada' : 'En desarrollo'}
-                      </p>
-                    </div>
-                    <div className="border border-gold-border/80 p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">Compra</p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {selectedWork.enlaces_compra ? (
-                          Object.entries(selectedWork.enlaces_compra).map(([store, url]) => (
-                            <a
-                              key={store}
-                              href={url}
-                              onClick={(event) => {
-                                if (url === '#') event.preventDefault();
-                              }}
-                              target={url === '#' ? undefined : '_blank'}
-                              rel={url === '#' ? undefined : 'noreferrer'}
-                              className="inline-flex items-center gap-1 border border-cyan/30 px-3 py-1.5 text-xs uppercase tracking-wider text-cyan transition-colors hover:bg-cyan/10"
-                            >
-                              {store} <ExternalLink size={12} />
-                            </a>
-                          ))
-                        ) : (
-                          <span className="text-sm text-text-muted">Enlaces pendientes.</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.article>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <PageIndicatorNav items={indicatorItems} currentIndex={currentWork} onSelect={goToWork} />
-
-      <div className="fixed bottom-8 right-8 hidden lg:flex items-center gap-2 text-text-muted text-xs font-mono uppercase tracking-wider">
-        <Landmark size={14} className="text-gold" />
-        {currentWork + 1} / {obras.length}
-      </div>
+      <ContentReaderModal
+        piece={activePiece}
+        onClose={closeReader}
+        onSelectPiece={(nextId) => openReader(nextId)}
+      />
     </div>
   );
 }

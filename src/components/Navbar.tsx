@@ -1,137 +1,149 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles, Mail } from 'lucide-react';
+import { Menu, X, Mail, Link2 } from 'lucide-react';
 import { useState } from 'react';
-import ManifestoModal from './ManifestoModal';
-import ReaderModal from './ReaderModal';
-import PendingModal, { PendingModalConfig } from './PendingModal';
-
-export const SHOWREADER_SAMPLE = {
-  title: 'EXPEDIENTE #01: La fusión de las dos pirámides',
-  chapters: [
-    {
-      id: 1,
-      title: 'I. La pirámide invertida del talento',
-      content: [
-        'Escribo novela negra bajo el sol de la Costa del Sol y programo sistemas para dinamitar el formato del libro tradicional. No son dos oficios distintos; son el mismo empeño por entender los mecanismos del engaño.',
-        'Durante décadas, la literatura y el software vivieron en parcelas aisladas. El escritor fingía no saber nada de matemáticas; el programador creía que la sintaxis de una narración no tenía rigor algorítmico. Ambos estaban equivocados.',
-        'Cuando una inteligencia artificial procesa millones de páginas en segundos, lo que colapsa no es la capacidad técnica de escribir, sino la ilusión del esfuerzo como mérito. La pirámide se ha invertido.',
-      ],
-    },
-    {
-      id: 2,
-      title: 'II. El impacto en creadores y sistemas',
-      content: [
-        'La pregunta no es si una máquina puede generar prosa competente; eso ya es un hecho contable. La verdadera fractura ocurre en el valor de la mirada: ¿quién se hace responsable de la sangre en el suelo?',
-        'En Boke Noir, el crimen nunca es solo un cadáver. Es el síntoma de una arquitectura urbana corrupta. En el código, un fallo de seguridad no es un error de tipografía; es una puerta trasera que alguien dejó abierta por desidia o cobardía.',
-        'ShowReader nació como un experimento para comprobar si una historia puede reaccionar a la respiración del lector en lugar de esperar pacientemente a que pase una hoja de celulosa.',
-      ],
-    },
-    {
-      id: 3,
-      title: 'III. Hacia la ficción reactiva',
-      content: [
-        'El papel es un monumento magnífico, pero estático. El lector contemporáneo procesa información en pulsos lumínicos, con el cerebro entrenado por interfaces rápidas y la sospecha constante de que le están vendiendo humo.',
-        'La ficción interactiva nativa no consiste en elegir caminos ramificados infantiles. Consiste en modular la tensión dramática mediante ritmo visual, contrastes tipográficos y micro-frecuencias narrativas.',
-        'Bienvenido a la resistencia analógica programada desde el abismo digital. Lee despacio: aquí nadie regala finales felices.',
-      ],
-    },
-  ],
-};
+import ContactModal from './ContactModal';
 
 export default function Navbar() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [manifestoOpen, setManifestoOpen] = useState(false);
-  const [readerOpen, setReaderOpen] = useState(false);
-  const [pendingModal, setPendingModal] = useState<PendingModalConfig | null>(null);
-
-  // Bandera para publicar u ocultar el acceso directo a ShowReader junto a Contacto
-  // (Mantener en false hasta que el proyecto esté avanzado y listo para lanzamiento)
-  const SHOW_SHOWREADER_NAV = false;
+  const [contactOpen, setContactOpen] = useState(false);
 
   const links = [
-    { to: '/', label: 'EL PORTAL' },
-    { to: '/mapa', label: 'BOKE NOIR' },
-    { to: '/timeline', label: 'MIL VUELTAS' },
-    { to: '/ensayos', label: 'ENSAYOS' },
+    {
+      to: '/novelas',
+      label: 'NOVELAS',
+      match: ['/novelas', '/obras'],
+      badge: '01 · LIBRERÍA',
+      thumb: '/images/reglas-noche-optimized.webp',
+      thumbClass: 'object-cover',
+      subtitle: 'Cinco títulos y extractos gratis',
+      desc: 'Saga Boke Noir y thrillers independientes listos para leer al instante.',
+    },
+    {
+      to: '/universo',
+      label: 'UNIVERSOS',
+      match: ['/universo', '/mapa'],
+      badge: '02 · TRES TERRITORIOS',
+      thumb: '/images/pequena-fenicia.webp',
+      thumbClass: 'object-cover',
+      subtitle: 'Boke Noir, Lobo y Justicieros',
+      desc: 'Tres universos narrativos, avances en vivo y mapa criminal costeño.',
+    },
+    {
+      to: '/delirios',
+      label: 'MIL VUELTAS',
+      match: ['/delirios', '/ensayos', '/timeline'],
+      badge: '03 · MENTE INQUIETA',
+      thumb: '/images/autor-fama/nobel-camisa-flores.jpg',
+      thumbClass: 'object-cover object-[50%_20%]',
+      subtitle: 'Zoológico, Cine e IA sin humo',
+      desc: 'No es un blog: sátiras cotidianas, autopsias de guion y ensayos anti-hype.',
+    },
+    {
+      to: '/autor',
+      label: 'EL AUTOR',
+      match: ['/autor', '/manifiesto'],
+      badge: '04 · DOS CARAS',
+      thumb: '/images/autor.webp',
+      thumbClass: 'bg-white object-cover object-top',
+      subtitle: 'Real ⇄ Biografía Apócrifa',
+      desc: 'Manifiesto Imprudente, redes reales y las 6 láminas apócrifas.',
+    },
   ];
 
-  const handleOpenContact = () => {
-    setPendingModal({
-      title: 'Contacto Directo',
-      eyebrow: 'Despacho Oficial',
-      badge: 'Email',
-      description:
-        'No esperes que te conteste de inmediato. Para asuntos editoriales, adaptaciones o alianzas técnicas escribe a contacto@urielmonteroseijas.com.',
-    });
-  };
+  const isHomeActive = location.pathname === '/' || location.pathname === '/portal';
+
+  const isLinkActive = (prefixes: string[]) =>
+    prefixes.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 bg-[#0a0a0c]/90 backdrop-blur-md h-16 sm:h-[72px] flex items-center">
+      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 bg-[#0a0a0c]/92 backdrop-blur-md h-16 sm:h-[72px] flex items-center">
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 h-full">
-          {/* Izquierda: Logotipo Boke Noir + Nombre del autor (apunta a /autor) */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0 pr-4 sm:pr-8 border-r border-white/10 lg:border-white/10">
-            <button
-              type="button"
-              onClick={() => setManifestoOpen(true)}
-              className="group rounded-full transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
-              aria-label="Abrir manifiesto Uriel Montero Seijas"
-              title="Manifiesto Imprudente"
-            >
-              <img
-                src="/images/logo-boke-noir.png"
-                alt="Logo Boke Noir"
-                className="h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-full drop-shadow-[0_0_10px_rgba(0,229,255,0.4)] transition-[filter] duration-300 group-hover:drop-shadow-[0_0_18px_rgba(0,229,255,0.8)]"
-              />
-            </button>
-            <Link to="/autor" className="flex items-center gap-1 sm:gap-1.5 group" title="El Autor · Uriel Montero Seijas">
-              <span className="font-display text-sm sm:text-lg md:text-xl text-gold tracking-widest group-hover:brightness-110 transition-all">URIEL</span>
-              <span className="font-display text-sm sm:text-lg md:text-xl text-[#e6edf3] tracking-widest">MONTERO</span>
-              <span className="font-display text-sm sm:text-lg md:text-xl text-gold tracking-widest group-hover:brightness-110 transition-all">SEIJAS</span>
-            </Link>
-          </div>
+          {/* Izquierda: Logotipo Boke Noir + Nombre del autor -> ambos llevan a Inicio (/) */}
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className={`flex items-center gap-3 sm:gap-3.5 shrink-0 pr-4 sm:pr-7 border-r border-white/10 group transition-all ${
+              isHomeActive ? 'drop-shadow-[0_0_12px_rgba(212,175,55,0.45)]' : ''
+            }`}
+            title="Inicio · Uriel Montero Seijas"
+          >
+            <img
+              src="/images/logo-boke-noir-small.webp"
+              alt="Logo Boke Noir"
+              className="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-full drop-shadow-[0_0_10px_rgba(0,229,255,0.35)] transition-[filter] duration-300 group-hover:drop-shadow-[0_0_16px_rgba(0,229,255,0.75)]"
+            />
+            <span className="flex items-center gap-1 sm:gap-1.5">
+              <span className="font-display text-sm sm:text-lg xl:text-xl text-gold tracking-widest group-hover:brightness-110 transition-all">
+                URIEL
+              </span>
+              <span
+                className={`font-display text-sm sm:text-lg xl:text-xl tracking-widest transition-colors ${
+                  isHomeActive ? 'text-white' : 'text-[#e6edf3]'
+                }`}
+              >
+                MONTERO
+              </span>
+              <span className="font-display text-sm sm:text-lg xl:text-xl text-gold tracking-widest group-hover:brightness-110 transition-all">
+                SEIJAS
+              </span>
+            </span>
+          </Link>
 
-          {/* Centro/Menú principal: El Portal, Boke Noir, Mil Vueltas, Ensayos */}
+          {/* Centro: 4 secciones limpias orientadas al lector con miniatura al pasar el ratón */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-3 mr-auto pl-2 xl:pl-4">
-            {links.map((l) => {
-              const isActive =
-                l.to === '/'
-                  ? location.pathname === '/'
-                  : location.pathname === l.to || location.pathname.startsWith(l.to);
+            {links.map((item) => {
+              const active = isLinkActive(item.match);
               return (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className={`link-nav flex h-8 px-3 items-center justify-center text-center whitespace-nowrap text-xs xl:text-sm font-medium transition-all ${
-                    isActive ? 'active text-cyan' : 'text-[#8b949e] hover:text-[#e6edf3]'
-                  }`}
-                >
-                  {l.label}
-                </Link>
+                <div key={item.to} className="relative group/nav">
+                  <Link
+                    to={item.to}
+                    className={`link-nav flex h-8 px-3 items-center justify-center text-center whitespace-nowrap text-xs xl:text-sm font-medium transition-all ${
+                      active ? 'active text-cyan' : 'text-[#9aa4b0] hover:text-[#e6edf3]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none opacity-0 translate-y-1.5 group-hover/nav:opacity-100 group-hover/nav:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50 w-64"
+                  >
+                    <div className="preview-bubble-top p-2.5">
+                      <div className="flex items-center justify-between mb-1.5 px-0.5">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gold font-bold">
+                          {item.badge}
+                        </span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_6px_#00e5ff]" />
+                      </div>
+                      <div className="relative h-24 w-full overflow-hidden rounded-lg border border-white/10 bg-black">
+                        <img
+                          src={item.thumb}
+                          alt=""
+                          className={`h-full w-full ${item.thumbClass}`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/85 via-transparent to-transparent" />
+                      </div>
+                      <p className="mt-2 font-heading text-xs uppercase tracking-wide text-white font-bold">
+                        {item.subtitle}
+                      </p>
+                      <p className="mt-1 text-[11px] text-[#9aa4b0] leading-snug line-clamp-2">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
 
-          {/* Extremo derecho: ShowReader (proyecto independiente ocultable) + Botón CONTACTO */}
+          {/* Extremo derecho: Contacto directo funcional */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-            {SHOW_SHOWREADER_NAV && (
-              <button
-                type="button"
-                onClick={() => setReaderOpen(true)}
-                className="px-3 py-1.5 rounded border border-cyan/40 bg-cyan/10 text-cyan text-xs uppercase tracking-wider font-heading hover:border-cyan hover:bg-cyan/20 hover:shadow-[0_0_12px_rgba(0,229,255,0.35)] transition-all flex items-center gap-1.5 font-bold"
-                title="Abrir visor interactivo ShowReader"
-              >
-                <Sparkles size={13} className="text-cyan animate-pulse" />
-                <span>SHOWREADER</span>
-                <span className="text-[9px] font-mono uppercase bg-cyan/25 text-cyan px-1 py-0.5 rounded border border-cyan/40">DEV</span>
-              </button>
-            )}
-
             <button
               type="button"
-              onClick={handleOpenContact}
-              className="px-3.5 py-1.5 rounded border border-gold/40 text-gold text-xs uppercase tracking-wider font-heading hover:border-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all flex items-center gap-1.5"
+              onClick={() => setContactOpen(true)}
+              className="px-3.5 py-1.5 rounded border border-gold/45 text-gold text-xs uppercase tracking-wider font-heading hover:border-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all flex items-center gap-1.5"
             >
               <Mail size={13} className="text-gold" />
               <span>CONTACTO</span>
@@ -141,9 +153,10 @@ export default function Navbar() {
           {/* Botón hamburguesa móvil */}
           <button
             type="button"
-            className="lg:hidden text-[#e6edf3] hover:text-cyan transition-colors p-1"
+            className="lg:hidden text-[#e6edf3] hover:text-cyan transition-colors p-1.5"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Menú principal"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -151,49 +164,51 @@ export default function Navbar() {
 
         {/* Menú móvil */}
         {mobileOpen && (
-          <div className="lg:hidden glass border-t border-white/10 bg-[#0a0a0c]/95">
+          <div className="lg:hidden absolute top-full left-0 right-0 glass border-t border-white/10 bg-[#0a0a0c]/95 shadow-2xl">
             <div className="px-5 py-4 flex flex-col gap-3">
-              {links.map((l) => {
-                const isActive =
-                  l.to === '/'
-                    ? location.pathname === '/'
-                    : location.pathname === l.to || location.pathname.startsWith(l.to);
+              <Link
+                to="/"
+                className={`link-nav py-2 text-left text-sm ${
+                  isHomeActive ? 'active text-cyan' : 'text-[#9aa4b0]'
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                INICIO
+              </Link>
+              {links.map((item) => {
+                const active = isLinkActive(item.match);
                 return (
                   <Link
-                    key={l.label}
-                    to={l.to}
+                    key={item.to}
+                    to={item.to}
                     className={`link-nav py-2 text-left text-sm ${
-                      isActive ? 'active text-cyan' : 'text-[#8b949e]'
+                      active ? 'active text-cyan' : 'text-[#9aa4b0]'
                     }`}
                     onClick={() => setMobileOpen(false)}
                   >
-                    {l.label}
+                    {item.label}
                   </Link>
                 );
               })}
-              <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
-                {SHOW_SHOWREADER_NAV && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setReaderOpen(true);
-                    }}
-                    className="w-full py-2 px-3 text-center rounded border border-cyan bg-cyan/15 text-cyan text-xs uppercase tracking-wider font-heading font-semibold flex items-center justify-center gap-1.5"
-                  >
-                    <Sparkles size={13} className="text-cyan animate-pulse" />
-                    <span>SHOWREADER</span>
-                  </button>
-                )}
+              <Link
+                to="/enlaces"
+                className="inline-flex items-center gap-2 py-2 text-xs font-mono uppercase tracking-wider text-cyan"
+                onClick={() => setMobileOpen(false)}
+              >
+                <Link2 size={14} />
+                <span>Enlaces rápidos (/enlaces)</span>
+              </Link>
+              <div className="pt-3 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
-                    handleOpenContact();
+                    setContactOpen(true);
                   }}
-                  className="w-full py-2 px-3 text-center rounded border border-gold/40 text-gold text-xs uppercase tracking-wider font-heading"
+                  className="w-full py-2.5 px-3 text-center rounded border border-gold/45 text-gold text-xs uppercase tracking-wider font-heading flex items-center justify-center gap-2"
                 >
-                  CONTACTO
+                  <Mail size={14} />
+                  <span>CONTACTO</span>
                 </button>
               </div>
             </div>
@@ -201,14 +216,7 @@ export default function Navbar() {
         )}
       </nav>
 
-      <ManifestoModal open={manifestoOpen} onClose={() => setManifestoOpen(false)} />
-      <ReaderModal
-        isOpen={readerOpen}
-        onClose={() => setReaderOpen(false)}
-        bookTitle={SHOWREADER_SAMPLE.title}
-        chapters={SHOWREADER_SAMPLE.chapters}
-      />
-      <PendingModal config={pendingModal} onClose={() => setPendingModal(null)} />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }

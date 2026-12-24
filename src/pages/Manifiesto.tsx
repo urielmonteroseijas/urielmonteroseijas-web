@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import SiteFooterBar from '../components/SiteFooterBar';
 
 const declaraciones = [
   { texto: "No creo en las reglas", subtexto: "me gusta romper hasta las mías" },
@@ -74,7 +75,7 @@ export default function Manifiesto() {
       </section>
 
       {/* Separador final */}
-      <section className="py-16">
+      <section className="pt-16 pb-24">
         <div className="max-w-xl mx-auto px-4">
           <motion.div 
             className="text-center"
@@ -91,6 +92,9 @@ export default function Manifiesto() {
           </motion.div>
         </div>
       </section>
+
+      {/* Pie de página homologado */}
+      <SiteFooterBar />
     </div>
   );
 }

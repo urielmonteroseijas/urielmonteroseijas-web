@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, ChevronLeft, ChevronRight, ShoppingCart } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { novelasOtras } from '../data/novelas';
 
 export default function NovelaOtraDetail() {
@@ -78,23 +78,17 @@ export default function NovelaOtraDetail() {
 
             {/* Actions - Solo Comprar, sin Leer */}
             <div className="flex flex-wrap gap-4">
-              {novela.enlaces_compra && Object.keys(novela.enlaces_compra).length > 0 && (
-                <button className="btn-cyan flex items-center gap-2">
-                  <ShoppingCart size={18} />
-                  Comprar
-                </button>
-              )}
             </div>
 
             {/* Purchase links */}
-            {novela.enlaces_compra && Object.keys(novela.enlaces_compra).length > 0 && (
+            {novela.enlaces_compra && Object.values(novela.enlaces_compra).some(url => /^https?:\/\//i.test(url)) && (
               <div className="mt-6 pt-6 border-t border-gray-800">
                 <p className="text-sm text-gray-500 mb-3">Disponible en:</p>
                 <div className="flex flex-wrap gap-3">
-                  {Object.entries(novela.enlaces_compra).map(([store]) => (
+                  {Object.entries(novela.enlaces_compra).filter(([, url]) => /^https?:\/\//i.test(url)).map(([store, url]) => (
                     <a
                       key={store}
-                      href="#"
+                      href={url}
                       className="text-sm text-cyan hover:text-white transition-colors"
                     >
                       {store}

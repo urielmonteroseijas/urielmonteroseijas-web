@@ -2,9 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Archive,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   FileText,
   Globe2,
@@ -12,7 +9,9 @@ import {
   PenLine,
 } from 'lucide-react';
 import EditorialHeader from '../components/EditorialHeader';
-import PageIndicatorNav from '../components/PageIndicatorNav';
+import SliderNavigationArrows, { SliderArrowItem } from '../components/SliderNavigationArrows';
+import SiteFooterBar from '../components/SiteFooterBar';
+import SectionDropdownMenu from '../components/SectionDropdownMenu';
 
 interface MapSlide {
   id: string;
@@ -79,174 +78,81 @@ const renderSplitTitle = (title: string) => (
   </>
 );
 
+const galleryImages: Record<string, string> = {
+  territorio: '/images/char-boss.jpg',
+  sitios: '/images/char-femme.jpg',
+  obra: '/images/char-protagonist.jpg',
+  laboratorio: '/images/char-informant.jpg',
+  senales: '/images/char-cop.jpg',
+};
+
 export default function Archivo() {
   const [currentEntry, setCurrentEntry] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
   const entry = entries[currentEntry];
-  const indicatorItems = entries.map((item) => ({
-    id: item.id,
-    title: item.type,
-    subtitle: item.eyebrow,
-    preview: (
-      <div className="h-screen w-screen bg-noir-deep relative flex items-center justify-center overflow-hidden px-16">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan/5 via-transparent to-transparent" />
-        <div className="relative max-w-3xl text-center">
-          <div className="mx-auto mb-7 grid h-16 w-16 place-items-center border border-gold-border bg-noir-surface/70 shadow-glow-gold">
-            <Archive className="text-gold" size={28} />
-          </div>
-          <EditorialHeader
-            eyebrow={item.eyebrow}
-            title={renderSplitTitle(item.title)}
-            titleClassName="text-7xl"
-          />
-          <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-text-main">{item.body}</p>
-        </div>
-      </div>
-    ),
-  }));
 
   const goToEntry = (index: number) => {
     if (index >= 0 && index < entries.length) {
       setCurrentEntry(index);
-      setMenuOpen(false);
     }
   };
   const prevEntry = () => goToEntry(currentEntry - 1);
   const nextEntry = () => goToEntry(currentEntry + 1);
 
+  const prevEntryItem = currentEntry > 0 ? entries[currentEntry - 1] : null;
+  const nextEntryItem = currentEntry < entries.length - 1 ? entries[currentEntry + 1] : null;
+
+  const prevItem: SliderArrowItem | undefined = prevEntryItem ? {
+    id: prevEntryItem.id,
+    title: prevEntryItem.type,
+    subtitle: prevEntryItem.eyebrow,
+    kicker: prevEntryItem.eyebrow,
+    heading: prevEntryItem.title,
+    excerpt: prevEntryItem.body,
+    image: galleryImages[prevEntryItem.id],
+    icon: prevEntryItem.icon,
+  } : undefined;
+
+  const nextItem: SliderArrowItem | undefined = nextEntryItem ? {
+    id: nextEntryItem.id,
+    title: nextEntryItem.type,
+    subtitle: nextEntryItem.eyebrow,
+    kicker: nextEntryItem.eyebrow,
+    heading: nextEntryItem.title,
+    excerpt: nextEntryItem.body,
+    image: galleryImages[nextEntryItem.id],
+    icon: nextEntryItem.icon,
+  } : undefined;
+
   return (
     <div className="min-h-screen bg-noir-deep film-grain relative overflow-hidden">
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan/5 via-transparent to-transparent z-0" />
 
-      {/* Imagen de fondo con opacidad y transición a negro */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.2 }}
-        transition={{ duration: 1.5 }}
-        className="fixed left-0 bottom-0 top-0 w-full md:w-[60%] lg:w-[50%] z-0 pointer-events-none mix-blend-luminosity grayscale"
-      >
-        <img 
-          src="/images/char-informant.jpg" 
-          alt="" 
-          className="w-full h-full object-cover object-left md:object-left-bottom"
-          style={{ maskImage: 'linear-gradient(to right, black 30%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to right, black 30%, transparent 90%)' }}
+      {/* Menú desplegable flotante con iconos y efecto hover */}
+      <div className="fixed top-24 left-6 sm:left-8 md:left-12 z-50">
+        <SectionDropdownMenu
+          items={entries.map((e) => ({
+            id: e.id,
+            icon: e.icon,
+            title: e.type,
+            subtitle: e.eyebrow,
+          }))}
+          currentIndex={currentEntry}
+          onSelect={goToEntry}
         />
-      </motion.div>
-
-      <div className="fixed top-24 left-8 md:left-12 z-50">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="relative flex h-10 w-56 items-center gap-2 px-4 py-2 backdrop-blur-xl bg-noir-deep/80 border border-cyan/30 rounded-lg hover:border-cyan transition-all duration-300 group"
-        >
-          <span className="text-cyan">{entry.icon}</span>
-          <span className="min-w-0 flex-1 truncate font-heading text-sm uppercase tracking-wide text-gold">
-            {entry.type}
-          </span>
-          <ChevronDown
-            size={16}
-            className={`text-cyan transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}`}
-          />
-        </button>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 mt-3 z-50"
-            >
-              <div className="absolute -top-2 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-cyan/30" />
-              <div className="absolute -top-[6px] left-[25px] w-0 h-0 border-l-[7px] border-r-[7px] border-b-[7px] border-l-transparent border-r-transparent border-b-noir-deep/95" />
-
-              <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/20 rounded-xl p-3 shadow-2xl shadow-cyan/10 min-w-[260px]">
-                <nav className="space-y-1">
-                  {entries.map((item, idx) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => goToEntry(idx)}
-                      className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-300 text-left group ${
-                        currentEntry === idx ? 'bg-cyan/10 border border-cyan/30' : 'hover:bg-white/5'
-                      }`}
-                    >
-                      <span className={`${currentEntry === idx ? 'text-cyan' : 'text-gray-500 group-hover:text-cyan'}`}>
-                        {item.icon}
-                      </span>
-                      <div className="flex-1">
-                        <p className={`font-heading text-sm uppercase tracking-wide ${currentEntry === idx ? 'text-cyan' : 'text-gold'}`}>
-                          {item.type}
-                        </p>
-                        <p className="text-gray-500 text-xs">{item.eyebrow}</p>
-                      </div>
-                    </button>
-                  ))}
-                </nav>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
-      <div className="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 z-40 hidden md:block group">
-        <button
-          type="button"
-          onClick={prevEntry}
-          disabled={currentEntry === 0}
-          className={`w-12 h-12 rounded-full border border-cyan/50 flex items-center justify-center transition-all duration-300 ${
-            currentEntry === 0
-              ? 'opacity-30 cursor-not-allowed'
-              : 'hover:bg-cyan/20 hover:border-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]'
-          }`}
-        >
-          <ChevronLeft className="text-cyan" size={24} />
-        </button>
-        {currentEntry > 0 && (
-          <div className="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-            <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/30 rounded-lg p-3 shadow-xl min-w-[180px]">
-              <div className="flex items-center gap-2">
-                <span className="text-cyan">{entries[currentEntry - 1].icon}</span>
-                <div>
-                  <p className="text-xs font-heading uppercase text-gold">{entries[currentEntry - 1].type}</p>
-                  <p className="text-gray-500 text-[10px]">{entries[currentEntry - 1].eyebrow}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* Flechas de navegación con miniaturas */}
+      <SliderNavigationArrows
+        prevItem={prevItem}
+        nextItem={nextItem}
+        onPrev={prevEntry}
+        onNext={nextEntry}
+        hasPrev={currentEntry > 0}
+        hasNext={currentEntry < entries.length - 1}
+        fallbackImage="/images/char-informant.jpg"
+      />
 
-      <div className="fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:block group">
-        <button
-          type="button"
-          onClick={nextEntry}
-          disabled={currentEntry === entries.length - 1}
-          className={`w-12 h-12 rounded-full border border-cyan/50 flex items-center justify-center transition-all duration-300 ${
-            currentEntry === entries.length - 1
-              ? 'opacity-30 cursor-not-allowed'
-              : 'hover:bg-cyan/20 hover:border-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]'
-          }`}
-        >
-          <ChevronRight className="text-cyan" size={24} />
-        </button>
-        {currentEntry < entries.length - 1 && (
-          <div className="absolute right-14 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-            <div className="backdrop-blur-xl bg-noir-deep/95 border border-cyan/30 rounded-lg p-3 shadow-xl min-w-[180px]">
-              <div className="flex items-center gap-2">
-                <span className="text-cyan">{entries[currentEntry + 1].icon}</span>
-                <div>
-                  <p className="text-xs font-heading uppercase text-gold">{entries[currentEntry + 1].type}</p>
-                  <p className="text-gray-500 text-[10px]">{entries[currentEntry + 1].eyebrow}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="min-h-screen flex items-center justify-center lg:justify-end px-4 pt-24 pb-24 lg:pr-32 xl:pr-48 relative z-10">
+      <main className="relative z-10 flex-1 min-h-screen flex items-center justify-center lg:justify-end px-4 pt-28 pb-32 md:px-20 md:pt-32 md:pb-36 lg:pr-32 xl:pr-48">
         <AnimatePresence mode="wait">
           <motion.section
             key={entry.id}
@@ -273,9 +179,10 @@ export default function Archivo() {
             </div>
           </motion.section>
         </AnimatePresence>
-      </div>
+      </main>
 
-      <PageIndicatorNav items={indicatorItems} currentIndex={currentEntry} onSelect={goToEntry} />
+      {/* Pie de página con drop-up y redes sociales */}
+      <SiteFooterBar />
     </div>
   );
 }

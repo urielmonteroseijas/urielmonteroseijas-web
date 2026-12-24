@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, ChevronLeft, ChevronRight, ShoppingCart, BookOpen } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
 import { novelasBokeNoir } from '../data/novelas';
 import ReaderModal from '../components/ReaderModal';
 
 export default function NovelaBokeDetail() {
   const { slug } = useParams();
-  const [readerOpen, setReaderOpen] = useState(false);
+  const [readerOpen, setReaderOpen] = useState(() => window.location.hash === '#leer');
   
   const currentIndex = novelasBokeNoir.findIndex(n => n.slug === slug);
   const novela = novelasBokeNoir[currentIndex];
@@ -85,12 +85,6 @@ export default function NovelaBokeDetail() {
 
             {/* Actions */}
             <div className="flex flex-wrap gap-4">
-              {novela.enlaces_compra && Object.keys(novela.enlaces_compra).length > 0 && (
-                <button className="btn-cyan flex items-center gap-2">
-                  <ShoppingCart size={18} />
-                  Comprar
-                </button>
-              )}
               
               {novela.extracto && novela.extracto.length > 0 && (
                 <button 
@@ -104,14 +98,14 @@ export default function NovelaBokeDetail() {
             </div>
 
             {/* Purchase links */}
-            {novela.enlaces_compra && Object.keys(novela.enlaces_compra).length > 0 && (
+            {novela.enlaces_compra && Object.values(novela.enlaces_compra).some(url => /^https?:\/\//i.test(url)) && (
               <div className="mt-6 pt-6 border-t border-gray-800">
                 <p className="text-sm text-gray-500 mb-3">Disponible en:</p>
                 <div className="flex flex-wrap gap-3">
-                  {Object.entries(novela.enlaces_compra).map(([store]) => (
+                  {Object.entries(novela.enlaces_compra).filter(([, url]) => /^https?:\/\//i.test(url)).map(([store, url]) => (
                     <a
                       key={store}
-                      href="#"
+                      href={url}
                       className="text-sm text-cyan hover:text-white transition-colors"
                     >
                       {store}

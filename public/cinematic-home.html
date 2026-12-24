@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uriel Montero Seijas — Ficción Criminal, Ensayo Crítico & Sistemas Narrativos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. VARIABLES CSS Y ATMÓSFERA VISUAL
+       ========================================================================== */
+    :root {
+      --bg-noir: #0a0a0c;
+      --bg-surface: #0d1216;
+      --bg-glass: rgba(10, 10, 12, 0.85);
+      --bg-modal: rgba(10, 10, 12, 0.96);
+      
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.12);
+      --cyan-glow: rgba(0, 229, 255, 0.45);
+      --gold: #D4AF37;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-cyan: rgba(0, 229, 255, 0.45);
+      --border-gold: rgba(212, 175, 55, 0.4);
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-noir);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Grano y viñeta noir */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 25% 25%, rgba(0, 229, 255, 0.06) 0%, transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    }
+
+    /* ==========================================================================
+       CABECERA SUPERIOR FIJA
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+      margin-right: 2.5rem;
+      padding-right: 2rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4));
+      transition: filter var(--transition-normal), transform var(--transition-normal);
+    }
+
+    .brand-group:hover .brand-logo {
+      filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.8));
+      transform: scale(1.05);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand-title span {
+      color: var(--text-main);
+      font-weight: 400;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      list-style: none;
+      margin-right: auto;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-muted);
+      border-radius: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0.5rem;
+      right: 0.5rem;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+      pointer-events: none;
+    }
+
+    .nav-link:hover {
+      color: var(--cyan);
+    }
+
+    .nav-link:hover::after {
+      opacity: 1;
+    }
+
+    .nav-link.active {
+      color: var(--cyan);
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    .nav-link.active::after {
+      opacity: 1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-top-contact {
+      padding: 0.45rem 0.95rem;
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .btn-top-contact:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .btn-top-showreader {
+      padding: 0.45rem 1rem;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+      transition: all var(--transition-normal);
+    }
+
+    .btn-top-showreader:hover {
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--cyan-glow);
+    }
+
+    /* ==========================================================================
+       BARRA SEPARADORA ENTRE CABECERA Y ÁREA DE CONTENIDO
+       ========================================================================== */
+    .content-separator-bar {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      height: 38px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2.5rem;
+      background: rgba(10, 10, 12, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .content-separator-inner {
+      width: 100%;
+      max-width: 1536px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .separator-line-left,
+    .separator-line-right {
+      flex: 1;
+      height: 1px;
+    }
+
+    .separator-line-left {
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), var(--gold));
+    }
+
+    .separator-line-right {
+      background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0.4), transparent);
+    }
+
+    .separator-label {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+      padding: 3px 0;
+    }
+
+    /* ==========================================================================
+       ESTRUCTURA DE 3 FRANJAS (100VH SIN SCROLL FORZADO)
+       ========================================================================== */
+    .main-viewport {
+      position: relative;
+      z-index: 10;
+      height: 100vh;
+      width: 100%;
+      max-width: 1536px;
+      margin: 0 auto;
+      padding: 102px 2.5rem 56px;
+      display: grid;
+      grid-template-columns: 240px 1fr 240px;
+      align-items: stretch;
+      gap: 2.5rem;
+      box-sizing: border-box;
+    }
+
+    /* --------------------------------------------------------------------------
+       1. FRANJA IZQUIERDA: Navegación Directa ("SISTEMA // PARADAS")
+       -------------------------------------------------------------------------- */
+    .left-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: 240px;
+      z-index: 20;
+    }
+
+    .direct-nav-wrapper {
+      width: 100%;
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.15rem 1rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .direct-nav-header {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .direct-nav-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .direct-nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .direct-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .direct-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.8rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 9px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition-normal);
+      position: relative;
+    }
+
+    .direct-nav-item:hover {
+      border-color: rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.06);
+      color: #FFF;
+      transform: translateX(3px);
+    }
+
+    .direct-nav-item.active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      color: #FFF;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+    }
+
+    .direct-nav-idx {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .direct-nav-item.active .direct-nav-idx {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+    }
+
+    .direct-nav-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .direct-nav-title {
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #FFF;
+    }
+
+    .direct-nav-item.active .direct-nav-title {
+      color: var(--cyan);
+    }
+
+    .direct-nav-sub {
+      font-family: var(--font-body);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* --------------------------------------------------------------------------
+       2. ZONA CENTRAL HOMOLOGADA (.center-stage - 56%)
+       -------------------------------------------------------------------------- */
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      padding: 0; /* Sin padding superior que empuje el título hacia abajo */
+      box-sizing: border-box;
+      min-height: 0;
+      z-index: 20;
+      text-align: center;
+      width: 100%;
+    }
+
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0;
+      box-sizing: border-box;
+      transition: opacity var(--transition-normal), transform var(--transition-normal);
+    }
+
+    .stage-top-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0;
+      width: 100%;
+    }
+
+    .stage-cards-grid-wrapper {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .main-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #FFF;
+      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .main-title .gold-part {
+      color: var(--gold);
+    }
+
+    .title-glow-line {
+      width: 220px;
+      height: 2px;
+      margin: 0.75rem auto 1.35rem;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.7);
+    }
+
+    .narrative-desc {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      line-height: 1.65;
+      color: rgba(230, 237, 243, 0.92);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    /* Botonera de acción (.cta-group) */
+    .cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta {
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid var(--border-cyan);
+      color: #FFF;
+      padding: 0.65rem 1.4rem;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      transition: all var(--transition-normal);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-cta:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.14);
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* --------------------------------------------------------------------------
+       3. FRANJA DERECHA: Cápsula de Identidad Fija (.right-rail - 22%)
+       -------------------------------------------------------------------------- */
+    .right-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 240px;
+      z-index: 20;
+    }
+
+    .identity-capsule {
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      transition: all var(--transition-normal);
+    }
+
+    .identity-capsule:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 0.85rem;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(100%) contrast(120%);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 18px var(--cyan-glow);
+      padding: 2px;
+      background: #000;
+    }
+
+    .avatar-dot {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--bg-noir);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .author-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+
+    .author-excerpt {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      padding: 0 0.3rem;
+    }
+
+    .btn-view-bio {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.55rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all var(--transition-normal);
+    }
+
+    .btn-view-bio:hover {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    /* ==========================================================================
+       BARRA INFERIOR FIJA TIPO TRANSPORTE (.bottom-nav-bar)
+       ========================================================================== */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(10, 10, 12, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-seq-btn-wrapper {
+      position: relative;
+    }
+
+    .btn-seq-nav {
+      background: rgba(10, 10, 12, 0.8);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all var(--transition-normal);
+    }
+
+    .btn-seq-nav:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    /* Tooltip preview en hover con glow cian */
+    .seq-tooltip {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      width: 260px;
+      background: var(--bg-modal);
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      padding: 0.85rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .nav-seq-btn-wrapper.left .seq-tooltip {
+      left: 0;
+    }
+
+    .nav-seq-btn-wrapper.right .seq-tooltip {
+      right: 0;
+    }
+
+    .nav-seq-btn-wrapper:hover .seq-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .seq-tooltip-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .seq-tooltip-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seq-tooltip-desc {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .seq-tooltip-caret {
+      position: absolute;
+      bottom: -7px;
+      width: 14px;
+      height: 14px;
+      transform: rotate(45deg);
+      background: #0a0a0c;
+      border-right: 1px solid rgba(0, 229, 255, 0.5);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.5);
+      z-index: 10;
+    }
+
+    .nav-seq-btn-wrapper.left .seq-tooltip-caret {
+      left: 20px;
+    }
+
+    .nav-seq-btn-wrapper.right .seq-tooltip-caret {
+      right: 20px;
+    }
+
+    /* Indicador estático de estado (sin duplicidad de clics) */
+    .footer-center-status {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.45rem 1.4rem;
+      border-radius: 9999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      user-select: none;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-center-status .status-index {
+      color: var(--gold);
+    }
+
+    .footer-center-status .status-sep {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .footer-center-status .status-title {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+    }
+
+    /* ==========================================================================
+       4. SISTEMA DE CONTENEDOR Y VENTANAS EMERGENTES (MODALES)
+       ========================================================================== */
+    .noir-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .noir-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .noir-modal-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-modal);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .noir-modal-backdrop.open .noir-modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #FFF;
+      margin-top: 0.25rem;
+    }
+
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-close-modal:hover {
+      color: #FFF;
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .modal-scroll-area {
+      padding: 1.5rem;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(230, 237, 243, 0.9);
+    }
+
+    .modal-lead {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold);
+      border-left: 2px solid var(--cyan);
+      padding-left: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-footer-caption {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    @media (max-width: 1024px) {
+      .main-viewport {
+        grid-template-columns: 1fr;
+        padding-top: 85px;
+        padding-bottom: 75px;
+        overflow-y: auto;
+      }
+      .left-rail, .right-rail {
+        display: none;
+      }
+      .nav-menu {
+        display: none;
+      }
+      .status-title {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="ambient-glow"></div>
+
+  <!-- ==========================================================================
+       CABECERA SUPERIOR FIJA
+       ========================================================================== -->
+  <header class="top-bar">
+    <a href="/" class="brand-group">
+      <img src="/images/logo-boke-noir.png" alt="Logo Boke Noir" class="brand-logo">
+      <div class="brand-title">URIEL <span>MONTERO</span> SEIJAS</div>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-menu">
+        <li><a href="/autor" class="nav-link">EL AUTOR</a></li>
+        <li><a href="/mapa" class="nav-link">BOKE NOIR</a></li>
+        <li><a href="/timeline" class="nav-link">MIL VUELTAS</a></li>
+        <li><a href="#" class="nav-link" id="navQuantumCore">QUANTUM CORE</a></li>
+      </ul>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="btn-top-contact" id="btnTopContact">CONTACTO</button>
+      <button type="button" class="btn-top-showreader" id="btnTopShowReader">ABRIR SHOWREADER</button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       BARRA SEPARADORA ENTRE CABECERA Y ÁREA DE CONTENIDO
+       ========================================================================== -->
+  <div class="content-separator-bar" id="contentSeparatorBar">
+    <div class="content-separator-inner">
+      <div class="separator-line-left"></div>
+      <span class="separator-label" id="separatorLabel">01 // CREADOR MULTIDISCIPLINAR</span>
+      <div class="separator-line-right"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ESTRUCTURA DE 3 FRANJAS (100VH SIN SCROLL FORZADO)
+       ========================================================================== -->
+  <main class="main-viewport">
+    
+    <!-- 1. FRANJA IZQUIERDA: Navegación Directa ("SISTEMA // PARADAS") -->
+    <aside class="left-rail" aria-label="Navegación directa por paradas">
+      <div class="direct-nav-wrapper">
+        <div class="direct-nav-header">
+          <span class="direct-nav-eyebrow">SISTEMA // PARADAS</span>
+          <span class="direct-nav-dot"></span>
+        </div>
+        <nav class="direct-nav-list" id="directNavList">
+          <!-- Generado dinámicamente -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 2. ZONA CENTRAL HOMOLOGADA (.center-stage - 56%) -->
+    <section class="center-stage" aria-live="polite">
+      <div class="stage-wrapper" id="stageWrapper">
+        <div class="stage-top-content">
+          <h1 class="main-title" id="stageTitle"><span class="gold-part">URIEL</span> <span class="white-part">MONTERO SEIJAS</span></h1>
+          <div class="title-glow-line"></div>
+          <p class="narrative-desc" id="stageDesc">
+            Escritor y guionista. Novela negra, misterio, proyectos narrativos y una tendencia razonable a desconfiar de la gente que sonríe demasiado en una terraza cara.
+          </p>
+        </div>
+        <div class="stage-cards-grid-wrapper">
+          <div class="cta-group" id="stageCtas">
+            <!-- Renderizado dinámicamente como píldoras de acción a modales -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FRANJA DERECHA: Cápsula de Identidad Fija (.right-rail - 22%) -->
+    <aside class="right-rail" aria-label="Identidad del autor">
+      <article class="identity-capsule">
+        <div class="avatar-wrapper">
+          <img src="/images/autor.png" alt="Uriel Montero Seijas" class="avatar-img">
+          <span class="avatar-dot"></span>
+        </div>
+
+        <h2 class="author-name">URIEL MONTERO SEIJAS</h2>
+        <p class="author-tag">CREADOR MULTIDISCIPLINAR</p>
+
+        <p class="author-excerpt">
+          “Novela negra mediterránea, futuros interactivos y una tendencia razonable a desconfiar de las modas digitales.”
+        </p>
+
+        <a href="/autor" class="btn-view-bio">
+          <span>VER BIOGRAFÍA →</span>
+        </a>
+      </article>
+    </aside>
+  </main>
+
+  <!-- ==========================================================================
+       BARRA INFERIOR FIJA TIPO TRANSPORTE (.bottom-nav-bar)
+       ========================================================================== -->
+  <footer class="bottom-nav-bar">
+    <!-- Extremo izquierdo: Botón con flecha "‹ [PANTALLA ANTERIOR]" y tooltip preview -->
+    <div class="nav-seq-btn-wrapper left">
+      <button type="button" class="btn-seq-nav" id="btnSeqPrev" aria-label="Pantalla anterior">
+        <span>‹</span>
+        <span>[PANTALLA ANTERIOR]</span>
+      </button>
+
+      <div class="seq-tooltip">
+        <div class="seq-tooltip-kicker" id="tooltipPrevKicker">PARADA PREVIA</div>
+        <div class="seq-tooltip-title" id="tooltipPrevTitle">CARGANDO...</div>
+        <div class="seq-tooltip-desc" id="tooltipPrevDesc">Resumen previo.</div>
+        <div class="seq-tooltip-caret"></div>
+      </div>
+    </div>
+
+    <!-- Centro: Indicador estático de estado (sin duplicidad de clics) -->
+    <div class="footer-center-status" id="footerCenterStatus">
+      <span class="status-index" id="statusIndex">01 / 04</span>
+      <span class="status-sep">—</span>
+      <span class="status-title" id="statusTitle">URIEL MONTERO SEIJAS</span>
+    </div>
+
+    <!-- Extremo derecho: Botón con flecha "[PANTALLA SIGUIENTE] ›" y tooltip preview -->
+    <div class="nav-seq-btn-wrapper right">
+      <button type="button" class="btn-seq-nav" id="btnSeqNext" aria-label="Pantalla siguiente">
+        <span>[PANTALLA SIGUIENTE]</span>
+        <span>›</span>
+      </button>
+
+      <div class="seq-tooltip">
+        <div class="seq-tooltip-kicker" id="tooltipNextKicker">PARADA SIGUIENTE</div>
+        <div class="seq-tooltip-title" id="tooltipNextTitle">CARGANDO...</div>
+        <div class="seq-tooltip-desc" id="tooltipNextDesc">Resumen siguiente.</div>
+        <div class="seq-tooltip-caret"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       CONTENEDOR MODAL NOIR (.noir-modal-backdrop)
+       ========================================================================== -->
+  <div class="noir-modal-backdrop" id="noirModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalBoxTitle">
+    <div class="noir-modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badge" id="modalBoxBadge">01. ENFOQUE</div>
+          <div class="modal-eyebrow" id="modalBoxEyebrow">Dualidades de Autor</div>
+          <h3 class="modal-title" id="modalBoxTitle">ESCRITOR / EMPRENDEDOR</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btnCloseModal" aria-label="Cerrar ventana emergente">✕</button>
+      </div>
+      <div class="modal-scroll-area" id="modalBoxBody">
+        <!-- Contenido inyectado dinámicamente -->
+      </div>
+      <div class="modal-footer">
+        <span class="modal-footer-caption">BOKE NOIR // EXPEDIENTE DIGITAL</span>
+        <button type="button" class="btn-top-contact" id="btnModalCloseAction">CERRAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT MODULAR LIMPIO: DATOS Y CONTROLADORES
+       ========================================================================== -->
+  <script>
+    // 1. DICCIONARIO DE CONTENIDOS EN PROFUNDIDAD (MODALES)
+    const MODAL_DATA = {
+      // Parada 01: EL AUTOR
+      'modal-dualidad-1': {
+        badge: '01. ENFOQUE',
+        eyebrow: 'Dualidades de Autor',
+        title: 'ESCRITOR / EMPRENDEDOR',
+        lead: 'Historias y plataformas propias sin intermediarios ni concesiones al conformismo editorial.',
+        paragraphs: [
+          'Escribir novela negra y desarrollar arquitecturas independientes de software son dos caras de la misma moneda. Ambos oficios requieren desarmar los mecanismos del engaño y entender cómo las estructuras humanas colapsan ante la presión.',
+          'El paradigma del autor que espera pasivamente a que una corporación decida su destino ha muerto. Construir plataformas propias como ShowReader permite que la literatura no sea un artefacto decorativo, sino una experiencia directa con el lector.',
+          'No hay intermediarios entre la visión del autor y la pantalla. La independencia técnica es la única garantía de autenticidad artística.'
+        ]
+      },
+      'modal-dualidad-2': {
+        badge: '02. MÉTODO',
+        eyebrow: 'Laboratorio Crítico',
+        title: 'EXPERIMENTADOR / DIVULGADOR',
+        lead: 'Trastear en el código antes de teorizar, lejos de los loros de repetición del hype tecnológico.',
+        paragraphs: [
+          'La inteligencia artificial y los entornos de ejecución modernos están plagados de charlatanes que venden humo sin haber picado una línea de código en su vida.',
+          'Mi compromiso es empírico: someter a estrés cada nuevo modelo, explorar interfaces generativas y diseccionar sus limitaciones éticas y funcionales antes de emitir cualquier dictamen.',
+          'La divulgación lúcida no busca la complacencia del algoritmo ni el aplauso fácil; busca rescatar el criterio humano en un ecosistema saturado de respuestas automatizadas.'
+        ]
+      },
+      'modal-dualidad-3': {
+        badge: '03. CRITERIO',
+        eyebrow: 'Perspectiva & Anclaje',
+        title: 'SOÑADOR / REALISTA',
+        lead: 'Prospección dura con los pies en la tierra: la ambición creativa exige disciplina implacable.',
+        paragraphs: [
+          'Crear universos de ficción como Boke Noir exige soñar con una libertad sin límites, pero llevarlos a término requiere un rigor casi militar.',
+          'Las buenas ideas no valen nada si no van acompañadas de miles de horas frente al cursor, depurando diálogos, calibrando ritmos y verificando la arquitectura de cada escena.',
+          'El realismo no cercena la poesía; le otorga filo para cortar la niebla del tópico y anclarse en la memoria del lector.'
+        ]
+      },
+
+      // Parada 02: EL ANTI-HYPE TECNOLÓGICO
+      'modal-ensayo-piramides': {
+        badge: 'EXPEDIENTE #01',
+        eyebrow: 'Mil Vueltas · Ensayo Visual',
+        title: 'LAS DOS PIRÁMIDES',
+        lead: 'Talento, fama y dominio de IA en la selva laboral contemporánea.',
+        paragraphs: [
+          'Durante generaciones, la pirámide de la técnica y la pirámide del mérito compartían una base amplia de esfuerzo repetitivo.',
+          'La automatización mediante IA generativa ha demolido esa base: producir texto o código competente ya tiene coste marginal nulo.',
+          'Este ensayo desmenuza por qué el valor se desplaza radicalmente a la responsabilidad moral, el criterio personal y la firma auténtica de quien se hace cargo del resultado.'
+        ]
+      },
+      'modal-ensayo-vibecoding': {
+        badge: 'EXPEDIENTE #02',
+        eyebrow: 'Mil Vueltas · Ensayo Visual',
+        title: 'VIBE CODING CON CABEZA',
+        lead: 'Cómo levantar sistemas propios dirigiendo a la máquina sin sucumbir a la deuda técnica invisible.',
+        paragraphs: [
+          'Programar al ritmo del "vibe" es una experiencia seductora que promete resultados inmediatos sin necesidad de dominar los fundamentos.',
+          'Sin embargo, cuando el primer servicio colapsa en producción, el "vibe" se desvanece dejando al descubierto una maraña incomprensible.',
+          'Uriel Montero propone un protocolo riguroso: emplear los agentes de IA como aceleradores de titanio, manteniendo siempre el control absoluto de la arquitectura y la integridad estructural del software.'
+        ]
+      },
+      'modal-ensayo-archivo': {
+        badge: 'BIBLIOTECA DE EXPEDIENTES',
+        eyebrow: 'Mil Vueltas · Pensamiento Crítico',
+        title: 'ARCHIVO COMPLETO',
+        lead: 'El repositorio íntegro de ensayos visuales, cuadernos de código e investigaciones sin censura.',
+        paragraphs: [
+          'El archivo de Mil Vueltas a la Cabeza recoge todas las piezas producidas sobre la intersección entre narrativa, programación y modelos frontera.',
+          'Cada expediente incluye desglose interactivo, esquemas de arquitectura y acceso a cuadernos reproducibles paso a paso.',
+          'Diseñado como un antídoto al consumo voraz de píldoras en redes sociales: contenido denso, verificado y concebido para perdurar.'
+        ]
+      },
+
+      // Parada 03: CRIMEN A SOL Y SOMBRA
+      'modal-libro-fenicia': {
+        badge: 'NOVELA NOIR',
+        eyebrow: 'Canon Boke Noir',
+        title: 'LA PEQUEÑA FENICIA',
+        lead: 'El origen de las sombras: una investigación que desentierra los cimientos corruptos de la costa.',
+        paragraphs: [
+          'Entre los restos arqueológicos olvidados y las promociones inmobiliarias de lujo, una desaparición destapa una red de intereses inconfesables en el litoral mediterráneo.',
+          'La Pequeña Fenicia consolida el canon con personajes al filo del abismo, donde el calor asfixiante y la salitre actúan como un personaje más.',
+          'Una trama sin concesiones que disecciona las heridas del territorio y la imposibilidad de escapar del propio pasado.'
+        ]
+      },
+      'modal-libro-sota': {
+        badge: 'NOVELA NOIR',
+        eyebrow: 'Canon Boke Noir',
+        title: 'LA SOTA DE CORAZONES',
+        lead: 'Crimen a sol y sombra: la Costa del Sol como escenario de extorsiones de alta alcurnia y cartas marcadas.',
+        paragraphs: [
+          'Segunda novela del ciclo y pieza fundamental en la homologación del universo Boke Noir.',
+          'Una partida clandestina en las colinas de Marbella desencadena un ajuste de cuentas entre testaferros suizos, yates fondeados en Puerto Banús y crímenes jamás esclarecidos.',
+          'La confirmación de un territorio literario donde la luz del sol resulta infinitamente más amenazante que cualquier callejón en penumbra.'
+        ]
+      },
+      'modal-libro-mapa': {
+        badge: 'CARTOGRAFÍA',
+        eyebrow: 'Geografía Narrativa',
+        title: 'MAPA DEL CRIMEN',
+        lead: 'Las coordenadas exactas del canon: desde los puertos deportivos hasta las sierras interiores.',
+        paragraphs: [
+          'Boke Noir no ocurre en un no-lugar: cada escena está geolocalizada con precisión quirúrgica en el mapa de Málaga, Marbella y el litoral andaluz.',
+          'Esta cartografía interactiva permite al lector rastrear las rutas de escape, los enclaves de blanqueo de capitales y los puntos clave de cada investigación.',
+          'El territorio real contaminado por la ficción criminal más descarnada.'
+        ]
+      },
+
+      // Parada 04: QUANTUM CORE
+      'modal-sr-escalera': {
+        badge: 'PROYECTO TRANSMEDIA',
+        eyebrow: 'Sistemas Narrativos Nativos',
+        title: 'LA ESCALERA DE URIEL',
+        lead: 'La ascensión por peldaños de tensión: un relato fractal donde cada decisión altera el ritmo perceptivo.',
+        paragraphs: [
+          'La Escalera de Uriel es la primera experiencia de ficción viva construida expresamente para el motor ShowReader.',
+          'No se trata de un simple hipertexto, sino de un flujo sincronizado de lectura dinámica donde la tipografía reacciona al pulso y la atmósfera visual cambia con la cadencia lectora.',
+          'Una exploración en vertical de los laberintos morales que definen la condición humana.'
+        ]
+      },
+      'modal-sr-heavens': {
+        badge: 'UNIVERSO DISTÓPICO',
+        eyebrow: 'Sistemas Narrativos Nativos',
+        title: 'HEAVENSCPAPERS',
+        lead: 'Arquitectura vertical, exclusión atmosférica y la privatización total del horizonte.',
+        paragraphs: [
+          'En un futuro no tan lejano, la superficie ha sido declarada inhabitable y la élite se atrinchera en agujas kilométricas sobre el estrato de nubes contaminadas.',
+          'Heavenscapers explora la lucha de clases desde la estratosfera: quienes respiran oxígeno puro contra quienes sobreviven en las raíces de los rascacielos.',
+          'Narrado mediante documentos clasificados, transmisiones interceptadas y fragmentos de código del sistema central.'
+        ]
+      },
+      'modal-sr-motor': {
+        badge: 'INGENIERÍA PROPIETARIA',
+        eyebrow: 'Sistemas Narrativos Nativos',
+        title: 'MOTOR SHOWREADER',
+        lead: 'La tecnología nativa detrás de la muerte del reproductor pasivo y de la celulosa estática.',
+        paragraphs: [
+          'ShowReader es un motor desacoplado escrito en TypeScript moderno y WebGL que fusiona la pureza tipográfica con el dinamismo cinematográfico.',
+          'Incorpora capas de paralaje 2.5D, micro-frecuencias lumínicas calibradas para el suspense y audio adaptativo en tiempo real.',
+          'Una plataforma abierta en versión preliminar que redefine qué significa leer en pantallas en el siglo XXI.'
+        ]
+      }
+    };
+
+    // 2. FUNCIÓN FORMATO BICOLOR DE TÍTULOS
+    function formatBicolorTitle(title) {
+      const customMap = {
+        'URIEL MONTERO SEIJAS': ['URIEL', 'MONTERO SEIJAS'],
+        'EL ANTI-HYPE TECNOLÓGICO': ['EL ANTI-HYPE', 'TECNOLÓGICO'],
+        'CRIMEN A SOL Y SOMBRA': ['CRIMEN', 'A SOL Y SOMBRA'],
+        'QUANTUM CORE: FICCIÓN VIVA': ['QUANTUM CORE:', 'FICCIÓN VIVA'],
+      };
+      if (customMap[title]) {
+        const [goldPart, whitePart] = customMap[title];
+        return `<span class="gold-part">${goldPart}</span> <span class="white-part">${whitePart}</span>`;
+      }
+      const parts = title.split(' ');
+      return `<span class="gold-part">${parts[0]}</span> <span class="white-part">${parts.slice(1).join(' ')}</span>`;
+    }
+
+    // 3. ARRAY DE LAS 4 PARADAS DEL CARRUSEL
+    const PARADAS = [
+      {
+        id: 'autor',
+        index: '01 / 04',
+        navLabel: 'EL AUTOR',
+        navSubtitle: 'Creador multidisciplinar',
+        eyebrow: '01 // CREADOR MULTIDISCIPLINAR',
+        title: 'URIEL MONTERO SEIJAS',
+        desc: 'Escritor y guionista. Novela negra, misterio, proyectos narrativos y una tendencia razonable a desconfiar de la gente que sonríe demasiado en una terraza cara.',
+        ctas: [
+          { label: 'ESCRITOR / EMPRENDEDOR', modalId: 'modal-dualidad-1' },
+          { label: 'EXPERIMENTADOR / DIVULGADOR', modalId: 'modal-dualidad-2' },
+          { label: 'SOÑADOR / REALISTA', modalId: 'modal-dualidad-3' }
+        ]
+      },
+      {
+        id: 'obras',
+        index: '02 / 04',
+        navLabel: 'OBRAS PUBLICADAS',
+        navSubtitle: '4 novelas: 2019-2021',
+        eyebrow: '02 // CATÁLOGO LITERARIO & CANON',
+        title: 'OBRAS PUBLICADAS',
+        desc: 'Cuatro novelas de ficción criminal y suspense psicológico: El Castillo, La Bestia, Las Reglas y La Sota de Corazones.',
+        ctas: [
+          { label: 'LA PEQUEÑA FENICIA', modalId: 'modal-libro-fenicia' },
+          { label: 'LA SOTA DE CORAZONES', modalId: 'modal-libro-sota' },
+          { label: 'MAPA DEL CRIMEN', modalId: 'modal-libro-mapa' }
+        ]
+      },
+      {
+        id: 'milvueltas',
+        index: '03 / 04',
+        navLabel: 'MIL VUELTAS',
+        navSubtitle: 'Anti-hype & Ensayos visuales',
+        eyebrow: '03 // ENSAYOS VISUALES & CRÍTICA',
+        title: 'MIL VUELTAS: ANTI-HYPE',
+        desc: 'Ensayos interactivos y pensamiento crítico lejos de los loros de repetición. Cero clickbait, cero benchmarks y 100% aplicación práctica.',
+        ctas: [
+          { label: 'LAS DOS PIRÁMIDES', modalId: 'modal-ensayo-piramides' },
+          { label: 'VIBE CODING CON CABEZA', modalId: 'modal-ensayo-vibecoding' },
+          { label: 'ARCHIVO COMPLETO', modalId: 'modal-ensayo-archivo' }
+        ]
+      },
+      {
+        id: 'showreader',
+        index: '04 / 04',
+        navLabel: 'SHOWREADER',
+        navSubtitle: 'Motor interactivo en marcha',
+        eyebrow: '04 // SISTEMAS NARRATIVOS NATIVOS',
+        title: 'SHOWREADER: MOTOR VIVO',
+        desc: 'ShowReader y herramientas de ingeniería narrativa diseñadas para dinamitar el formato de celulosa estático. Lectura a tu ritmo, capas en paralaje y banda sonora adaptativa.',
+        ctas: [
+          { label: 'LA ESCALERA DE URIEL', modalId: 'modal-sr-escalera' },
+          { label: 'HEAVENSCPAPERS', modalId: 'modal-sr-heavens' },
+          { label: 'MOTOR SHOWREADER', modalId: 'modal-sr-motor' }
+        ]
+      }
+    ];
+
+    // 4. CONTROLADOR MODULAR DEL SISTEMA DUAL DE NAVEGACIÓN
+    class DualNavigationNoir {
+      constructor(paradas) {
+        this.paradas = paradas;
+        this.currentIndex = 0;
+        this.total = paradas.length;
+
+        // Elementos DOM
+        this.directNavListEl = document.getElementById('directNavList');
+        this.stageWrapperEl = document.getElementById('stageWrapper');
+        this.stageEyebrowEl = document.getElementById('stageEyebrow');
+        this.stageTitleEl = document.getElementById('stageTitle');
+        this.stageDescEl = document.getElementById('stageDesc');
+        this.stageCtasEl = document.getElementById('stageCtas');
+        this.separatorLabelEl = document.getElementById('separatorLabel');
+        
+        // Elementos de la barra inferior de transporte
+        this.statusIndexEl = document.getElementById('statusIndex');
+        this.statusTitleEl = document.getElementById('statusTitle');
+        this.btnSeqPrev = document.getElementById('btnSeqPrev');
+        this.btnSeqNext = document.getElementById('btnSeqNext');
+
+        this.tooltipPrevKickerEl = document.getElementById('tooltipPrevKicker');
+        this.tooltipPrevTitleEl = document.getElementById('tooltipPrevTitle');
+        this.tooltipPrevDescEl = document.getElementById('tooltipPrevDesc');
+        this.tooltipNextKickerEl = document.getElementById('tooltipNextKicker');
+        this.tooltipNextTitleEl = document.getElementById('tooltipNextTitle');
+        this.tooltipNextDescEl = document.getElementById('tooltipNextDesc');
+
+        // Modal DOM
+        this.modalBackdropEl = document.getElementById('noirModalBackdrop');
+        this.modalBadgeEl = document.getElementById('modalBoxBadge');
+        this.modalEyebrowEl = document.getElementById('modalBoxEyebrow');
+        this.modalTitleEl = document.getElementById('modalBoxTitle');
+        this.modalBodyEl = document.getElementById('modalBoxBody');
+        this.btnCloseModal = document.getElementById('btnCloseModal');
+        this.btnModalCloseAction = document.getElementById('btnModalCloseAction');
+
+        this.init();
+      }
+
+      init() {
+        this.buildDirectNav();
+        this.bindEvents();
+        this.renderStage(this.currentIndex);
+      }
+
+      buildDirectNav() {
+        if (!this.directNavListEl) return;
+        this.directNavListEl.innerHTML = '';
+        this.paradas.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'direct-nav-item' + (idx === this.currentIndex ? ' active' : '');
+          btn.setAttribute('data-index', idx);
+          btn.innerHTML = `
+            <span class="direct-nav-idx">${p.index.split(' ')[0]}</span>
+            <div class="direct-nav-info">
+              <div class="direct-nav-title">${p.navLabel}</div>
+              <div class="direct-nav-sub">${p.navSubtitle}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            this.goTo(idx);
+          });
+          this.directNavListEl.appendChild(btn);
+        });
+      }
+
+      bindEvents() {
+        // Navegación Secuencial inferior (circular)
+        if (this.btnSeqPrev) {
+          this.btnSeqPrev.addEventListener('click', () => this.prev());
+        }
+        if (this.btnSeqNext) {
+          this.btnSeqNext.addEventListener('click', () => this.next());
+        }
+
+        // Navegación por teclado (Flechas izquierda/derecha y Escape para modal)
+        document.addEventListener('keydown', (e) => {
+          if (this.modalBackdropEl && this.modalBackdropEl.classList.contains('open')) {
+            if (e.key === 'Escape') this.closeModal();
+            return;
+          }
+          if (e.key === 'ArrowLeft') this.prev();
+          if (e.key === 'ArrowRight') this.next();
+        });
+
+        // Cierre de modal por botones y click exterior
+        if (this.btnCloseModal) {
+          this.btnCloseModal.addEventListener('click', () => this.closeModal());
+        }
+        if (this.btnModalCloseAction) {
+          this.btnModalCloseAction.addEventListener('click', () => this.closeModal());
+        }
+        if (this.modalBackdropEl) {
+          this.modalBackdropEl.addEventListener('click', (e) => {
+            if (e.target === this.modalBackdropEl) this.closeModal();
+          });
+        }
+
+        // Botones superiores de contacto y showreader
+        const btnContact = document.getElementById('btnTopContact');
+        if (btnContact) {
+          btnContact.addEventListener('click', () => {
+            this.openModalDirect({
+              badge: 'COMUNICACIÓN DIRECTA',
+              eyebrow: 'Despacho & Agencia',
+              title: 'CANAL DE CONTACTO',
+              lead: 'Proyectos narrativos, guion audiovisual y encargos de software propietario.',
+              paragraphs: [
+                'Para propuestas editoriales, adaptaciones de guion, conferencias o colaboraciones técnicas:',
+                'Correo directo: contacto@urielmonteroseijas.com',
+                'Agencia de representación literaria & transmedia: Boke Noir Media Lab.'
+              ]
+            });
+          });
+        }
+
+        const btnShowReader = document.getElementById('btnTopShowReader');
+        const navQuantum = document.getElementById('navQuantumCore');
+        const openShowReaderModal = () => {
+          this.openModal('modal-sr-motor');
+        };
+        if (btnShowReader) btnShowReader.addEventListener('click', openShowReaderModal);
+        if (navQuantum) {
+          navQuantum.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.goTo(3);
+          });
+        }
+      }
+
+      goTo(index) {
+        if (index === this.currentIndex) return;
+        this.currentIndex = (index + this.total) % this.total;
+        this.renderStage(this.currentIndex);
+      }
+
+      prev() {
+        this.goTo(this.currentIndex - 1);
+      }
+
+      next() {
+        this.goTo(this.currentIndex + 1);
+      }
+
+      renderStage(index) {
+        const p = this.paradas[index];
+        if (!p || !this.stageWrapperEl) return;
+
+        this.stageWrapperEl.style.opacity = '0';
+        this.stageWrapperEl.style.transform = 'translateY(8px)';
+
+        setTimeout(() => {
+          if (this.stageEyebrowEl) {
+            this.stageEyebrowEl.textContent = `— ${p.eyebrow} —`;
+          }
+          if (this.stageTitleEl) {
+            this.stageTitleEl.innerHTML = formatBicolorTitle(p.title);
+          }
+          if (this.stageDescEl) {
+            this.stageDescEl.textContent = p.desc;
+          }
+          if (this.stageCtasEl) {
+            this.stageCtasEl.innerHTML = p.ctas.map(cta => `
+              <button type="button" class="btn-cta" data-modal="${cta.modalId}">
+                <span>[ ${cta.label} ]</span>
+              </button>
+            `).join('');
+
+            this.stageCtasEl.querySelectorAll('.btn-cta').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const modalId = btn.getAttribute('data-modal');
+                if (modalId) this.openModal(modalId);
+              });
+            });
+          }
+
+          this.stageWrapperEl.style.opacity = '1';
+          this.stageWrapperEl.style.transform = 'translateY(0)';
+        }, 120);
+
+        this.syncUI();
+      }
+
+      syncUI() {
+        const current = this.paradas[this.currentIndex];
+        const prevIdx = (this.currentIndex - 1 + this.total) % this.total;
+        const nextIdx = (this.currentIndex + 1) % this.total;
+        const prev = this.paradas[prevIdx];
+        const next = this.paradas[nextIdx];
+
+        // 1. Sincronizar Menú Lateral Directo
+        if (this.directNavListEl) {
+          this.directNavListEl.querySelectorAll('.direct-nav-item').forEach((item, idx) => {
+            item.classList.toggle('active', idx === this.currentIndex);
+          });
+        }
+
+        // 2. Sincronizar Barra Separadora
+        if (this.separatorLabelEl) {
+          this.separatorLabelEl.textContent = current.eyebrow;
+        }
+
+        // 3. Sincronizar Indicador Estático Inferior
+        if (this.statusIndexEl) {
+          this.statusIndexEl.textContent = current.index;
+        }
+        if (this.statusTitleEl) {
+          this.statusTitleEl.textContent = current.title;
+        }
+
+        // 4. Sincronizar Tooltip Prev
+        if (this.tooltipPrevKickerEl) this.tooltipPrevKickerEl.textContent = `${prev.index} // PREVIA`;
+        if (this.tooltipPrevTitleEl) this.tooltipPrevTitleEl.textContent = prev.title;
+        if (this.tooltipPrevDescEl) this.tooltipPrevDescEl.textContent = prev.desc;
+
+        // 5. Sincronizar Tooltip Next
+        if (this.tooltipNextKickerEl) this.tooltipNextKickerEl.textContent = `${next.index} // SIGUIENTE`;
+        if (this.tooltipNextTitleEl) this.tooltipNextTitleEl.textContent = next.title;
+        if (this.tooltipNextDescEl) this.tooltipNextDescEl.textContent = next.desc;
+      }
+
+      openModal(modalId) {
+        const data = MODAL_DATA[modalId];
+        if (!data) return;
+        this.openModalDirect(data);
+      }
+
+      openModalDirect(data) {
+        if (!this.modalBackdropEl) return;
+        if (this.modalBadgeEl) this.modalBadgeEl.textContent = data.badge || 'EXPEDIENTE';
+        if (this.modalEyebrowEl) this.modalEyebrowEl.textContent = data.eyebrow || 'Detalle de Sistema';
+        if (this.modalTitleEl) this.modalTitleEl.textContent = data.title || '';
+        
+        if (this.modalBodyEl) {
+          let html = '';
+          if (data.lead) {
+            html += `<p class="modal-lead">${data.lead}</p>`;
+          }
+          if (data.paragraphs && Array.isArray(data.paragraphs)) {
+            html += data.paragraphs.map(p => `<p>${p}</p>`).join('');
+          }
+          this.modalBodyEl.innerHTML = html;
+        }
+
+        this.modalBackdropEl.classList.add('open');
+      }
+
+      closeModal() {
+        if (this.modalBackdropEl) {
+          this.modalBackdropEl.classList.remove('open');
+        }
+      }
+    }
+
+    // Inicialización al cargar el DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      window.dualNav = new DualNavigationNoir(PARADAS);
+    });
+  </script>
+</body>
+</html>

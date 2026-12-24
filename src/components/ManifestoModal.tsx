@@ -1,30 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import {
+  MANIFESTO_CLOSING,
+  MANIFESTO_DECLARATIONS,
+  MANIFESTO_INTRO,
+} from '../data/manifestoData';
 
 interface ManifestoModalProps {
   open: boolean;
   onClose: () => void;
 }
-
-const declarations = [
-  {
-    title: 'No creo en las reglas',
-    text: 'Me gusta romper hasta las mías. Especialmente cuando alguien insiste demasiado en que son sagradas.',
-  },
-  {
-    title: 'No creo en héroes',
-    text: 'Mis personajes son humanos. Por eso mienten, se equivocan y a veces empeoran una situación que ya venía bastante mal.',
-  },
-  {
-    title: 'No creo en villanos de escaparate',
-    text: 'La gente peligrosa rara vez se presenta como peligrosa. Suele sonreír, invitar a café y pedirte un favor muy pequeño.',
-  },
-  {
-    title: 'No escribo para hacerme rico',
-    text: 'Pero, si ocurre, prometo revisar esta declaración con la falta de principios que merece.',
-  },
-];
 
 export default function ManifestoModal({ open, onClose }: ManifestoModalProps) {
   useEffect(() => {
@@ -88,14 +74,13 @@ export default function ManifestoModal({ open, onClose }: ManifestoModalProps) {
                 </div>
               </div>
               <p className="relative mt-5 max-w-2xl text-sm leading-relaxed text-text-main md:text-base">
-                Escribo novela negra porque es la única forma de asesinar a la gente que me cae mal
-                sin que me metan en la cárcel. Todo lo demás es literatura, coartada o papeleo.
+                {MANIFESTO_INTRO}
               </p>
             </div>
 
             <div className="max-h-[68vh] overflow-y-auto px-6 py-6 md:px-8">
               <div className="space-y-5">
-                {declarations.map((item, index) => (
+                {MANIFESTO_DECLARATIONS.map((item, index) => (
                   <motion.section
                     key={item.title}
                     className="border border-gold-border bg-noir-surface/45 p-4"
@@ -117,8 +102,7 @@ export default function ManifestoModal({ open, onClose }: ManifestoModalProps) {
               </div>
 
               <p className="mt-6 border-l border-cyan/50 pl-4 text-sm italic leading-relaxed text-cyan">
-                Boke Noir es ficción. Cualquier parecido con la realidad es pura casualidad,
-                salvo alguna cosilla que puede que sea cierta.
+                {MANIFESTO_CLOSING}
               </p>
             </div>
           </motion.article>

@@ -42,34 +42,34 @@ export default function EditorialHeader({
     <div className={`${wrapperAlign} ${className}`}>
       {eyebrow && (
         <div
-          className={`mx-auto mb-4 flex w-full max-w-xl items-center justify-center gap-5 ${eyebrowJustify}`}
+          className={`mx-auto mb-2.5 flex w-full max-w-xl items-center justify-center gap-3 sm:gap-4 ${eyebrowJustify}`}
         >
           <span
-            className={`h-px min-w-10 flex-1 bg-gradient-to-l from-gold to-transparent ${
-              isLeftAligned ? 'md:hidden' : isRightAligned ? 'md:max-w-32 md:flex-none' : ''
+            className={`h-px min-w-6 sm:min-w-10 flex-1 bg-gradient-to-l from-gold to-transparent ${
+              isLeftAligned ? 'md:hidden' : isRightAligned ? 'md:max-w-28 md:flex-none' : ''
             }`}
           />
           <p
-            className={`shrink-0 font-display text-sm uppercase tracking-[0.38em] text-gold md:text-base ${eyebrowClassName}`}
+            className={`shrink-0 font-display text-[11px] sm:text-xs uppercase tracking-[0.3em] text-gold font-semibold leading-normal py-0.5 ${eyebrowClassName}`}
           >
             {eyebrow}
           </p>
           <span
-            className={`h-px min-w-10 flex-1 bg-gradient-to-r from-gold to-transparent ${
-              isLeftAligned ? 'md:max-w-32 md:flex-none' : isRightAligned ? 'md:hidden' : ''
+            className={`h-px min-w-6 sm:min-w-10 flex-1 bg-gradient-to-r from-gold to-transparent ${
+              isLeftAligned ? 'md:max-w-28 md:flex-none' : isRightAligned ? 'md:hidden' : ''
             }`}
           />
         </div>
       )}
 
       <h1
-        className={`font-display text-4xl uppercase tracking-wide md:text-6xl lg:text-7xl ${titleClassName}`}
+        className={`font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] uppercase tracking-wider font-bold leading-tight drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)] ${titleClassName}`}
       >
         {title}
       </h1>
 
-      <div className={`mt-6 flex ${ruleJustify}`}>
-        <div className="h-[2px] w-72 max-w-[74vw] bg-gradient-to-r from-transparent via-cyan to-transparent shadow-[0_0_18px_rgba(0,240,255,0.34)] md:w-80" />
+      <div className={`mt-2.5 sm:mt-3 flex ${ruleJustify}`}>
+        <div className="h-[2px] w-48 sm:w-64 max-w-[70vw] bg-gradient-to-r from-transparent via-cyan to-transparent shadow-[0_0_16px_rgba(0,240,255,0.6)]" />
       </div>
     </div>
   );

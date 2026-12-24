@@ -9,8 +9,7 @@
     @apply border-gold-border;
   }
   html {
-    overflow-y: scroll;
-    scrollbar-gutter: stable;
+    overflow-y: auto;
   }
   html, body {
     @apply overflow-x-hidden;
@@ -38,18 +37,19 @@
   }
   .link-nav::after {
     content: '';
-    @apply absolute bottom-0 left-0 right-0 h-[2px] opacity-0 transition-opacity duration-150;
-    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    @apply absolute bottom-0 left-2 right-2 h-[2px] opacity-0 transition-opacity duration-150 pointer-events-none;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
   }
   .link-nav:hover {
     @apply text-cyan;
   }
   .link-nav:hover::after {
-    @apply opacity-70;
+    @apply opacity-100;
   }
   .link-nav.active {
-    @apply text-cyan;
-    text-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
+    @apply text-cyan font-semibold;
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
   }
   .link-nav.active::after {
     @apply opacity-100;
@@ -106,6 +106,114 @@
     border-right-color: rgba(212, 175, 55, 0.9);
     border-bottom-color: rgba(212, 175, 55, 0.9);
   }
+  /* Viñeta tipo cómic con rabillo arriba (para el menú superior) */
+  .preview-bubble-top {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(10, 18, 22, 0.98), rgba(5, 6, 9, 0.98));
+    border: 1px solid rgba(0, 229, 255, 0.85);
+    border-radius: 12px;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.7),
+      0 0 22px rgba(0, 229, 255, 0.25),
+      inset 0 0 24px rgba(0, 229, 255, 0.04);
+  }
+  .preview-bubble-top > * {
+    position: relative;
+    z-index: 2;
+  }
+  .preview-bubble-top::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: rgba(10, 18, 22, 0.98);
+    border-left: 1px solid rgba(0, 229, 255, 0.85);
+    border-top: 1px solid rgba(0, 229, 255, 0.85);
+    box-shadow: -3px -3px 10px rgba(0, 229, 255, 0.22);
+    z-index: 1;
+  }
+  /* Viñeta tipo cómic con rabillo a la derecha (para el riel lateral de puntos) */
+  .preview-bubble-right {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(10, 18, 22, 0.98), rgba(5, 6, 9, 0.98));
+    border: 1px solid rgba(0, 229, 255, 0.85);
+    border-radius: 12px;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.72),
+      0 0 20px rgba(0, 229, 255, 0.24),
+      inset 0 0 20px rgba(0, 229, 255, 0.04);
+  }
+  .preview-bubble-right > * {
+    position: relative;
+    z-index: 2;
+  }
+  .preview-bubble-right::before {
+    content: '';
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateY(-50%) rotate(45deg);
+    background: rgba(8, 13, 16, 0.98);
+    border-right: 1px solid rgba(0, 229, 255, 0.85);
+    border-top: 1px solid rgba(0, 229, 255, 0.85);
+    box-shadow: 3px -3px 8px rgba(0, 229, 255, 0.2);
+    z-index: 1;
+  }
+  /* Viñeta tipo cómic con rabillo abajo (para botones ANTERIOR / SIGUIENTE del ShowReader) */
+  .preview-bubble-bottom {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(10, 18, 22, 0.98), rgba(5, 6, 9, 0.98));
+    border: 1px solid rgba(0, 229, 255, 0.85);
+    border-radius: 12px;
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.72),
+      0 0 22px rgba(0, 229, 255, 0.24),
+      inset 0 0 20px rgba(0, 229, 255, 0.04);
+  }
+  .preview-bubble-bottom > * {
+    position: relative;
+    z-index: 2;
+  }
+  .preview-bubble-bottom::before {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    transform: rotate(45deg);
+    background: rgba(6, 8, 12, 0.98);
+    border-right: 1px solid rgba(0, 229, 255, 0.85);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.85);
+    box-shadow: 3px 3px 8px rgba(0, 229, 255, 0.2);
+    z-index: 1;
+  }
+  .preview-bubble-bottom-left::before {
+    left: 22px;
+  }
+  .preview-bubble-bottom-right::before {
+    right: 22px;
+  }
+}
+
+/* Ocultar barra de scroll del documento en escritorio en todo el portal para 0 px de salto en la cabecera */
+@media (min-width: 1024px) {
+  html,
+  html.home-hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  html.home-hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Custom scrollbar */
@@ -132,4 +240,127 @@
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   z-index: 9999;
+}
+
+/* Columna central (.center-stage) homologada */
+.center-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0; /* Sin padding superior que empuje el título hacia abajo */
+  box-sizing: border-box;
+}
+
+
+/* ===== Botones de navegación inferior (ANTERIOR / SIGUIENTE): gatillo circular + texto libre =====
+   Selectores estructurales: apuntan a los botones del footer fijo sin tocar el HTML.
+   Equivalen a .nav-step-btn / .nav-prev / .nav-next / .step-arrow.
+   - SIGUIENTE: el <svg> del chevron actúa como .step-arrow.
+   - ANTERIOR: la flecha es un círculo generado con ::before. */
+footer.fixed .group\/prev > button,
+footer.fixed .group\/next > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  color: #8b949e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+footer.fixed .group\/prev > button span,
+footer.fixed .group\/next > button span {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+/* Flecha: nodo circular de 30x30px */
+footer.fixed .group\/next > button svg,
+footer.fixed .group\/prev > button::before {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: rgba(13, 18, 22, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #00e5ff;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 0 8px rgba(0, 229, 255, 0.08);
+}
+
+footer.fixed .group\/next > button svg {
+  padding: 7px;
+}
+
+footer.fixed .group\/prev > button::before {
+  content: '\2039';
+}
+
+/* Subrayado energético bajo el texto al hacer hover */
+footer.fixed .group\/prev > button::after,
+footer.fixed .group\/next > button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 42px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #00e5ff, transparent);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transform-origin: left;
+  transition: all 0.25s ease;
+}
+
+footer.fixed .group\/next > button::after {
+  left: 0;
+  right: 42px;
+  background: linear-gradient(270deg, #00e5ff, transparent);
+  transform-origin: right;
+}
+
+/* Hover: texto en blanco y círculo con glow cian */
+footer.fixed .group\/prev > button:hover,
+footer.fixed .group\/next > button:hover {
+  color: #ffffff;
+  transform: none;
+}
+
+footer.fixed .group\/prev > button:hover::after,
+footer.fixed .group\/next > button:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+footer.fixed .group\/next > button:hover svg,
+footer.fixed .group\/prev > button:hover::before {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.16);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.45), inset 0 0 8px rgba(0, 229, 255, 0.25);
+}
+
+footer.fixed .group\/prev > button:hover::before {
+  transform: translateX(-3px);
+}
+
+footer.fixed .group\/next > button:hover svg {
+  transform: translateX(3px);
 }

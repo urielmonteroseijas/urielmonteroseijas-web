@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import EditorialHeader from '../components/EditorialHeader';
 import SectionDropdownMenu, { DropdownMenuItem } from '../components/SectionDropdownMenu';
+import FooterCenterHub from '../components/FooterCenterHub';
 
 export interface ModalDetail {
   title: string;
@@ -266,8 +267,8 @@ export const HOME_SLIDES: HomeSlideDef[] = [
     title: 'MÁS OBRA Y MENOS RUIDO',
     desc: 'Un laboratorio independiente donde la novela negra, el guion y el desarrollo de software propio sustituyen al postureo digital y a los loros de repetición.',
     note: 'Novela negra mediterránea, futuros interactivos y una tendencia razonable a desconfiar de las modas digitales.',
-    bgImage: '/images/boke-noir-hero.png',
-    teaserImage: '/images/siete-noches.jpg',
+    bgImage: '/images/boke-noir-hero.webp',
+    teaserImage: '/images/siete-noches.webp',
     layout: 'three-cols',
     cards: [
       {
@@ -299,7 +300,7 @@ export const HOME_SLIDES: HomeSlideDef[] = [
     title: 'OBRAS PUBLICADAS',
     desc: 'Ficción criminal, suspense psicológico y atmósferas cerradas. Cuatro novelas publicadas entre 2019 y 2021, actualmente en proceso de homologación del canon.',
     note: 'Cuatro novelas, un territorio y la sensación de que nadie sale limpio.',
-    bgImage: '/images/reglas-noche.jpg',
+    bgImage: '/images/reglas-noche-optimized.webp',
     teaserImage: '/images/char-femme.jpg',
     layout: 'four-cols',
     cards: [
@@ -338,8 +339,8 @@ export const HOME_SLIDES: HomeSlideDef[] = [
     title: 'MIL VUELTAS A LA CABEZA',
     desc: 'Ensayos interactivos y pensamiento crítico lejos de los loros de repetición. Cero clickbait, cero tablas de benchmarks y 100% aplicación práctica.',
     note: 'Pensamiento crítico sobre tecnología, sin clickbait ni humo.',
-    bgImage: '/images/sota-corazones.jpg',
-    teaserImage: '/images/pequena-fenicia.jpg',
+    bgImage: '/images/sota-corazones.webp',
+    teaserImage: '/images/pequena-fenicia.webp',
     layout: 'three-cols',
     cards: [
       {
@@ -371,8 +372,8 @@ export const HOME_SLIDES: HomeSlideDef[] = [
     title: 'SHOWREADER: EL VISOR VIVO',
     desc: 'La respuesta al reproductor de vídeo pasivo y a la celulosa estática. Una plataforma en desarrollo diseñada para fusionar lectura, capas en paralaje y banda sonora adaptativa.',
     note: 'Una plataforma para que la lectura responda al pulso de la historia.',
-    bgImage: '/images/la-bestia.jpg',
-    teaserImage: '/images/autor.png',
+    bgImage: '/images/la-bestia.webp',
+    teaserImage: '/images/autor.webp',
     layout: 'three-cols',
     cards: [
       {
@@ -435,7 +436,6 @@ const renderBicolorHeadline = (title: string): React.ReactNode => {
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(0);
   const [activeModalKey, setActiveModalKey] = useState<string | null>(null);
-  const [isAtmosphereOn, setIsAtmosphereOn] = useState(false);
 
   const total = HOME_SLIDES.length;
 
@@ -487,7 +487,7 @@ export default function Home() {
           className="fixed inset-0 w-full h-full z-0 pointer-events-none"
         >
           <img
-            src={currentData.bgImage || '/images/boke-noir-hero.png'}
+            src={currentData.bgImage || '/images/boke-noir-hero.webp'}
             alt=""
             className="w-full h-full object-cover object-right md:object-[80%_center]"
             style={{
@@ -613,7 +613,7 @@ export default function Home() {
                 </div>
                 <div className="relative w-full h-[110px] overflow-hidden rounded-lg border border-cyan/25 bg-black">
                   <img
-                    src={nextSlideData.teaserImage || nextSlideData.bgImage || '/images/boke-noir-hero.png'}
+                    src={nextSlideData.teaserImage || nextSlideData.bgImage || '/images/boke-noir-hero.webp'}
                     alt=""
                     className="w-full h-full object-cover opacity-60 brightness-90 contrast-125 transition-opacity group-hover:opacity-80"
                   />
@@ -669,71 +669,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Centro: Consola de Atmósfera y Redes */}
-        <div className="footer-center-hub hidden sm:flex items-center gap-3 sm:gap-4 px-4 py-1.5 rounded-full border border-white/5 bg-[#0a0a0c]/85 backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-          <span className="hub-counter font-mono text-xs text-gold font-bold tracking-widest whitespace-nowrap">
-            {currentData.index}
-          </span>
-
-          <span className="hub-divider h-4 w-px bg-white/10" aria-hidden="true" />
-
-          <button
-            type="button"
-            onClick={() => setIsAtmosphereOn((prev) => !prev)}
-            className={`btn-atmosphere px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider transition-all inline-flex items-center gap-1.5 border ${
-              isAtmosphereOn
-                ? 'border-cyan bg-cyan/15 text-cyan shadow-[0_0_16px_rgba(0,229,255,0.45)]'
-                : 'border-white/10 bg-white/[0.03] text-[#8b949e] hover:border-white/20 hover:text-white'
-            }`}
-            aria-label={`Conmutador atmósfera sonora: ${isAtmosphereOn ? 'Activada' : 'Desactivada'}`}
-          >
-            <span className="text-xs">{isAtmosphereOn ? '🔊' : '🔇'}</span>
-            <span>ATMÓSFERA: {isAtmosphereOn ? 'ON' : 'OFF'}</span>
-          </button>
-
-          <span className="hub-divider h-4 w-px bg-white/10" aria-hidden="true" />
-
-          <div className="hub-socials flex items-center gap-2">
-            <a
-              href="mailto:contacto@urielmonteroseijas.com"
-              className="btn-hub-social w-[30px] h-[30px] rounded-full border border-[#D4AF37]/50 bg-[#0a0a0c]/80 text-[#D4AF37] hover:border-cyan hover:text-cyan hover:shadow-[0_0_12px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center text-xs font-mono font-bold leading-none"
-              title="Contacto Directo / Email"
-              aria-label="Contacto por Email"
-            >
-              ✉
-            </a>
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hub-social w-[30px] h-[30px] rounded-full border border-[#D4AF37]/50 bg-[#0a0a0c]/80 text-[#D4AF37] hover:border-cyan hover:text-cyan hover:shadow-[0_0_12px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center text-[10px] font-mono font-bold leading-none tracking-tighter"
-              title="Instagram Oficial"
-              aria-label="Instagram"
-            >
-              IG
-            </a>
-            <a
-              href="https://x.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hub-social w-[30px] h-[30px] rounded-full border border-[#D4AF37]/50 bg-[#0a0a0c]/80 text-[#D4AF37] hover:border-cyan hover:text-cyan hover:shadow-[0_0_12px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center text-xs font-mono font-bold leading-none"
-              title="Perfil en 𝕏 / Twitter"
-              aria-label="Perfil en X"
-            >
-              𝕏
-            </a>
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hub-social w-[30px] h-[30px] rounded-full border border-[#D4AF37]/50 bg-[#0a0a0c]/80 text-[#D4AF37] hover:border-cyan hover:text-cyan hover:shadow-[0_0_12px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center text-xs font-mono font-bold leading-none"
-              title="Canal Audiovisual"
-              aria-label="YouTube / Vídeo"
-            >
-              ▶
-            </a>
-          </div>
-        </div>
+        {/* Centro: Contador y enlaces reales */}
+        <FooterCenterHub counter={currentData.index} />
 
         <div className="relative group/next">
           <button

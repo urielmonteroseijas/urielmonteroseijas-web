@@ -1,8 +1,10 @@
 import { ReactNode, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Coffee, Instagram, Mail, Map, Twitter, X, Youtube } from 'lucide-react';
+import { BookOpen, Coffee, Link2, Mail, Map, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import SiteMapModal from './SiteMapModal';
-import PendingModal, { PendingModalConfig } from './PendingModal';
+import ContactModal from './ContactModal';
+import { ACTIVE_SOCIAL_PROFILES } from '../data/siteConfig';
 
 export interface PageIndicatorItem {
   id: string | number;
@@ -192,34 +194,7 @@ export default function PageIndicatorNav({
 }: PageIndicatorNavProps) {
   const [siteMapOpen, setSiteMapOpen] = useState(false);
   const [utilityModal, setUtilityModal] = useState<UtilityModal>(null);
-  const [pendingModal, setPendingModal] = useState<PendingModalConfig | null>(null);
-
-  const handlePending = (type: 'email' | 'twitter' | 'youtube') => {
-    const configMap: Record<string, PendingModalConfig> = {
-      email: {
-        title: 'Contacto en Preparación',
-        eyebrow: 'Canal directo',
-        badge: 'Próximamente',
-        description:
-          'El formulario y canal oficial de contacto por correo electrónico está siendo configurado. Estará disponible en breve.',
-      },
-      twitter: {
-        title: 'Perfil X / Twitter en Preparación',
-        eyebrow: 'Redes Sociales',
-        badge: 'Próximamente',
-        description:
-          'La cuenta oficial en X / Twitter se publicará coincidiendo con los nuevos lanzamientos y noticias del autor.',
-      },
-      youtube: {
-        title: 'Canal de YouTube en Preparación',
-        eyebrow: 'Multimedia',
-        badge: 'Próximamente',
-        description:
-          'El canal de vídeos, booktrailers y contenidos transmedia del universo Boke Noir está en producción.',
-      },
-    };
-    setPendingModal(configMap[type]);
-  };
+  const [contactOpen, setContactOpen] = useState(false);
 
   return (
     <>
@@ -271,47 +246,40 @@ export default function PageIndicatorNav({
           <div className="flex items-center justify-end gap-3">
             <button
               type="button"
-              onClick={() => handlePending('email')}
+              onClick={() => setContactOpen(true)}
               className="grid h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold"
-              aria-label="Email"
+              aria-label="Contacto"
               title="Contacto"
             >
               <Mail size={18} />
             </button>
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/enlaces"
               className="grid h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold"
-              aria-label="Instagram"
-              title="Instagram"
+              aria-label="Enlaces"
+              title="Enlaces y redes"
             >
-              <Instagram size={18} />
-            </a>
-            <button
-              type="button"
-              onClick={() => handlePending('twitter')}
-              className="hidden h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold sm:grid"
-              aria-label="Twitter / X"
-              title="Twitter / X"
-            >
-              <Twitter size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePending('youtube')}
-              className="hidden h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold sm:grid"
-              aria-label="YouTube"
-              title="YouTube"
-            >
-              <Youtube size={18} />
-            </button>
+              <Link2 size={18} />
+            </Link>
+            {ACTIVE_SOCIAL_PROFILES.map((profile) => (
+              <a
+                key={profile.id}
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden h-10 w-10 place-items-center rounded-full border border-gold/35 bg-gold/10 text-xs font-mono font-bold text-gold transition-all duration-200 hover:border-gold/60 hover:bg-gold/20 hover:shadow-glow-gold sm:grid"
+                aria-label={profile.label}
+                title={profile.label}
+              >
+                {profile.shortLabel}
+              </a>
+            ))}
           </div>
         </div>
       </div>
       <SiteMapModal open={siteMapOpen} onClose={() => setSiteMapOpen(false)} />
       <FooterUtilityModal type={utilityModal} onClose={() => setUtilityModal(null)} />
-      <PendingModal config={pendingModal} onClose={() => setPendingModal(null)} />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }

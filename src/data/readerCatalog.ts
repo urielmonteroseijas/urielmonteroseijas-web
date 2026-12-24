@@ -908,8 +908,8 @@ const EL_MOMENTO_LUMIERE_PIECE: ReaderPiece = {
         scene: {
           kind: 'statement',
           label: 'Criterio',
-          kicker: 'TESIS 06 / 06 · CREADOR DE CONTENIDO',
-          text: 'Creador de contenido —y novelista cuando la paciencia colabora—. Menos asombro de escaparate y más historias que merezcan tu tiempo.',
+          kicker: 'TESIS 06 / 06 · LA PELÍCULA',
+          text: 'Menos asombro de escaparate y más historias que merezcan tu tiempo.',
         },
       },
     ],

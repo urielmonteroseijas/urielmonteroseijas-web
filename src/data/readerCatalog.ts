@@ -15,9 +15,8 @@ function buildNovelEndCard(novela: Novela): ReaderEndCard {
       kind: 'fenicia-preview',
       eyebrow: 'La Pequeña Fenicia · Novela en desarrollo',
       hook: novela.endHook,
-      pollId: 'fenicia-hilo',
-      pollQuestion: '¿Qué hilo de La Pequeña Fenicia quieres leer antes en el próximo adelanto?',
-      pollOptions: [
+      notesQuestion: 'Elige un hilo de La Pequeña Fenicia y te cuento algo más.',
+      notesOptions: [
         {
           id: 'pacto-1962',
           label: 'El pacto de 1962 y Mario Salazar en Málaga',
@@ -34,7 +33,7 @@ function buildNovelEndCard(novela: Novela): ReaderEndCard {
           id: 'expediente-torremolinos',
           label: 'Los archivos policiales de La Isla de la Libertad',
           revealNote:
-            'Ese dossier existe completo en el archivo desclasificado de la novela: puedes abrirlo aquí abajo mismo tras votar.',
+            'Ese dossier existe completo en el archivo desclasificado de la novela: puedes abrirlo aquí abajo mismo.',
         },
       ],
       bonusPieceId: 'fenicia-expediente-1',
@@ -577,7 +576,7 @@ function buildMilVueltasPiece(
         scene,
       })),
       fullEssayTitle: longEnsayo
-        ? `${longEnsayo.title} · Ensayo íntegro (${longEnsayo.wordCount})`
+        ? `${longEnsayo.title} · Ensayo íntegro`
         : exp.dossier
           ? `${exp.title} · Dossier escrito`
           : undefined,
@@ -971,7 +970,7 @@ const FENICIA_EXPEDIENTE_PIECE: ReaderPiece = {
   title: FENICIA_EXPEDIENTE_I.title,
   subtitle: FENICIA_EXPEDIENTE_I.subtitle,
   eyebrow: FENICIA_EXPEDIENTE_I.code,
-  badge: 'Bonus Club de Cómplices',
+  badge: 'Lectura abierta',
   durationLabel: FENICIA_EXPEDIENTE_I.readTimeLabel,
   text: {
     chapters: FENICIA_EXPEDIENTE_I.chapters,

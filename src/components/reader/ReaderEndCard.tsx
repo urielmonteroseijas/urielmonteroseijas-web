@@ -1,13 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ExternalLink, LockOpen, Sparkles } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import type { ReaderEndCard as ReaderEndCardType } from '../../data/readerTypes';
 import { trackPortalEvent } from '../../lib/portalAnalytics';
-import InteractivePoll from '../InteractivePoll';
-import {
-  isCompliceUnlocked,
-  joinClubComplicesRemote,
-} from '../../lib/communityStore';
+import AuthorNotes from '../AuthorNotes';
 
 interface ReaderEndCardProps {
   endCard: ReaderEndCardType;
@@ -158,26 +153,9 @@ function FeniciaEndInteractive({
   mutedText: string;
   onSelectPiece?: (pieceId: string) => void;
 }) {
-  const [unlocked, setUnlocked] = useState(() => isCompliceUnlocked());
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-
-  const handleJoin = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setSubmitting(true);
-    const res = await joinClubComplicesRemote(email, consent, 'reader-fenicia');
-    setSubmitting(false);
-    setFeedback(res.message);
-    if (res.ok) {
-      setUnlocked(true);
-    }
-  };
-
   return (
     <section
-      aria-label="Participa en La Pequeña Fenicia"
+      aria-label="Sigue en La Pequeña Fenicia"
       className={`mt-10 rounded-xl border p-6 sm:p-7 space-y-6 ${cardSurface}`}
     >
       <div>
@@ -187,91 +165,34 @@ function FeniciaEndInteractive({
         <p className="mt-2 text-base leading-relaxed font-medium">{endCard.hook}</p>
       </div>
 
-      <InteractivePoll
-        pollId={endCard.pollId}
-        question={endCard.pollQuestion}
-        options={endCard.pollOptions}
+      <AuthorNotes
+        question={endCard.notesQuestion}
+        options={endCard.notesOptions}
         theme={isPaper ? 'paper' : 'noir'}
       />
 
-      {/* Desbloqueo de Expediente I */}
-      <div
-        className={`pt-5 border-t ${
-          isPaper ? 'border-black/10' : 'border-white/10'
-        }`}
-      >
-        {unlocked ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5">
-              <LockOpen size={18} className="text-cyan shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-semibold">
-                  Expediente I («La Isla de la Libertad», 1963–1971) desbloqueado
-                </p>
-                <p className={`text-xs ${mutedText}`}>
-                  {feedback || 'Ya puedes abrir el dossier desclasificado de la Costa del Sol.'}
-                </p>
-              </div>
-            </div>
-            {onSelectPiece && (
-              <button
-                type="button"
-                onClick={() => onSelectPiece(endCard.bonusPieceId)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all shrink-0"
-              >
-                Leer Expediente I
-                <ArrowRight size={14} />
-              </button>
-            )}
-          </div>
-        ) : (
-          <form onSubmit={handleJoin} className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gold">
-              <Sparkles size={14} />
-              <span>Club de Cómplices · Desbloquea el Expediente I ahora</span>
-            </div>
-            <p className={`text-xs sm:text-sm ${mutedText}`}>
-              Deja tu correo para recibir los nuevos capítulos de La Pequeña Fenicia y abrir ahora el dossier de 1963–1971.
+      {onSelectPiece && (
+        <div
+          className={`pt-5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            isPaper ? 'border-black/10' : 'border-white/10'
+          }`}
+        >
+          <div>
+            <p className="text-sm font-semibold">
+              Expediente I: «La Isla de la Libertad», 1963–1971
             </p>
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@correo.com"
-                className={`flex-1 rounded-lg border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan ${
-                  isPaper
-                    ? 'border-black/20 bg-white text-[#1b1917]'
-                    : 'border-white/15 bg-black/50 text-white placeholder:text-zinc-500'
-                }`}
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="rounded-lg bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all shrink-0 disabled:opacity-50"
-              >
-                {submitting ? 'Guardando...' : 'Desbloquear'}
-              </button>
-            </div>
-            <label className={`flex items-start gap-2 text-xs cursor-pointer ${mutedText}`}>
-              <input
-                type="checkbox"
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 accent-[#D4AF37]"
-              />
-              <span>Acepto recibir capítulos y avisos puntuales de Uriel Montero Seijas.</span>
-            </label>
-            {feedback && (
-              <p className="text-xs text-red-400 flex items-center gap-1.5" role="status">
-                <CheckCircle2 size={14} />
-                {feedback}
-              </p>
-            )}
-          </form>
-        )}
-      </div>
+            <p className={`text-xs ${mutedText}`}>El dossier completo, abierto y sin registro.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectPiece(endCard.bonusPieceId)}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all shrink-0"
+          >
+            Leer Expediente I
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -59,9 +59,8 @@ export type ReaderEndCard =
       kind: 'fenicia-preview';
       eyebrow: string;
       hook: string;
-      pollId: string;
-      pollQuestion: string;
-      pollOptions: Array<{ id: string; label: string; revealNote?: string }>;
+      notesQuestion: string;
+      notesOptions: Array<{ id: string; label: string; revealNote?: string }>;
       bonusPieceId: string;
     }
   | {

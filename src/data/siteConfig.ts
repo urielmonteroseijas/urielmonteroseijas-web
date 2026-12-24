@@ -11,10 +11,8 @@ export const SITE_URL = 'https://urielmonteroseijas.com';
 export const CONTACT_EMAIL = 'contacto@urielmonteroseijas.com';
 
 /**
- * Tras ejecutar supabase/migrations/20261119170500_portal_interactivity_polls_and_club.sql
- * en el SQL Editor de Supabase (proyecto uospwkeipycoodqduall), define
- * VITE_SUPABASE_INTERACTIVITY=true en el entorno (o cámbialo a true) para activar
- * las votaciones y altas remotas en vivo sin errores 404 previos.
+ * Lectura de ediciones publicadas desde Supabase. Requiere aplicar antes
+ * supabase/migrations/20261119173000_published_reader_editions.sql.
  */
 export const SUPABASE_INTERACTIVITY_READY =
   import.meta.env.VITE_SUPABASE_INTERACTIVITY === 'true';

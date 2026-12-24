@@ -7,7 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import AtmosphereBackdrop from '../components/AtmosphereBackdrop';
 import SectionRailNav, { type RailSection } from '../components/SectionRailNav';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
-import InteractivePoll from '../components/InteractivePoll';
+import AuthorNotes from '../components/AuthorNotes';
 
 type CollectionId = 'zoologico' | 'autopsias' | 'mil-vueltas';
 
@@ -171,7 +171,7 @@ const SCREENING_ITEMS: ScreeningItem[] = [
     thumb: '/images/boke-noir-hero.webp',
     highlights: [
       'Qué vale cuando generar texto o código competente cuesta casi cero',
-      'Incluye gráficos animados y ensayo de 2.150 palabras',
+      'Incluye gráficos animados y ensayo completo',
     ],
   },
   {
@@ -592,13 +592,12 @@ export default function Ensayos() {
               </section>
             )}
 
-            {/* Encuesta de opinión de la sala */}
+            {/* Notas del autor */}
             <section className="rounded-2xl border border-cyan/25 bg-[#0d1016]/90 backdrop-blur-md p-5 flex flex-col justify-start">
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan block mb-2">
-                Veredicto rápido de la sala
+                Veredicto rápido
               </span>
-              <InteractivePoll
-                pollId="delirios-veredicto"
+              <AuthorNotes
                 question="¿Cuál de estas dinámicas ves más a menudo en tu día a día?"
                 options={DELIRIOS_POLL_OPTIONS}
                 compact

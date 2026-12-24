@@ -1,4 +1,5 @@
--- Migración idempotente · Fase 3: Analítica privada del embudo y ediciones Prometheus
+-- Migración idempotente · Medición anónima de visitas, lecturas y clics.
+-- No guarda IP, correo ni identificador de visitante.
 -- Proyecto Supabase: uospwkeipycoodqduall (Boke Noir)
 
 CREATE TABLE IF NOT EXISTS public.portal_events (
@@ -9,8 +10,6 @@ CREATE TABLE IF NOT EXISTS public.portal_events (
       'reader_open',
       'reader_complete',
       'amazon_click',
-      'poll_vote',
-      'club_join',
       'social_click',
       'video_play'
     )
@@ -57,8 +56,6 @@ BEGIN
     'reader_open',
     'reader_complete',
     'amazon_click',
-    'poll_vote',
-    'club_join',
     'social_click',
     'video_play'
   ) THEN
@@ -81,7 +78,7 @@ BEGIN
     NULLIF(left(lower(trim(coalesce(p_utm_source, ''))), 64), ''),
     NULLIF(left(lower(trim(coalesce(p_utm_medium, ''))), 64), ''),
     NULLIF(left(trim(coalesce(p_utm_campaign, '')), 96), ''),
-    coalesce(p_meta, '{}'::jsonb)
+    CASE WHEN pg_column_size(p_meta) <= 1024 THEN coalesce(p_meta, '{}'::jsonb) ELSE '{}'::jsonb END
   );
 END;
 $$;
@@ -129,7 +126,7 @@ BEGIN
       count(*)::bigint AS events,
       count(*) FILTER (WHERE event_type = 'reader_open')::bigint AS reader_opens,
       count(*) FILTER (WHERE event_type = 'reader_complete')::bigint AS reader_completes,
-      count(*) FILTER (WHERE event_type IN ('amazon_click', 'poll_vote', 'club_join'))::bigint AS conversions
+      count(*) FILTER (WHERE event_type = 'amazon_click')::bigint AS conversions
     FROM public.portal_events
     WHERE created_at >= v_since
     GROUP BY coalesce(utm_source, 'direct')
@@ -144,8 +141,7 @@ BEGIN
       piece_id,
       count(*) FILTER (WHERE event_type = 'reader_open')::bigint AS opens,
       count(*) FILTER (WHERE event_type = 'reader_complete')::bigint AS completes,
-      count(*) FILTER (WHERE event_type = 'amazon_click')::bigint AS amazon_clicks,
-      count(*) FILTER (WHERE event_type = 'poll_vote')::bigint AS poll_votes
+      count(*) FILTER (WHERE event_type = 'amazon_click')::bigint AS amazon_clicks
     FROM public.portal_events
     WHERE created_at >= v_since AND piece_id IS NOT NULL
     GROUP BY piece_id
@@ -163,31 +159,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_portal_funnel_summary(integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.get_portal_funnel_summary(integer) TO authenticated;
-
-CREATE TABLE IF NOT EXISTS public.published_reader_editions (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  piece_id text NOT NULL,
-  revision integer NOT NULL CHECK (revision > 0),
-  schema_version text NOT NULL DEFAULT 'prometheus.reader.v1',
-  payload jsonb NOT NULL,
-  assets jsonb NOT NULL DEFAULT '[]'::jsonb,
-  status text NOT NULL CHECK (status IN ('published', 'archived')),
-  is_active boolean NOT NULL DEFAULT false,
-  published_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (piece_id, revision)
-);
-
-CREATE UNIQUE INDEX IF NOT EXISTS idx_published_reader_editions_active
-  ON public.published_reader_editions (piece_id)
-  WHERE is_active = true;
-
-ALTER TABLE public.published_reader_editions ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Public can read active published editions" ON public.published_reader_editions;
-CREATE POLICY "Public can read active published editions"
-  ON public.published_reader_editions
-  FOR SELECT
-  TO anon, authenticated
-  USING (status = 'published' AND is_active = true);
+REVOKE ALL ON FUNCTION public.get_portal_funnel_summary(integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_portal_funnel_summary(integer) TO service_role;

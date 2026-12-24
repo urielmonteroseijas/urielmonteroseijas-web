@@ -1,13 +1,20 @@
 import { supabase } from './supabase';
-import { SUPABASE_INTERACTIVITY_READY } from '../data/siteConfig';
+
+/**
+ * Solo la web publicada envía eventos: ni el entorno local ni las vistas previas
+ * ensucian los datos. El registro en el navegador queda para el panel local.
+ */
+const REMOTE_ANALYTICS =
+  import.meta.env.PROD &&
+  typeof window !== 'undefined' &&
+  /^(www\.)?urielmonteroseijas\.com$/.test(window.location.hostname);
+const LOCAL_ANALYTICS = import.meta.env.DEV;
 
 export type PortalEventType =
   | 'page_view'
   | 'reader_open'
   | 'reader_complete'
   | 'amazon_click'
-  | 'poll_vote'
-  | 'club_join'
   | 'social_click'
   | 'video_play';
 
@@ -37,8 +44,6 @@ export interface LocalFunnelMetrics {
   readerCompletes: number;
   completionRatePct: number;
   amazonClicks: number;
-  pollVotes: number;
-  clubJoins: number;
   socialClicks: number;
   videoPlays: number;
   bySource: Array<{
@@ -60,11 +65,11 @@ export interface LocalFunnelMetrics {
     completes: number;
     completionRatePct: number;
     amazonClicks: number;
-    pollVotes: number;
   }>;
 }
 
-const UTM_SESSION_KEY = 'ums_utm_session_v1';
+// En memoria a propósito: el origen de la visita no deja rastro en el navegador.
+let currentUtm: UtmAttribution = { utm_source: 'direct' };
 const EVENTS_STORAGE_KEY = 'ums_portal_events_v1';
 const MAX_LOCAL_EVENTS = 500;
 
@@ -104,36 +109,17 @@ export function captureUtmAttribution(search: string): UtmAttribution | null {
     return null;
   }
 
-  const next: UtmAttribution = {
-    utm_source,
+  currentUtm = {
+    utm_source: utm_source || 'direct',
     utm_medium,
     utm_campaign,
     utm_content,
   };
-
-  try {
-    window.sessionStorage.setItem(UTM_SESSION_KEY, JSON.stringify(next));
-  } catch {
-    // Ignorar si sessionStorage está restringido
-  }
-  return next;
+  return currentUtm;
 }
 
 export function getCurrentUtmAttribution(): UtmAttribution {
-  if (typeof window === 'undefined') return { utm_source: 'direct' };
-  try {
-    const raw = window.sessionStorage.getItem(UTM_SESSION_KEY);
-    if (!raw) return { utm_source: 'direct' };
-    const parsed = JSON.parse(raw) as UtmAttribution;
-    return {
-      utm_source: parsed.utm_source || 'direct',
-      utm_medium: parsed.utm_medium,
-      utm_campaign: parsed.utm_campaign,
-      utm_content: parsed.utm_content,
-    };
-  } catch {
-    return { utm_source: 'direct' };
-  }
+  return currentUtm;
 }
 
 export function trackPortalEvent(
@@ -144,11 +130,10 @@ export function trackPortalEvent(
     meta?: Record<string, string | number | boolean>;
   },
 ): void {
-  if (typeof window === 'undefined') return;
+  if (!REMOTE_ANALYTICS && !LOCAL_ANALYTICS) return;
 
   const utm = getCurrentUtmAttribution();
-  const route =
-    opts?.route || `${window.location.pathname}${window.location.search || ''}`;
+  const route = opts?.route || window.location.pathname;
 
   const record: PortalEventRecord = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -162,30 +147,13 @@ export function trackPortalEvent(
     timestamp: new Date().toISOString(),
   };
 
-  const current = readLocalEvents();
-  current.push(record);
-  writeLocalEvents(current);
-
-  const win = window as unknown as {
-    plausible?: (
-      eventName: string,
-      options?: { props?: Record<string, string | number | boolean> },
-    ) => void;
-  };
-  if (typeof win.plausible === 'function') {
-    try {
-      const props: Record<string, string | number | boolean> = {
-        utm_source: record.utmSource,
-      };
-      if (record.pieceId) props.piece_id = record.pieceId;
-      if (record.utmCampaign) props.utm_campaign = record.utmCampaign;
-      win.plausible(eventType, { props });
-    } catch {
-      // No bloquear la navegación por analítica externa
-    }
+  if (LOCAL_ANALYTICS) {
+    const current = readLocalEvents();
+    current.push(record);
+    writeLocalEvents(current);
   }
 
-  if (SUPABASE_INTERACTIVITY_READY) {
+  if (REMOTE_ANALYTICS) {
     void Promise.resolve(
       supabase.rpc('record_portal_event', {
         p_event_type: eventType,
@@ -211,8 +179,6 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
   const readerOpens = countByType('reader_open');
   const readerCompletes = countByType('reader_complete');
   const amazonClicks = countByType('amazon_click');
-  const pollVotes = countByType('poll_vote');
-  const clubJoins = countByType('club_join');
   const socialClicks = countByType('social_click');
   const videoPlays = countByType('video_play');
   const completionRatePct =
@@ -228,7 +194,7 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
   >();
   const pieceMap = new Map<
     string,
-    { pieceId: string; opens: number; completes: number; amazonClicks: number; pollVotes: number }
+    { pieceId: string; opens: number; completes: number; amazonClicks: number }
   >();
 
   for (const ev of events) {
@@ -243,13 +209,7 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
     srcRow.events += 1;
     if (ev.eventType === 'reader_open') srcRow.readerOpens += 1;
     if (ev.eventType === 'reader_complete') srcRow.readerCompletes += 1;
-    if (
-      ev.eventType === 'amazon_click' ||
-      ev.eventType === 'poll_vote' ||
-      ev.eventType === 'club_join'
-    ) {
-      srcRow.conversions += 1;
-    }
+    if (ev.eventType === 'amazon_click') srcRow.conversions += 1;
     sourceMap.set(src, srcRow);
 
     if (ev.utmCampaign) {
@@ -261,13 +221,7 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
       };
       campRow.events += 1;
       if (ev.eventType === 'reader_open') campRow.readerOpens += 1;
-      if (
-        ev.eventType === 'amazon_click' ||
-        ev.eventType === 'poll_vote' ||
-        ev.eventType === 'club_join'
-      ) {
-        campRow.conversions += 1;
-      }
+      if (ev.eventType === 'amazon_click') campRow.conversions += 1;
       campaignMap.set(ev.utmCampaign, campRow);
     }
 
@@ -277,12 +231,10 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
         opens: 0,
         completes: 0,
         amazonClicks: 0,
-        pollVotes: 0,
       };
       if (ev.eventType === 'reader_open') pieceRow.opens += 1;
       if (ev.eventType === 'reader_complete') pieceRow.completes += 1;
       if (ev.eventType === 'amazon_click') pieceRow.amazonClicks += 1;
-      if (ev.eventType === 'poll_vote') pieceRow.pollVotes += 1;
       pieceMap.set(ev.pieceId, pieceRow);
     }
   }
@@ -294,8 +246,6 @@ export function getLocalFunnelMetrics(): LocalFunnelMetrics {
     readerCompletes,
     completionRatePct,
     amazonClicks,
-    pollVotes,
-    clubJoins,
     socialClicks,
     videoPlays,
     bySource: Array.from(sourceMap.values()).sort((a, b) => b.events - a.events),

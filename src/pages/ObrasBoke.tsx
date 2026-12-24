@@ -133,7 +133,7 @@ export default function ObrasBoke() {
   };
 
   return (
-    <div className="relative min-h-screen lg:h-dvh lg:overflow-hidden bg-noir-deep text-text-main flex flex-col justify-between">
+    <div className="relative min-h-screen bg-noir-deep text-text-main flex flex-col justify-between">
       <AtmosphereBackdrop
         imageSrc={selectedNovel.portada_url}
         imageKey={selectedNovel.slug}
@@ -142,9 +142,9 @@ export default function ObrasBoke() {
 
       <div className="relative z-10 flex-1 pt-24 pb-8 px-5 sm:px-8 lg:pt-[104px] lg:pb-4 flex flex-col justify-start">
         <div className="mx-auto w-full max-w-[1220px]">
-          <div className="grid gap-6 lg:gap-10 xl:gap-14 lg:grid-cols-[305px_1fr] items-stretch">
+          <div className="grid gap-6 lg:gap-10 xl:gap-14 grid-cols-[minmax(0,1fr)] lg:grid-cols-[305px_minmax(0,1fr)] items-stretch">
             {/* Columna izquierda: Cabecera + Estantería de novelas */}
-            <div className="flex flex-col justify-between gap-6">
+            <div className="min-w-0 flex flex-col justify-between gap-6">
               <header>
                 <p className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan shadow-[0_0_16px_rgba(0,229,255,0.14)]">
                   Librería escenográfica · 5 títulos
@@ -186,7 +186,7 @@ export default function ObrasBoke() {
             {/* Columna derecha: Mesa de exhibición alineada con el título y separada a la derecha */}
             <section
               aria-label={`Ficha destacada de ${selectedNovel.titulo}`}
-              className="relative overflow-hidden rounded-2xl border border-cyan/30 bg-gradient-to-br from-[#121620]/90 via-[#0c0f15]/90 to-[#080a0e]/90 backdrop-blur-md p-6 sm:p-7 shadow-[0_0_50px_rgba(0,0,0,0.7),0_0_24px_rgba(0,229,255,0.08)] lg:mt-[38px] lg:h-[542px] flex flex-col justify-between"
+              className="relative overflow-hidden rounded-2xl border border-cyan/30 bg-gradient-to-br from-[#121620]/90 via-[#0c0f15]/90 to-[#080a0e]/90 backdrop-blur-md p-6 sm:p-7 shadow-[0_0_50px_rgba(0,0,0,0.7),0_0_24px_rgba(0,229,255,0.08)] lg:mt-[38px] lg:min-h-[542px] flex flex-col justify-between"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -195,7 +195,7 @@ export default function ObrasBoke() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="grid gap-7 md:grid-cols-[220px_1fr] items-stretch flex-1"
+                  className="grid gap-7 grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] items-stretch flex-1"
                 >
                   {/* Portada con proporción fija y mayor presencia editorial */}
                   <div className="mx-auto w-44 sm:w-48 md:w-full max-w-[220px] flex flex-col justify-start">
@@ -218,10 +218,10 @@ export default function ObrasBoke() {
                   </div>
 
                   {/* Detalles + acciones anclados arriba y botonera abajo (0 px de salto) */}
-                  <div className="flex flex-col h-full space-y-3.5">
+                  <div className="min-w-0 flex flex-col h-full space-y-3.5">
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] min-h-[1.25rem] whitespace-nowrap overflow-hidden">
-                        <span className="text-cyan truncate">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] min-h-[1.25rem]">
+                        <span className="text-cyan">
                           {selectedNovel.subtitulo ||
                             (selectedNovel.saga === 'boke-noir' ? 'Saga Boke Noir' : 'Independiente')}
                         </span>
@@ -317,7 +317,7 @@ export default function ObrasBoke() {
                           className="inline-flex items-center gap-2 rounded-lg border border-cyan/45 bg-cyan/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-cyan hover:bg-cyan/20 transition-colors"
                         >
                           <Sparkles size={13} />
-                          Votar avances en Universo
+                          Ver avances en Universo
                         </Link>
                       )}
 
@@ -342,7 +342,7 @@ export default function ObrasBoke() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
             <span className="text-gold font-bold whitespace-nowrap">4 publicadas · 1 inédita (2026)</span>
             <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
-            <span className="text-zinc-300 whitespace-nowrap">
+            <span className="text-zinc-300 sm:whitespace-nowrap">
               Orden Boke Noir:{' '}
               <span className="text-cyan">Reglas → Sota → Fenicia (precuela)</span>
             </span>

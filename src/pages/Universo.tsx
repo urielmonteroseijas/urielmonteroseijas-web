@@ -3,10 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Compass,
-  Lock,
-  LockOpen,
   Map as MapIcon,
   Sparkles,
   Users,
@@ -15,12 +12,11 @@ import { BOKE_CHARACTERS, FENICIA_SOSPECHOSO_POLL } from '../data/universoData';
 import { getReaderPiece } from '../data/readerCatalog';
 import { useReaderPieceParam } from '../hooks/useReaderPieceParam';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { isCompliceUnlocked, joinClubComplicesRemote } from '../lib/communityStore';
 import AtmosphereBackdrop from '../components/AtmosphereBackdrop';
 import SectionRailNav, { type RailSection } from '../components/SectionRailNav';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
 import CostaDelSolMap from '../components/universo/CostaDelSolMap';
-import InteractivePoll from '../components/InteractivePoll';
+import AuthorNotes from '../components/AuthorNotes';
 
 type BokeTab = 'fenicia' | 'mapa' | 'personajes';
 
@@ -103,13 +99,7 @@ export default function Universo() {
     setSearchParams(next, { replace: true });
   };
 
-  const [pollTab, setPollTab] = useState<'sospechoso' | 'hilo'>('sospechoso');
-  const [unlocked, setUnlocked] = useState(() => isCompliceUnlocked());
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [clubMsg, setClubMsg] = useState<string | null>(null);
-  const [clubErr, setClubErr] = useState(false);
+  const [notesTab, setNotesTab] = useState<'sospechoso' | 'hilo'>('sospechoso');
 
   useEffect(() => {
     document.documentElement.classList.add('home-hide-scrollbar');
@@ -130,16 +120,6 @@ export default function Universo() {
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setActiveSectionId(id);
-  };
-
-  const handleUnlockExpediente = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setSubmitting(true);
-    const res = await joinClubComplicesRemote(email, consent, 'universo-fenicia');
-    setSubmitting(false);
-    setClubMsg(res.message);
-    setClubErr(!res.ok);
-    if (res.ok) setUnlocked(true);
   };
 
   const feniciaPiece = getReaderPiece('la-pequena-fenicia');
@@ -436,91 +416,37 @@ export default function Universo() {
                       />
                       <div className="min-w-0">
                         <span className="font-mono text-[9px] uppercase tracking-wider text-cyan inline-flex items-center gap-1">
-                          {unlocked ? <LockOpen size={11} /> : <Lock size={11} />}
                           1963–1971
                         </span>
                         <p className="mt-0.5 font-heading text-base text-white leading-snug">
                           Expediente I: Isla de la Libertad
                         </p>
-                        {unlocked ? (
-                          <button
-                            type="button"
-                            onClick={() => openPiece('fenicia-expediente-1')}
-                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-gold hover:underline"
-                          >
-                            Leer dossier →
-                          </button>
-                        ) : (
-                          <p className="mt-1 text-[11px] text-zinc-400 leading-tight">
-                            Desbloqueable gratis abajo.
-                          </p>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => openPiece('fenicia-expediente-1')}
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-gold hover:underline"
+                        >
+                          Leer dossier →
+                        </button>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {!unlocked && (
-                  <form
-                    onSubmit={handleUnlockExpediente}
-                    className="rounded-xl border border-white/10 bg-black/35 p-3.5 space-y-2"
-                  >
-                    <p className="text-[11px] font-mono uppercase tracking-wider text-gold">
-                      Desbloquea el Expediente I ahora con tu correo:
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-2">
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="tu@correo.com"
-                        className="flex-1 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-zinc-500"
-                      />
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="rounded-lg bg-gold px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 disabled:opacity-50"
-                      >
-                        {submitting ? 'Guardando...' : 'Desbloquear'}
-                      </button>
-                    </div>
-                    <label className="flex items-center gap-2 text-[11px] text-zinc-400 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="accent-[#D4AF37]"
-                      />
-                      <span>Acepto recibir adelantos inéditos de La Pequeña Fenicia.</span>
-                    </label>
-                    {clubMsg && (
-                      <p
-                        role="status"
-                        className={`text-xs flex items-center gap-1.5 ${
-                          clubErr ? 'text-red-400' : 'text-cyan'
-                        }`}
-                      >
-                        <CheckCircle2 size={14} />
-                        {clubMsg}
-                      </p>
-                    )}
-                  </form>
-                )}
               </div>
 
               <div className="rounded-2xl border border-cyan/30 bg-[#0d1016]/90 backdrop-blur-md p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan">
-                      Participación en vivo
+                      Notas del autor
                     </span>
                     <div className="inline-flex rounded-lg border border-white/15 bg-black/50 p-0.5">
                       <button
                         type="button"
-                        onClick={() => setPollTab('sospechoso')}
+                        onClick={() => setNotesTab('sospechoso')}
                         className={`rounded-md px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                          pollTab === 'sospechoso'
+                          notesTab === 'sospechoso'
                             ? 'bg-cyan text-black font-bold'
                             : 'text-zinc-400 hover:text-white'
                         }`}
@@ -529,29 +455,27 @@ export default function Universo() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setPollTab('hilo')}
+                        onClick={() => setNotesTab('hilo')}
                         className={`rounded-md px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                          pollTab === 'hilo'
+                          notesTab === 'hilo'
                             ? 'bg-gold text-black font-bold'
                             : 'text-zinc-400 hover:text-white'
                         }`}
                       >
-                        #02 Próximo hilo
+                        #02 Hilos
                       </button>
                     </div>
                   </div>
 
-                  {pollTab === 'sospechoso' ? (
-                    <InteractivePoll
-                      pollId="fenicia-sospechoso"
+                  {notesTab === 'sospechoso' ? (
+                    <AuthorNotes
                       question="Termómetro de sospecha: ¿en quién confías menos tras leer el arranque?"
                       options={FENICIA_SOSPECHOSO_POLL}
                       compact
                     />
                   ) : (
-                    <InteractivePoll
-                      pollId="fenicia-hilo"
-                      question="¿Qué hilo de La Pequeña Fenicia quieres leer antes en el próximo adelanto?"
+                    <AuthorNotes
+                      question="Elige un hilo de La Pequeña Fenicia y te cuento algo más."
                       options={FENICIA_HILO_OPTIONS}
                       compact
                     />

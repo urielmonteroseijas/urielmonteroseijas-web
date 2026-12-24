@@ -30,7 +30,7 @@ const buildTree = (): SiteNode[] => [
   {
     label: 'Inicio',
     to: '/',
-    description: 'Portada editorial, accesos en 2 minutos y Club de Cómplices',
+    description: 'Portada editorial, accesos en 2 minutos y Expediente I',
     icon: <Home size={16} />,
   },
   {

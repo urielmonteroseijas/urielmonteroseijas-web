@@ -116,7 +116,7 @@ export default function PortalFooter() {
           <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
             <p>© {new Date().getFullYear()} {SITE_NAME}. Todos los derechos reservados.</p>
             <p>
-              Privacidad: el progreso de lectura se guarda solo en tu navegador; el Club de Cómplices requiere aceptación expresa.
+              Privacidad: el progreso de lectura se guarda solo en tu navegador. Las visitas se cuentan de forma anónima, sin cookies ni identificadores.
             </p>
           </div>
         </div>

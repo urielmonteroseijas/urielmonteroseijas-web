@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, ExternalLink, Eye, Globe, LockOpen, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink, Eye, FileText, Globe, Mail, Sparkles } from 'lucide-react';
 import { allNovelas } from '../data/novelas';
 import { ACTIVE_SOCIAL_PROFILES } from '../data/siteConfig';
 import { useReaderPieceParam } from '../hooks/useReaderPieceParam';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { isCompliceUnlocked, joinClubComplicesRemote } from '../lib/communityStore';
 import { trackPortalEvent } from '../lib/portalAnalytics';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
 import ContactModal from '../components/ContactModal';
@@ -19,24 +18,6 @@ export default function Enlaces() {
   );
   const { activePiece, openPiece, switchPiece, closePiece } = useReaderPieceParam();
   const [contactOpen, setContactOpen] = useState(false);
-  const [clubFormOpen, setClubFormOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [clubMsg, setClubMsg] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [unlocked, setUnlocked] = useState(() => isCompliceUnlocked());
-
-  const handleJoin = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setSubmitting(true);
-    const res = await joinClubComplicesRemote(email, consent, 'enlaces-hub');
-    setSubmitting(false);
-    setClubMsg(res.message);
-    if (res.ok) {
-      setUnlocked(true);
-      setClubFormOpen(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-noir-deep text-text-main pt-24 pb-16 px-4 sm:px-6">
@@ -136,74 +117,22 @@ export default function Enlaces() {
             <ArrowRight size={16} className="text-cyan shrink-0" />
           </button>
 
-          {/* Club de Cómplices / Expediente I */}
-          <div className="rounded-xl border border-cyan/30 bg-[#0d1219] p-4 space-y-3">
-            {unlocked ? (
-              <button
-                type="button"
-                onClick={() => openPiece('fenicia-expediente-1')}
-                className="w-full flex items-center justify-between gap-3 text-left"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <LockOpen size={18} className="text-cyan shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white">
-                      Abrir Expediente I: «La Isla de la Libertad»
-                    </p>
-                    <p className="text-xs text-cyan">Desbloqueado · Dossier 1963–1971</p>
-                  </div>
-                </div>
-                <ArrowRight size={16} className="text-gold shrink-0" />
-              </button>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setClubFormOpen((o) => !o)}
-                  className="w-full flex items-center justify-between gap-3 text-left"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-gold">
-                      Club de Cómplices · Desbloquear Expediente I
-                    </p>
-                    <p className="text-xs text-zinc-400">
-                      Recibe adelantos inéditos y abre el archivo de 1963–1971
-                    </p>
-                  </div>
-                  <ArrowRight size={16} className="text-gold shrink-0" />
-                </button>
-                {clubFormOpen && (
-                  <form onSubmit={handleJoin} className="pt-2 border-t border-white/10 space-y-2.5">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="tu@correo.com"
-                      className="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-sm text-white placeholder:text-zinc-500"
-                    />
-                    <label className="flex items-start gap-2 text-xs text-zinc-400 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 accent-[#D4AF37]"
-                      />
-                      <span>Acepto recibir adelantos inéditos de La Pequeña Fenicia.</span>
-                    </label>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full rounded-lg bg-gold py-2 text-xs font-bold uppercase tracking-wider text-black disabled:opacity-50"
-                    >
-                      {submitting ? 'Guardando...' : 'Desbloquear ahora'}
-                    </button>
-                    {clubMsg && <p className="text-xs text-red-400">{clubMsg}</p>}
-                  </form>
-                )}
-              </>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => openPiece('fenicia-expediente-1')}
+            className="w-full flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#0e1117] px-4 py-3.5 text-left hover:border-cyan/60 transition-colors"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <FileText size={18} className="text-gold shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-white">
+                  Expediente I: «La Isla de la Libertad»
+                </p>
+                <p className="text-xs text-zinc-400">Dossier de La Pequeña Fenicia · 1963–1971</p>
+              </div>
+            </div>
+            <ArrowRight size={16} className="text-cyan shrink-0" />
+          </button>
         </section>
 
         {/* Bloque de novelas publicadas */}

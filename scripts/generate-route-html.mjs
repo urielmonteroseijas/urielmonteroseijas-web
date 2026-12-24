@@ -52,7 +52,7 @@ const ROUTES_META = [
     route: '/universo',
     title: 'Universo Boke Noir e Inéditos · La Pequeña Fenicia',
     description:
-      'Avances interactivos de La Pequeña Fenicia, votaciones abiertas, mapa interactivo de la Costa del Sol y red de personajes de Boke Noir.',
+      'Avances interactivos de La Pequeña Fenicia, el Expediente I completo, mapa interactivo de la Costa del Sol y red de personajes de Boke Noir.',
     image: '/images/pequena-fenicia.webp',
   },
   {

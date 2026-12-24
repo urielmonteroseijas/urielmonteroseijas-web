@@ -22,7 +22,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import AtmosphereBackdrop from '../components/AtmosphereBackdrop';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
 import ContactModal from '../components/ContactModal';
-import InteractivePoll from '../components/InteractivePoll';
+import AuthorNotes from '../components/AuthorNotes';
 
 type AuthorMode = 'real' | 'apocrifa';
 
@@ -395,10 +395,9 @@ export default function Autor() {
               <div className="space-y-4">
                 <section className="rounded-2xl border border-white/10 bg-[#0d1016] p-5">
                   <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan block mb-2">
-                    Encuesta de la versión apócrifa
+                    Dudas razonables
                   </span>
-                  <InteractivePoll
-                    pollId="apocrifa-verdad"
+                  <AuthorNotes
                     question="¿Cuál de estas burradas crees que esconde un 1% de verdad?"
                     options={APOCRIFA_POLL_OPTIONS}
                     compact

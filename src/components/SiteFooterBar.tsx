@@ -37,7 +37,7 @@ const CANONICAL_SECTIONS: CanonicalSection[] = [
     path: '/',
     title: 'INICIO',
     tag: 'PORTAL',
-    desc: 'Portada editorial, lecturas de dos minutos y Club de Cómplices.',
+    desc: 'Portada editorial, lecturas de dos minutos y Expediente I.',
     index: '01 / 05',
   },
   {

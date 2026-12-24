@@ -4,16 +4,13 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Compass,
   ExternalLink,
-  LockOpen,
   Sparkles,
 } from 'lucide-react';
 import { allNovelas } from '../data/novelas';
 import { useReaderPieceParam } from '../hooks/useReaderPieceParam';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { isCompliceUnlocked, joinClubComplicesRemote } from '../lib/communityStore';
 import AtmosphereBackdrop from '../components/AtmosphereBackdrop';
 import SectionRailNav, { type RailSection } from '../components/SectionRailNav';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
@@ -52,10 +49,10 @@ const HOME_SECTIONS: RailSection[] = [
     thumbClass: 'bg-white object-top',
   },
   {
-    id: 'inicio-club',
+    id: 'inicio-expediente',
     index: '05',
-    label: 'Club',
-    subtitle: 'Expediente I desclasificado',
+    label: 'Expediente I',
+    subtitle: 'La Isla de la Libertad, 1963–1971',
     thumb: '/images/pequena-fenicia.webp',
   },
 ];
@@ -65,7 +62,7 @@ const HOME_SECTION_BG: Record<string, string> = {
   'inicio-prueba': '/images/sota-corazones.webp',
   'inicio-novelas': '/images/reglas-noche-optimized.webp',
   'inicio-autor': '/images/autor-fama/nobel-camisa-flores.jpg',
-  'inicio-club': '/images/pequena-fenicia.webp',
+  'inicio-expediente': '/images/pequena-fenicia.webp',
 };
 
 type PublishedFilterId = 'todas' | 'noir-sol' | 'belico-terror' | 'psicologico';
@@ -138,12 +135,6 @@ export default function LandingHome() {
   const [mood, setMood] = useState<PublishedFilterId>('todas');
   const [manifestoOpen, setManifestoOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [clubMessage, setClubMessage] = useState<string | null>(null);
-  const [clubError, setClubError] = useState(false);
-  const [submittingClub, setSubmittingClub] = useState(false);
-  const [unlocked, setUnlocked] = useState(() => isCompliceUnlocked());
 
   useEffect(() => {
     document.documentElement.classList.add('home-hide-scrollbar');
@@ -156,18 +147,6 @@ export default function LandingHome() {
     mood === 'todas'
       ? PUBLISHED_NOVELS
       : PUBLISHED_NOVELS.filter((novela) => novela.moodFilter === mood);
-
-  const handleJoinClub = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setSubmittingClub(true);
-    const res = await joinClubComplicesRemote(email, consent, 'landing-home');
-    setSubmittingClub(false);
-    setClubMessage(res.message);
-    setClubError(!res.ok);
-    if (res.ok) {
-      setUnlocked(true);
-    }
-  };
 
   return (
     <div className="relative min-h-screen bg-noir-deep text-text-main flex flex-col">
@@ -779,9 +758,9 @@ export default function LandingHome() {
         </div>
       </section>
 
-      {/* 5. CLUB DE CÓMPLICES + FOOTER — Pantalla final completa (100dvh sin cortes) */}
+      {/* 5. EXPEDIENTE I + FOOTER — Pantalla final completa (100dvh sin cortes) */}
       <section
-        id="inicio-club"
+        id="inicio-expediente"
         className="relative z-10 pt-20 lg:pt-[96px] lg:min-h-dvh flex flex-col justify-between"
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 py-10 lg:py-6 flex-1 flex flex-col justify-center">
@@ -790,93 +769,28 @@ export default function LandingHome() {
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan shadow-[0_0_16px_rgba(0,229,255,0.14)]">
                   <Sparkles size={13} className="text-gold" />
-                  Club de Cómplices · Archivo desclasificado
+                  Archivo desclasificado · Lectura abierta
                 </p>
                 <h2 className="mt-3.5 font-display text-3xl sm:text-4xl lg:text-[42px] uppercase tracking-tight text-white leading-[1.06] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
-                  Llévate ahora el Expediente I{' '}
+                  Abre el Expediente I{' '}
                   <span className="text-gold">de La Pequeña Fenicia.</span>
                 </h2>
                 <div className="mt-3.5 h-[2px] w-40 bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_14px_rgba(0,240,255,0.55)]" />
                 <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                  Sin boletines semanales vacíos. Solo te escribo cuando haya un nuevo capítulo inédito de{' '}
-                  <strong className="text-white font-medium">La Pequeña Fenicia</strong> o un lanzamiento real. Al unirte desbloqueas al instante el dossier{' '}
-                  <em className="text-gold not-italic">«La Isla de la Libertad» (Costa del Sol, 1963–1971)</em>.
+                  El dossier{' '}
+                  <em className="text-gold not-italic">«La Isla de la Libertad» (Costa del Sol, 1963–1971)</em>{' '}
+                  cuenta lo que pasó después del pacto de 1962. Se lee entero aquí, sin registro.
                 </p>
               </div>
 
-              <div>
-                {unlocked ? (
-                  <div className="rounded-xl border border-cyan/40 bg-cyan/10 p-5 space-y-3">
-                    <div className="flex items-start gap-2.5 text-cyan">
-                      <LockOpen size={20} className="shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-semibold text-white text-sm">
-                          Expediente I desbloqueado
-                        </p>
-                        <p className="text-xs text-zinc-300 mt-1">
-                          {clubMessage || 'Tu acceso al dossier inédito de 1963–1971 está activo en este navegador.'}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => openPiece('fenicia-expediente-1')}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all"
-                    >
-                      Abrir Expediente I en el Reader
-                      <ArrowRight size={15} />
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleJoinClub} className="space-y-3">
-                    <label htmlFor="club-email-input" className="sr-only">
-                      Correo electrónico
-                    </label>
-                    <input
-                      id="club-email-input"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="tu@correo.com"
-                      className="w-full rounded-lg border border-white/15 bg-black/55 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/40"
-                    />
-
-                    <label className="flex items-start gap-2.5 text-xs text-zinc-400 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 accent-[#D4AF37]"
-                      />
-                      <span>
-                        Acepto recibir adelantos inéditos y avisos editoriales de Uriel Montero Seijas (puedes darte de baja en un clic).
-                      </span>
-                    </label>
-
-                    <button
-                      type="submit"
-                      disabled={submittingClub}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all disabled:opacity-50"
-                    >
-                      {submittingClub ? 'Registrando...' : 'Unirme y desbloquear Expediente I'}
-                      <ArrowRight size={15} />
-                    </button>
-
-                    {clubMessage && (
-                      <p
-                        role="status"
-                        className={`text-xs flex items-center gap-1.5 ${
-                          clubError ? 'text-red-400' : 'text-cyan'
-                        }`}
-                      >
-                        <CheckCircle2 size={14} />
-                        {clubMessage}
-                      </p>
-                    )}
-                  </form>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={() => openPiece('fenicia-expediente-1')}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all"
+              >
+                Leer el Expediente I
+                <ArrowRight size={15} />
+              </button>
             </div>
           </div>
         </div>

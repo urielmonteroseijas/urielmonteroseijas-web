@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
@@ -10,7 +11,9 @@ import Universo from './pages/Universo';
 import Autor from './pages/Autor';
 import Enlaces from './pages/Enlaces';
 import Archivo from './pages/Archivo';
-import Admin from './pages/Admin';
+
+// El estudio editorial solo existe en local: guarda contra /api/cms, que no se publica.
+const Admin = import.meta.env.DEV ? lazy(() => import('./pages/Admin')) : null;
 
 function LegacyNovelRedirect() {
   const { slug } = useParams();
@@ -34,8 +37,21 @@ function App() {
             <Route path="/autor" element={<Autor />} />
             <Route path="/enlaces" element={<Enlaces />} />
             <Route path="/archivo" element={<Archivo />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/estudio" element={<Admin />} />
+            {['/admin', '/estudio'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  Admin ? (
+                    <Suspense fallback={null}>
+                      <Admin />
+                    </Suspense>
+                  ) : (
+                    <Navigate to="/" replace />
+                  )
+                }
+              />
+            ))}
 
             {/* Redirecciones de compatibilidad para rutas anteriores */}
             <Route path="/portal" element={<Navigate to="/" replace />} />

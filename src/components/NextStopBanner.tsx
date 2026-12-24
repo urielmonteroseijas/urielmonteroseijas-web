@@ -25,7 +25,7 @@ const PORTAL_STOPS: StopDef[] = [
     to: '/universo',
     badge: 'PARADA 02 · MESA VIVA',
     title: 'Universo e inéditos',
-    subtitle: 'La Pequeña Fenicia en vivo, votaciones y mapa de la Costa del Sol.',
+    subtitle: 'La Pequeña Fenicia, el Expediente I y mapa de la Costa del Sol.',
     thumb: '/images/pequena-fenicia.webp',
     thumbClass: 'object-cover',
   },

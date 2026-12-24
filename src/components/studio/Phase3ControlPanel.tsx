@@ -275,8 +275,8 @@ export default function Phase3ControlPanel() {
               sub: `${metrics.readerCompletes} completadas`,
             },
             { label: 'Clics Amazon', value: metrics.amazonClicks, sub: 'amazon_click' },
-            { label: 'Votos encuestas', value: metrics.pollVotes, sub: 'poll_vote' },
-            { label: 'Club Cómplices', value: metrics.clubJoins, sub: 'club_join' },
+            { label: 'Clics en redes', value: metrics.socialClicks, sub: 'social_click' },
+            { label: 'Vídeos vistos', value: metrics.videoPlays, sub: 'video_play' },
           ].map((kpi) => (
             <div
               key={kpi.label}
@@ -347,7 +347,6 @@ export default function Phase3ControlPanel() {
                       <th className="py-1.5 px-2">Aperturas</th>
                       <th className="py-1.5 px-2">Final</th>
                       <th className="py-1.5 px-2">Amazon</th>
-                      <th className="py-1.5 pl-2">Votos</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -359,7 +358,6 @@ export default function Phase3ControlPanel() {
                         <td className="py-1.5 px-2">{row.opens}</td>
                         <td className="py-1.5 px-2 text-gold">{row.completionRatePct}%</td>
                         <td className="py-1.5 px-2 text-cyan">{row.amazonClicks}</td>
-                        <td className="py-1.5 pl-2">{row.pollVotes}</td>
                       </tr>
                     ))}
                   </tbody>

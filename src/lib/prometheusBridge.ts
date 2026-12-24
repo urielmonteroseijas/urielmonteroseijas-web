@@ -72,9 +72,8 @@ const EndCardSchema = z.discriminatedUnion('kind', [
     kind: z.literal('fenicia-preview'),
     eyebrow: z.string().min(1),
     hook: z.string().min(1),
-    pollId: z.string().min(1),
-    pollQuestion: z.string().min(1),
-    pollOptions: z
+    notesQuestion: z.string().min(1),
+    notesOptions: z
       .array(
         z.object({
           id: z.string().min(1),

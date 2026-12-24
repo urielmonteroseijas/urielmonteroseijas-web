@@ -6,7 +6,6 @@ export interface EnsayoLargo {
   subtitle: string;
   date: string;
   readTime: string;
-  wordCount: string;
   lead: string;
   tags: string[];
   sections: Array<{
@@ -27,7 +26,6 @@ export const ENSAYOS: EnsayoLargo[] = [
     subtitle: 'Talento, coste marginal nulo y la revalorización de la firma en la era de los modelos frontera',
     date: 'Octubre 2026',
     readTime: '8 min de lectura',
-    wordCount: '2.150 palabras',
     lead: 'Durante décadas, el mérito y la técnica compartían una base ancha de esfuerzo repetitivo. Cuando la inteligencia artificial reduce a cero el coste de producir texto o código competente, el valor se desplaza radicalmente hacia lo único que una máquina no puede asumir: la responsabilidad de hacerse cargo.',
     tags: ['Inteligencia Artificial', 'Criterio', 'Oficio', 'Modelos Frontera'],
     sections: [
@@ -72,7 +70,6 @@ export const ENSAYOS: EnsayoLargo[] = [
     subtitle: 'Arquitectura, control de agentes y la factura invisible de la deuda técnica',
     date: 'Noviembre 2026',
     readTime: '10 min de lectura',
-    wordCount: '2.600 palabras',
     lead: 'Programar al ritmo del "vibe" es una experiencia placentera hasta que tu base de datos entra en bucle infinito en plena madrugada. Guía práctica para acelerar con LLMs sin convertir tu repositorio en una trinchera incomprensible.',
     tags: ['Software', 'Vibe Coding', 'Arquitectura', 'Agentes'],
     sections: [

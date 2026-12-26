@@ -634,7 +634,7 @@ export default function Ensayos() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
               <span className="text-gold font-bold whitespace-nowrap">Mil Vueltas · {SCREENING_ITEMS.length} piezas</span>
               <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
-              <span className="text-zinc-300 whitespace-nowrap">
+              <span className="text-zinc-300 sm:whitespace-nowrap">
                 Zoológico Humano · Autopsias de Ficción · IA sin humo
               </span>
             </div>

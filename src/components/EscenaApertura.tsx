@@ -540,6 +540,10 @@ export default function EscenaApertura({ onLeer, onAbrirPieza }: EscenaAperturaP
 
         {/* Franja inferior: Riel limpio de progreso por los objetos */}
         <div className="mesa-pie">
+          {/* Acompaña a la imagen y se retira en el papel, que es lo único escrito a pulso */}
+          <p className="mesa-aviso" style={{ visibility: hitoActivo === 'papel' ? 'hidden' : 'visible' }}>
+            Generado con IA. Por si no te habías dado cuenta.
+          </p>
           <div className="mesa-riel" role="tablist" aria-label="Recorrido por la mesa del autor">
             <div className="mesa-riel-barra" aria-hidden="true">
               <span style={{ transform: `scaleX(${effectiveProgress.toFixed(4)})` }} />

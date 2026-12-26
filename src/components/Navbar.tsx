@@ -53,13 +53,32 @@ export default function Navbar() {
 
   const isHomeActive = location.pathname === '/' || location.pathname === '/portal';
 
-  // Sobre la escena de la portada la barra es transparente y no repite el nombre.
+  // Sobre la escena de la portada la barra es transparente y no repite el nombre;
+  // en cuanto la siguiente sección se acerca a los 72px de la barra, pasa a negro sólido.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    const readScrollY = () =>
+      window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    const onScroll = () => {
+      const heroEl = document.querySelector<HTMLElement>('[data-portada-hero], .escena');
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        setScrolled(rect.bottom <= 96);
+      } else {
+        setScrolled(readScrollY() > window.innerHeight * 0.5);
+      }
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [location.pathname]);
   const overScene = isHomeActive && !scrolled && !mobileOpen;
 
@@ -69,10 +88,11 @@ export default function Navbar() {
   return (
     <>
       <nav
+        style={overScene ? undefined : { backgroundColor: '#0a0a0c' }}
         className={`fixed top-0 left-0 right-0 z-50 h-16 sm:h-[72px] flex items-center transition-colors duration-300 ${
           overScene
             ? 'bg-gradient-to-b from-black/70 to-transparent'
-            : 'border-b border-white/5 bg-[#0a0a0c]'
+            : 'border-b border-white/10 bg-noir-deep shadow-[0_6px_24px_rgba(0,0,0,0.5)]'
         }`}
       >
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 h-full">

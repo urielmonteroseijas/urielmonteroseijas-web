@@ -143,24 +143,28 @@ export default function Universo() {
           <div className="flex flex-col justify-between gap-8 h-full">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan shadow-[0_0_16px_rgba(0,229,255,0.14)]">
-                Arquitectura de ficción · Tres territorios
+                Modo ShowRunner · Tres territorios abiertos
               </p>
 
               <h1 className="mt-3.5 font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[1.03] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-                Universos <span className="text-gold">narrativos.</span>
+                Universos <span className="text-gold">y pilotos.</span>
               </h1>
 
               <div className="mt-4 h-[2px] w-48 max-w-[60vw] bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_16px_rgba(0,240,255,0.6)]" />
 
               <div className="mt-5 max-w-2xl space-y-3.5 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
                 <p>
-                  Un universo narrativo no es una simple colección de secuelas: es un territorio con reglas propias, memoria compartida y personajes capaces de cruzarse entre novelas, precuelas, relatos o piezas audiovisuales.
+                  Me cuesta horrores terminar una novela salvo en pandemia. De esa incapacidad para concentrarme en un único proyecto nació mi versión del oficio de <strong className="text-white font-medium">ShowRunner</strong>: en vez de esconder borradores en un cajón, publico el episodio piloto gratis en Internet sobre el visor <strong className="text-white font-medium">ShowReader</strong>.
                 </p>
                 <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                  Aquí conviven los tres frentes en los que trabajo hoy: el ecosistema ya activo de{' '}
-                  <strong className="text-zinc-200 font-medium">Boke Noir</strong> junto a dos territorios en gestación —
-                  <strong className="text-zinc-200 font-medium">La Sangre del Lobo</strong> y{' '}
-                  <strong className="text-zinc-200 font-medium">Justicieros</strong>— cuyos expedientes irán creciendo en abierto.
+                  Aquí conviven mis tres territorios abiertos (<strong className="text-zinc-200 font-medium">Boke Noir</strong>, <strong className="text-zinc-200 font-medium">La Sangre del Lobo</strong> y <strong className="text-zinc-200 font-medium">Justicieros</strong>). Si una historia os gusta y me dais dinero, la termino… <strong className="text-gold font-medium">o no</strong>.{' '}
+                  <button
+                    type="button"
+                    onClick={() => openPiece('el-metodo-showrunner')}
+                    className="text-cyan underline underline-offset-4 hover:text-gold transition-colors"
+                  >
+                    Leer las reglas del trato →
+                  </button>
                 </p>
               </div>
             </div>
@@ -254,7 +258,7 @@ export default function Universo() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gold font-bold">
-                    AVANCE ACTIVO · 85%
+                    PILOTO #01 · EN ABIERTO
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan shadow-[0_0_6px_#00e5ff]" />
                 </div>
@@ -272,10 +276,10 @@ export default function Universo() {
                   La Pequeña Fenicia
                 </h2>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-cyan/80 mt-0.5">
-                  Boke Noir · Inédito 2026
+                  Boke Noir · Piloto ShowReader
                 </p>
                 <p className="font-body text-[11px] text-[#8b949e] group-hover:text-[#e6edf3]/90 mt-1.5 line-clamp-2 leading-snug transition-colors">
-                  Prólogo de 1962 y primer capítulo abiertos en el Reader.
+                  Prólogo de 1962, Cap. 1 y Pacto ShowRunner al final.
                 </p>
               </div>
 
@@ -302,6 +306,10 @@ export default function Universo() {
               Boke <span className="text-gold">Noir.</span>
             </h2>
             <div className="mt-3.5 h-[2px] w-44 max-w-[55vw] bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_14px_rgba(0,240,255,0.55)]" />
+            <p className="mt-3 max-w-xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Crimen a plena luz del día acompañado de un comentario sarcástico.{' '}
+              <span className="text-gold italic">Si esto no es noir de autor, no sé qué lo será.</span>
+            </p>
           </div>
 
           {/* Selector limpio de 3 vistas de Boke Noir alineado con el título */}
@@ -363,16 +371,16 @@ export default function Universo() {
                 <div className="space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold font-bold">
-                      Estado de la obra · Entrega III
+                      Piloto principal · Entrega III
                     </span>
                     <span className="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 font-mono text-[10px] uppercase text-cyan">
-                      Lanzamiento previsto · 2026
+                      Modo ShowRunner · En abierto
                     </span>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1.5">
-                      <span>Borrador completo y fase de revisión final</span>
+                      <span>Escrito al 85% (a falta de sobornos o nueva pandemia)</span>
                       <span className="text-gold">85%</span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">

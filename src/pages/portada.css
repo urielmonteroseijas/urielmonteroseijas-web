@@ -12,7 +12,426 @@
 .portada button, .portada a { min-height: 44px; }
 .portada :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-/* 1. La escena */
+/* 1. La mesa del autor: escenario fijo que se desnuda por capas con el scroll */
+.mesa-recorrido {
+  position: relative;
+  height: 440svh;
+  background: #06080d;
+  color: #fff;
+}
+.mesa-recorrido-quieto {
+  height: 100svh;
+  min-height: 640px;
+}
+.mesa-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #06080d;
+}
+.mesa-lienzo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.mesa-lienzo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100svh * 16 / 9));
+  height: max(100svh, calc(100vw * 9 / 16));
+  translate: -50% -50%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.mesa-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+.mesa-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Vapor sutil sobre la infusión */
+.mesa-vapor path {
+  fill: none;
+  stroke: rgb(255 245 225 / 0.42);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: blur(4px);
+  animation: vapor-sube 4.2s ease-in-out infinite alternate;
+}
+.mesa-vapor path:nth-child(2) {
+  animation-delay: 1.4s;
+}
+@keyframes vapor-sube {
+  from { transform: translateY(4px) scaleX(0.96); opacity: 0.35; }
+  to { transform: translateY(-12px) scaleX(1.06); opacity: 0.85; }
+}
+
+/* Cotas de dirección de luz durante el desnudado 3D */
+.mesa-cotas-luz line {
+  stroke: rgb(255 210 31 / 0.45);
+  stroke-width: 1.8;
+  stroke-dasharray: 8 8;
+}
+.mesa-cotas-luz circle {
+  fill: none;
+  stroke: var(--sol);
+  stroke-width: 2;
+}
+.mesa-cotas-luz text {
+  fill: #ffe7a1;
+  font: 700 17px/1 var(--guion);
+  letter-spacing: 0.12em;
+}
+
+/* Costuras luminosas de las dos cortinillas de pelado */
+.mesa-costura line {
+  stroke-width: 2.5;
+}
+.mesa-costura-sol line {
+  stroke: rgb(255 210 31 / 0.85);
+  filter: drop-shadow(0 0 10px rgb(255 210 31 / 0.7));
+}
+.mesa-costura-cian line {
+  stroke: rgb(143 216 232 / 0.9);
+  filter: drop-shadow(0 0 10px rgb(0 229 255 / 0.7));
+}
+
+/* Trazos dibujados en tiempo real sobre el objeto protagonista */
+.mesa-trazo > * {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazo-vivo 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mesa-trazo > path:last-child {
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  animation-delay: 0.12s;
+}
+.mesa-trazo-sol > * {
+  stroke: var(--sol);
+  filter: drop-shadow(0 0 10px rgb(255 210 31 / 0.55));
+}
+.mesa-trazo-cian > * {
+  stroke: #8fd8e8;
+  filter: drop-shadow(0 0 10px rgb(143 216 232 / 0.55));
+}
+.mesa-trazo-coral > * {
+  stroke: var(--coral);
+  filter: drop-shadow(0 0 10px rgb(255 90 69 / 0.55));
+}
+@keyframes trazo-vivo {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Puntos discretos interactivos sobre los objetos (sin tapar la fotografía en reposo) */
+.mesa-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+.mesa-pin {
+  position: absolute;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  color: #f3f5f7;
+  font: 700 0.8125rem/1 var(--guion);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mesa-pin-punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(6 8 13 / 0.72);
+  border: 2px solid currentColor;
+  box-shadow: 0 0 12px rgb(0 0 0 / 0.85), 0 0 10px currentColor;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.mesa-pin-sol { color: var(--sol); }
+.mesa-pin-cian { color: #8fd8e8; }
+.mesa-pin-coral { color: var(--coral); }
+
+.mesa-pin-texto {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(6 8 13 / 0.9);
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, translate 0.18s;
+}
+.mesa-pin:hover .mesa-pin-punto,
+.mesa-pin:focus-visible .mesa-pin-punto,
+.mesa-pin-activo .mesa-pin-punto {
+  transform: scale(1.25);
+  background: currentColor;
+}
+.mesa-pin:hover .mesa-pin-texto,
+.mesa-pin:focus-visible .mesa-pin-texto {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.mesa-sombra {
+  z-index: 2;
+  background:
+    linear-gradient(to top, rgb(4 6 10 / 0.9) 0%, rgb(4 6 10 / 0.32) 22%, transparent 44%),
+    linear-gradient(to bottom, rgb(4 6 10 / 0.72) 0%, rgb(4 6 10 / 0.34) 30%, transparent 56%);
+}
+
+.mesa-titular {
+  z-index: 5;
+  padding: clamp(4.75rem, 10vh, 6.75rem) var(--lateral) 0;
+}
+.mesa-subcabecera {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+}
+.mesa-subcabecera .escena-oficio {
+  margin-top: 0;
+}
+
+/* Ficha editorial contextual que se revela sobre el claro superior en cada objeto */
+.mesa-ficha {
+  position: absolute;
+  z-index: 6;
+  top: clamp(4.85rem, 10.5vh, 6.4rem);
+  left: var(--lateral);
+  max-width: min(37rem, calc(100vw - 2 * var(--lateral)));
+  padding: 1.15rem 1.4rem 1.25rem;
+  border-radius: 12px;
+  background: rgb(7 10 16 / 0.82);
+  backdrop-filter: blur(12px);
+  border-left: 3px solid var(--sol);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.55);
+  animation: entra 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mesa-ficha-cian { border-left-color: #8fd8e8; }
+.mesa-ficha-coral { border-left-color: var(--coral); }
+
+.mesa-ficha-capa {
+  font: 700 0.875rem/1.2 var(--guion);
+  color: var(--sol);
+}
+.mesa-ficha-cian .mesa-ficha-capa { color: #8fd8e8; }
+.mesa-ficha-coral .mesa-ficha-capa { color: var(--coral); }
+.mesa-ficha-capa span {
+  color: #b7c1cc;
+  font-weight: 400;
+}
+.mesa-ficha-frase {
+  margin-top: 0.45rem;
+  font: 400 clamp(1.4rem, 2.35vw, 2.05rem)/1.18 var(--texto);
+  color: #fff;
+}
+.mesa-ficha-contexto {
+  margin-top: 0.6rem;
+  font-size: clamp(0.98rem, 1.18vw, 1.12rem);
+  line-height: 1.48;
+  color: #dde3ea;
+}
+.mesa-ficha-accion {
+  margin-top: 0.9rem;
+}
+.mesa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  background: rgb(255 210 31 / 0.14);
+  border: 1px solid rgb(255 210 31 / 0.55);
+  color: var(--sol);
+  font: 700 0.95rem/1.1 var(--guion);
+  transition: background-color 0.2s, transform 0.2s;
+}
+.mesa-ficha-cian .mesa-cta {
+  background: rgb(143 216 232 / 0.14);
+  border-color: rgb(143 216 232 / 0.55);
+  color: #8fd8e8;
+}
+.mesa-ficha-coral .mesa-cta {
+  background: rgb(255 90 69 / 0.15);
+  border-color: rgb(255 90 69 / 0.6);
+  color: #ff8b7b;
+}
+.mesa-cta:hover,
+.mesa-cta:focus-visible {
+  transform: translateX(3px);
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* Tramo final (86–100%): El papel desnudo en el centro */
+.mesa-papel-final {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem var(--lateral) 5.5rem;
+  pointer-events: none;
+}
+.mesa-folio {
+  pointer-events: auto;
+  max-width: 39rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: 6px;
+  background: #f4f1ea;
+  color: #171a1d;
+  box-shadow: 0 28px 70px rgb(0 0 0 / 0.78), -10px 12px 0 rgb(255 210 31 / 0.85);
+  transform: rotate(-0.8deg);
+}
+.mesa-folio-frase {
+  font: 400 clamp(1.55rem, 2.8vw, 2.4rem)/1.24 var(--texto);
+}
+.mesa-folio-frase mark {
+  color: inherit;
+  background: linear-gradient(#ffd21f, #ffd21f) no-repeat 0 84% / 100% 42%;
+}
+.mesa-folio-sub {
+  margin-top: 0.9rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.48;
+  color: #3a4148;
+}
+.mesa-folio-acciones {
+  margin-top: 1.25rem;
+}
+
+/* Pie fijo de la escena: invitación del cable + riel de etapas */
+.mesa-pie {
+  position: relative;
+  z-index: 7;
+  margin-top: auto;
+  padding: 0 var(--lateral) clamp(0.85rem, 2.2vh, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+.mesa-tirar-cable {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px !important;
+  padding: 0.2rem 0;
+  color: #8fd8e8;
+  font: 700 1rem/1.2 var(--guion);
+  text-shadow: 0 2px 12px #000;
+  border-bottom: 1.5px dashed rgb(143 216 232 / 0.55);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mesa-tirar-cable:hover {
+  color: var(--sol);
+  border-color: var(--sol);
+  transform: translateY(2px);
+}
+
+.mesa-riel {
+  width: 100%;
+  max-width: 56rem;
+}
+.mesa-riel-barra {
+  height: 2px;
+  width: 100%;
+  background: rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mesa-riel-barra span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--sol), #8fd8e8, var(--coral));
+  transform-origin: left center;
+}
+.mesa-riel-paradas {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.mesa-riel-item {
+  min-height: 34px !important;
+  padding: 0.2rem 0.35rem;
+  font: 400 0.875rem/1.1 var(--guion);
+  color: rgb(230 237 243 / 0.68);
+  transition: color 0.2s;
+}
+.mesa-riel-item:hover,
+.mesa-riel-item:focus-visible {
+  color: #fff;
+}
+.mesa-riel-item-activo {
+  color: var(--sol);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .mesa-lienzo {
+    left: 50%;
+    translate: calc(-1 * clamp(50vw, calc(var(--foco-pct, 50) * 1%), calc(100% - 50vw))) -50%;
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mesa-ficha {
+    top: 4.5rem;
+    padding: 0.95rem 1.05rem;
+  }
+  .mesa-ficha-frase {
+    font-size: 1.25rem;
+  }
+  .mesa-ficha-contexto {
+    font-size: 0.94rem;
+  }
+  .mesa-riel-paradas {
+    justify-content: center;
+  }
+  .mesa-riel-item {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Legado escena-nombre compartido */
 .escena {
   position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
   background: #07090d; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
@@ -32,7 +451,23 @@
 .voz-guion { font-family: var(--guion); font-weight: 700; }
 .escena-oficio { margin-top: .9rem; font-size: clamp(1.5rem, 2.4vw, 2.3rem); line-height: 1.2; font-style: italic; color: #ffe7a1; }
 .escena-oficio span { color: #fff; }
-.escena-oficio b { font: 700 .9em/1 var(--guion); text-transform: uppercase; color: #8fd8e8; }
+.escena-oficio b { font: 700 .9em/1 var(--guion); text-transform: uppercase; color: #8fd8e8; font-style: normal; }
+.oficio-showrunner {
+  min-height: 0 !important;
+  padding: 0 0 2px;
+  font: 700 0.9em/1 var(--guion);
+  font-style: normal;
+  text-transform: uppercase;
+  color: var(--coral);
+  border-bottom: 2px dotted rgb(255 90 69 / 0.72);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.oficio-showrunner:hover,
+.oficio-showrunner:focus-visible {
+  color: var(--sol);
+  border-color: var(--sol);
+}
 .escena-pie { position: relative; padding: 0 var(--lateral) clamp(1.25rem, 3.5vh, 2.25rem); }
 .escena-subtitulo {
   min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center;
@@ -71,12 +506,15 @@
 .enlace-cable:hover .enchufe { transform: translateX(12px); stroke: var(--sol); }
 .escena-aviso { margin-left: auto; font-size: 1rem; color: #dfe3e8; }
 
+/* Separación limpia respecto a la barra superior fija (72px) al navegar o hacer scroll */
+.canalla, .psico, .reflexivo, .estante, .firma { scroll-margin-top: 4.5rem; }
+
 /* 2. Canalla: sol a plomo */
 .canalla {
   color: #14110a; overflow: hidden;
   background: radial-gradient(circle at 86% -8%, #fff 0 16%, #fff3a3 30%, #ffd21f 62%, #ffbf00 100%);
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center;
-  padding: clamp(4rem, 11vh, 8rem) var(--lateral);
+  padding: clamp(5.75rem, 12vh, 8rem) var(--lateral) clamp(4rem, 11vh, 8rem);
 }
 .canalla h2 { font: 400 clamp(2.4rem, 5.1vw, 5.4rem)/1.12 var(--pulp); }
 .canalla h2 em { font-style: normal; color: #b3151a; display: block; }
@@ -108,7 +546,7 @@
 .reflexivo button:hover { background-size: 100% 82%; }
 
 /* 5. Novelas */
-.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(4rem, 11vh, 8rem) var(--lateral); }
+.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(6rem, 13vh, 8.5rem) var(--lateral) clamp(4rem, 11vh, 8rem); }
 .estante h2 { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
 .estante-intro { margin: .9rem 0 2.5rem; font-size: 1.25rem; color: #c4cad1; }
 .estante ul { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.25rem); align-items: end; }
@@ -117,7 +555,17 @@
 .estante li button:hover img { transform: translateY(-8px); }
 .estante-nombre { margin-top: 1rem; min-height: 2.4em; font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
 .estante-frase { margin-top: .4rem; font-size: 1.0625rem; line-height: 1.35; color: #c4cad1; min-height: 6.8em; }
-.estante > a { display: inline-flex; align-items: center; margin-top: 1.5rem; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .3em; }
+.estante > a { display: inline-flex; align-items: center; margin-top: 1.25rem; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .3em; }
+.estante-nota { margin-top: 2rem; max-width: 56ch; font-size: 1.0625rem; line-height: 1.5; color: #b8c0c8; }
+.estante-nota button {
+  min-height: 0 !important;
+  padding: 0;
+  color: var(--sol);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.estante-nota button:hover { color: #fff; }
 
 /* 6. Firma */
 .firma {

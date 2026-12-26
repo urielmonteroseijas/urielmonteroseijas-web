@@ -65,8 +65,8 @@ function Tabla() {
 
 export default function Portada() {
   usePageMeta(
-    'Uriel Montero Seijas · Escritor y guionista',
-    'Novela negra, terror y otras formas de no ir al psicólogo. Novelas, guiones y piezas audiovisuales de Uriel Montero Seijas.',
+    'Uriel Montero Seijas · Escritor, guionista y showrunner',
+    'Novela negra, terror y otras formas de matar gente sin pisar la cárcel. Novelas, guiones y pilotos abiertos de Uriel Montero Seijas.',
   );
   const { activePiece, openPiece, switchPiece, closePiece } = useReaderPieceParam();
   const [contactOpen, setContactOpen] = useState(false);
@@ -77,7 +77,7 @@ export default function Portada() {
 
   return (
     <div className="portada">
-      <EscenaApertura onLeer={() => openPiece(EMPIEZA_POR)} onCables={() => openPiece('el-momento-lumiere')} />
+      <EscenaApertura onLeer={() => openPiece(EMPIEZA_POR)} onAbrirPieza={openPiece} />
 
       <section className="canalla" aria-labelledby="canalla-titulo">
         <div className="canalla-texto">
@@ -122,7 +122,7 @@ export default function Portada() {
                 <img src={novela.portada_url} alt="" loading="lazy" />
                 <span className="estante-nombre">
                   {novela.titulo}
-                  {novela.estado !== 'publicada' && ' (en camino)'}
+                  {novela.estado !== 'publicada' && ' (piloto abierto)'}
                 </span>
                 <span className="estante-frase">
                   {novela.slug === EMPIEZA_POR
@@ -135,6 +135,13 @@ export default function Portada() {
             </li>
           ))}
         </ul>
+        <p className="estante-nota">
+          Cuatro novelas terminadas porque nos encerraron en pandemia y un piloto lanzado en modo{' '}
+          <button type="button" onClick={() => openPiece('el-metodo-showrunner')}>
+            ShowRunner
+          </button>
+          : lo publico gratis en Internet y, si gusta y me dan dinero, lo termino… o no.
+        </p>
         <Link to="/novelas">Ver sinopsis y dónde comprarlas</Link>
       </section>
 
@@ -145,7 +152,7 @@ export default function Portada() {
             Escribo <span className="voz-reflexiva">novelas,</span> <span className="voz-guion">guiones</span> y{' '}
             <span className="voz-canalla">coartadas.</span>
           </h2>
-          <p>Novela negra, terror y otras formas de no ir al psicólogo.</p>
+          <p>Novela negra, terror y otras formas de matar gente sin pisar la cárcel.</p>
           <div className="firma-acciones">
             <button type="button" onClick={() => setContactOpen(true)}>
               Escríbeme

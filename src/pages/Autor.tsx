@@ -198,23 +198,30 @@ export default function Autor() {
                     />
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan">
-                        Málaga · El Momento Lumière
+                        Málaga · Escritor, guionista y showrunner
                       </span>
                       <h2 className="mt-0.5 font-heading text-xl sm:text-2xl text-gold">
-                        Creador de contenido — y novelista cuando la paciencia colabora
+                        Cuatro novelas terminadas en pandemia — y diez pilotos peleándose por salir
                       </h2>
                       <p className="mt-1 text-xs text-zinc-400">
-                        Historias, universos, formatos interactivos y el proceso real de construirlos sin humo.
+                        Novela negra, terror y otras formas de matar gente sin pisar la cárcel.
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
                     <p>
-                      Mientras media red hace vídeos con la boca abierta comentando el último modelo de IA, aquí preferimos pasar el <strong className="text-white">Momento Lumière</strong>: usar la tecnología para crear contenido real —novelas, universos narrativos, cómics, piezas visuales— y enseñar el proceso por dentro.
+                      Siendo sinceros, me cuesta horrores terminar una novela salvo en pandemia: por eso mis cuatro libros publicados salieron cuando estaba prohibido salir a la calle. En libertad condicional se me cruzan demasiadas ideas a la vez como para encerrarme cuatro años con un único manuscrito.
                     </p>
                     <p>
-                      Cuando la paciencia colabora escribo novela negra bajo el sol de la Costa del Sol (<strong className="text-white">Boke Noir</strong> y <strong className="text-white">La Pequeña Fenicia</strong>) y diseño herramientas propias como el <strong className="text-white">ShowReader</strong> para que leer en pantalla tenga pulso de cine.
+                      De esa incapacidad para concentrarme en un solo proyecto nació mi oficio de <strong className="text-white">ShowRunner</strong> sobre el visor <strong className="text-white">ShowReader</strong>: publico el episodio piloto gratis en Internet (<strong className="text-white">La Pequeña Fenicia</strong>, <strong className="text-white">La Sangre del Lobo</strong>, <strong className="text-white">Justicieros</strong>) y, si gusta y me dan dinero, la termino… o no.{' '}
+                      <button
+                        type="button"
+                        onClick={() => openPiece('el-metodo-showrunner')}
+                        className="text-cyan underline underline-offset-4 hover:text-gold transition-colors"
+                      >
+                        Leer la confesión completa →
+                      </button>
                     </p>
                   </div>
 

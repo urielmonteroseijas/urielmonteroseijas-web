@@ -16,7 +16,9 @@ export type PortalEventType =
   | 'reader_complete'
   | 'amazon_click'
   | 'social_click'
-  | 'video_play';
+  | 'video_play'
+  | 'pilot_vote_free'
+  | 'pilot_back_money';
 
 export interface UtmAttribution {
   utm_source?: string;

@@ -9,10 +9,10 @@
     @apply border-gold-border;
   }
   html {
-    overflow-y: auto;
+    scroll-padding-top: 4.5rem;
   }
-  html, body {
-    @apply overflow-x-hidden;
+  body {
+    overflow-x: clip;
   }
   body {
     @apply bg-noir-deep text-text-main font-body antialiased;

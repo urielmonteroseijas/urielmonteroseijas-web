@@ -1,5 +1,5 @@
 export const MANIFESTO_INTRO =
-  'Escribo novela negra porque es la única forma de asesinar a la gente que me cae mal sin que me metan en la cárcel. Todo lo demás es literatura, coartada o papeleo.';
+  'Si ajustara cuentas en la vida real con toda la gente que se lo gana a pulso, llevaría veinte años en prisión preventiva. En el papel sale más limpio, nadie mancha la alfombra y todo el resto es literatura o papeleo.';
 
 export const MANIFESTO_CLOSING =
   'Boke Noir es ficción. Cualquier parecido con la realidad es pura casualidad, salvo alguna cosilla que puede que sea cierta.';

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Mail, Link2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ContactModal from './ContactModal';
 
 export default function Navbar() {
@@ -53,12 +53,48 @@ export default function Navbar() {
 
   const isHomeActive = location.pathname === '/' || location.pathname === '/portal';
 
+  // Sobre la escena de la portada la barra es transparente y no repite el nombre;
+  // en cuanto la siguiente sección se acerca a los 72px de la barra, pasa a negro sólido.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const readScrollY = () =>
+      window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    const onScroll = () => {
+      const heroEl = document.querySelector<HTMLElement>('[data-portada-hero], .escena');
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        setScrolled(rect.bottom <= 96);
+      } else {
+        setScrolled(readScrollY() > window.innerHeight * 0.5);
+      }
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [location.pathname]);
+  const overScene = isHomeActive && !scrolled && !mobileOpen;
+
   const isLinkActive = (prefixes: string[]) =>
     prefixes.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 bg-[#0a0a0c]/92 backdrop-blur-md h-16 sm:h-[72px] flex items-center">
+      <nav
+        style={overScene ? undefined : { backgroundColor: '#0a0a0c' }}
+        className={`fixed top-0 left-0 right-0 z-50 h-16 sm:h-[72px] flex items-center transition-colors duration-300 ${
+          overScene
+            ? 'bg-gradient-to-b from-black/70 to-transparent'
+            : 'border-b border-white/10 bg-noir-deep shadow-[0_6px_24px_rgba(0,0,0,0.5)]'
+        }`}
+      >
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4 h-full">
           {/* Izquierda: Logotipo Boke Noir + Nombre del autor -> ambos llevan a Inicio (/) */}
           <Link
@@ -74,7 +110,7 @@ export default function Navbar() {
               alt="Logo Boke Noir"
               className="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-full drop-shadow-[0_0_10px_rgba(0,229,255,0.35)] transition-[filter] duration-300 group-hover:drop-shadow-[0_0_16px_rgba(0,229,255,0.75)]"
             />
-            <span className="flex items-center gap-1 sm:gap-1.5">
+            <span className={overScene ? 'sr-only' : 'flex items-center gap-1 sm:gap-1.5'}>
               <span className="font-display text-sm sm:text-lg xl:text-xl text-gold tracking-widest group-hover:brightness-110 transition-all">
                 URIEL
               </span>
@@ -100,7 +136,11 @@ export default function Navbar() {
                   <Link
                     to={item.to}
                     className={`link-nav flex h-8 px-3 items-center justify-center text-center whitespace-nowrap text-xs xl:text-sm font-medium transition-all ${
-                      active ? 'active text-cyan' : 'text-[#9aa4b0] hover:text-[#e6edf3]'
+                      active
+                        ? 'active text-cyan'
+                        : overScene
+                          ? 'text-white hover:text-white'
+                          : 'text-[#9aa4b0] hover:text-[#e6edf3]'
                     }`}
                   >
                     {item.label}

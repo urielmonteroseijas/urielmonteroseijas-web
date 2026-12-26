@@ -75,6 +75,28 @@ const COLLECTIONS: Array<{
 
 const SCREENING_ITEMS: ScreeningItem[] = [
   {
+    pieceId: 'el-metodo-showrunner',
+    collection: 'zoologico',
+    shortTag: 'Confesión',
+    formatLabel: 'Recorrido + ensayo · 2 min',
+    thumb: '/images/pequena-fenicia.webp',
+    highlights: [
+      'Por qué solo terminé cuatro novelas cuando nos encerraron en pandemia',
+      'El pacto ShowRunner: publico el piloto y, si gusta y me dan dinero, la termino… o no',
+    ],
+  },
+  {
+    pieceId: 'las-heridas-y-el-alcohol',
+    collection: 'zoologico',
+    shortTag: 'Oficio & Vida',
+    formatLabel: 'Recorrido + ensayo · 2 min',
+    thumb: '/images/mesa-autor/mesa-35mm.webp',
+    highlights: [
+      'Por qué en mis novelas los personajes importantes piden infusión en vez de whisky',
+      'Las heridas, el humor y el origen real de las camisas hawaianas de mi padre',
+    ],
+  },
+  {
     pieceId: 'el-dedo-acusador',
     collection: 'zoologico',
     shortTag: 'Hipótesis 01',

@@ -8,6 +8,8 @@ import type { ReaderSpreadPage } from './autorReaderData';
 import type { ReaderEndCard, ReaderPiece, VisualTourSlide } from './readerTypes';
 import elDedoEssayMarkdown from '../../docs/MIS_LOCURAS_EL_DEDO_ACUSADOR.md?raw';
 import votoEssayMarkdown from '../../docs/MIS_LOCURAS_UTIL_PARA_QUIEN.md?raw';
+import heridasEssayMarkdown from '../../docs/MIS_LOCURAS_LAS_HERIDAS_Y_EL_ALCOHOL.md?raw';
+import showrunnerEssayMarkdown from '../../docs/MIS_LOCURAS_EL_METODO_SHOWRUNNER.md?raw';
 
 function buildNovelEndCard(novela: Novela): ReaderEndCard {
   if (novela.slug === 'la-pequena-fenicia') {
@@ -908,8 +910,8 @@ const EL_MOMENTO_LUMIERE_PIECE: ReaderPiece = {
         scene: {
           kind: 'statement',
           label: 'Criterio',
-          kicker: 'TESIS 06 / 06 · CREADOR DE CONTENIDO',
-          text: 'Creador de contenido —y novelista cuando la paciencia colabora—. Menos asombro de escaparate y más historias que merezcan tu tiempo.',
+          kicker: 'TESIS 06 / 06 · LA PELÍCULA',
+          text: 'Menos asombro de escaparate y más historias que merezcan tu tiempo.',
         },
       },
     ],
@@ -1010,6 +1012,98 @@ const ALL_PIECES: ReaderPiece[] = [
       ],
       fullEssayTitle: '¿Útil para quién?',
       fullEssayMarkdown: votoEssayMarkdown,
+    },
+  },
+  {
+    id: 'las-heridas-y-el-alcohol',
+    title: 'Las heridas bañadas en alcohol nunca sanan',
+    mode: 'visual-tour',
+    eyebrow: 'La mesa del autor · Oficio y cicatrices',
+    badge: 'Ensayo breve · 2 min',
+    subtitle: 'Sin heridas cuesta escribir algo que importe; sin curarlas —y aprender a reírte de tus desgracias— solo entras en un bucle de tristeza.',
+    durationLabel: '2 min',
+    visualTour: {
+      slides: [
+        {
+          kind: 'editorial',
+          id: 'infusion',
+          title: 'La postal del escritor maldito',
+          headline: 'En mis novelas casi siempre hay alguien que pide una infusión donde el guion pedía bourbon.',
+          question: 'El mito del autor alcohólico queda bien en la foto de la solapa; al día siguiente solo deja malas páginas.',
+        },
+        {
+          kind: 'editorial',
+          id: 'cicatriz',
+          title: 'Escribir desde la cicatriz, no desde la llaga',
+          headline: 'Sin heridas es difícil crear algo de calidad, pero echarles sal cada noche no te vuelve más profundo.',
+          question: 'Cuando no puedes curarlas —ni siquiera reírte de tus propias desgracias— la literatura se convierte en autocompasión.',
+        },
+        {
+          kind: 'editorial',
+          id: 'camisas',
+          title: 'La receta de las camisas hawaianas',
+          headline: 'Cuando falleció mi madre, mi padre eligió vestirse de colores vivos en lugar de rendirse al negro.',
+          question: 'Las heridas bañadas en alcohol nunca sanan. Pulsa abajo en «Leer ensayo completo» para leer la historia entera.',
+        },
+      ],
+      fullEssayTitle: 'Las heridas bañadas en alcohol nunca sanan',
+      fullEssayMarkdown: heridasEssayMarkdown,
+    },
+    endCard: {
+      kind: 'next-piece',
+      eyebrow: 'De la mesa a la ficción',
+      title: 'Comprueba cómo suena esa filosofía en una novela real.',
+      description: 'Abre gratis las primeras páginas de Las Reglas de la Noche o explora la historia completa del autor.',
+      targetPieceId: 'las-reglas-de-la-noche',
+      ctaLabel: 'Leer Las Reglas de la Noche',
+      secondaryPath: '/autor',
+      secondaryLabel: 'Ir a El Autor',
+    },
+  },
+  {
+    id: 'el-metodo-showrunner',
+    title: 'El método ShowRunner (o por qué solo terminé novelas en pandemia)',
+    mode: 'visual-tour',
+    eyebrow: 'Sinceridad de autor · Pilotos abiertos',
+    badge: 'Confesión · 2 min',
+    subtitle: 'Publico una historia gratis en Internet y, si gusta y me dan dinero, la termino… o no.',
+    durationLabel: '2 min',
+    visualTour: {
+      slides: [
+        {
+          kind: 'editorial',
+          id: 'pandemia',
+          title: 'El secreto de las cuatro novelas',
+          headline: 'Me cuesta horrores terminar una novela, salvo que encierren al planeta entero en una pandemia.',
+          question: 'En libertad condicional empiezo un capítulo y al tercer día ya se me han cruzado otros cuatro proyectos.',
+        },
+        {
+          kind: 'editorial',
+          id: 'piloto',
+          title: 'De defecto a oficio: ShowRunner',
+          headline: 'En televisión nadie rueda seis temporadas a oscuras en una cueva: sacas el episodio piloto y miras qué pasa.',
+          question: 'Por eso lanzo los arranques en abierto sobre ShowReader sin pedirte ni el correo.',
+        },
+        {
+          kind: 'editorial',
+          id: 'clausula',
+          title: 'La cláusula honesta (y Stripe)',
+          headline: 'Publico la historia en Internet y, si gusta y me dan dinero, la termino… o no.',
+          question: 'Sí: tengo hasta la cuenta de Stripe creada, pero me dio pereza configurar el enlace. Pulsa abajo en «Leer ensayo completo».',
+        },
+      ],
+      fullEssayTitle: 'El método ShowRunner (o por qué solo terminé novelas en pandemia)',
+      fullEssayMarkdown: showrunnerEssayMarkdown,
+    },
+    endCard: {
+      kind: 'next-piece',
+      eyebrow: 'Del método al piloto real',
+      title: 'Prueba el piloto principal en abierto: La Pequeña Fenicia.',
+      description: 'Málaga 1962 y Costa del Sol 1995 en visor cinematográfico ShowReader con notas de guion y el Pacto ShowRunner al final.',
+      targetPieceId: 'la-pequena-fenicia',
+      ctaLabel: 'Abrir piloto de La Pequeña Fenicia',
+      secondaryPath: '/universo',
+      secondaryLabel: 'Ver los 3 universos abiertos',
     },
   },
   buildMilVueltasPiece(

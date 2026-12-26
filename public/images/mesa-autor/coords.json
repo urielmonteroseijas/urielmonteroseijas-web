@@ -1,0 +1,30 @@
+{
+  "infusion": {
+    "xPct": 19.94,
+    "yPct": 76.89
+  },
+  "portatil": {
+    "xPct": 42.62,
+    "yPct": 55.38
+  },
+  "reloj": {
+    "xPct": 33.68,
+    "yPct": 80.55
+  },
+  "camisa": {
+    "xPct": 83.2,
+    "yPct": 61.13
+  },
+  "manuscrito": {
+    "xPct": 49.51,
+    "yPct": 80.53
+  },
+  "cable_borde": {
+    "xPct": 43.32,
+    "yPct": 101.04
+  },
+  "lampara": {
+    "xPct": 29.77,
+    "yPct": 47.83
+  }
+}

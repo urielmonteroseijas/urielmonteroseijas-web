@@ -1,6 +1,7 @@
 import type { Chapter } from './novelas';
 import type { Scene } from './milVueltas';
 import type { DossierMotionPayload } from '../components/reader/DossierMotionStage';
+import type { GagId } from '../components/milvueltas/GagVisualStage';
 
 export type ReaderMode = 'text' | 'visual-tour' | 'video' | 'audio' | 'cinematic';
 
@@ -115,6 +116,14 @@ export type VisualTourSlide =
       headline: string;
       detail: string;
       visualVariant: 0 | 1 | 2 | 3 | 4;
+    }
+  | {
+      kind: 'gag-stage';
+      id: string;
+      title: string;
+      headline: string;
+      caption: string;
+      gagId: GagId;
     }
   | {
       kind: 'video-showcase';

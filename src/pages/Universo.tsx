@@ -102,23 +102,25 @@ export default function Universo() {
   const [notesTab, setNotesTab] = useState<'sospechoso' | 'hilo'>('sospechoso');
 
   useEffect(() => {
-    document.documentElement.classList.add('home-hide-scrollbar');
-    return () => {
-      document.documentElement.classList.remove('home-hide-scrollbar');
-    };
-  }, []);
-
-  useEffect(() => {
     if (rawTab === 'mapa' || rawTab === 'personajes') {
       const el = document.getElementById('universo-boke');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) {
+        const currentY =
+          window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        window.scrollTo({ top: Math.max(0, currentY + el.getBoundingClientRect().top), behavior: 'smooth' });
+      }
     }
   }, [rawTab]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const currentY =
+      window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    window.scrollTo({
+      top: id === 'universos-portada' ? 0 : Math.max(0, currentY + el.getBoundingClientRect().top),
+      behavior: 'smooth',
+    });
     setActiveSectionId(id);
   };
 
@@ -136,9 +138,9 @@ export default function Universo() {
       {/* PANTALLA 01 — PORTADA INFORMATIVA: UNIVERSOS NARRATIVOS (Plantilla 75/25) */}
       <section
         id="universos-portada"
-        className="relative z-10 overflow-hidden border-b border-white/10 pt-24 pb-12 lg:pt-[104px] lg:pb-9 lg:h-dvh lg:flex lg:flex-col"
+        className="relative z-10 border-b border-white/10 pt-20 pb-10 lg:pt-[88px] lg:pb-7 lg:min-h-dvh lg:flex lg:flex-col"
       >
-        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
+        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 md:pr-16 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
           {/* Izquierda (75%): concepto de universo narrativo + 3 cajas salto abajo */}
           <div className="flex flex-col justify-between gap-8 h-full">
             <div>
@@ -295,18 +297,18 @@ export default function Universo() {
       {/* PANTALLA 02 — UNIVERSO 01: BOKE NOIR (Mesa viva con 3 pestañas) */}
       <section
         id="universo-boke"
-        className="relative z-10 mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 lg:pt-[104px] lg:pb-9 lg:min-h-dvh flex flex-col justify-between border-b border-white/10"
+        className="relative z-10 mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 md:pr-16 lg:pt-[88px] lg:pb-7 lg:min-h-dvh flex flex-col justify-between border-b border-white/10"
       >
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan shadow-[0_0_16px_rgba(0,229,255,0.14)]">
               Universo 01 · Activo · Costa del Sol
             </p>
-            <h2 className="mt-3.5 font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-white leading-[1.04] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+            <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-white leading-[1.04] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
               Boke <span className="text-gold">Noir.</span>
             </h2>
-            <div className="mt-3.5 h-[2px] w-44 max-w-[55vw] bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_14px_rgba(0,240,255,0.55)]" />
-            <p className="mt-3 max-w-xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+            <div className="mt-2.5 h-[2px] w-44 max-w-[55vw] bg-gradient-to-r from-cyan via-cyan/60 to-transparent shadow-[0_0_14px_rgba(0,240,255,0.55)]" />
+            <p className="mt-2.5 max-w-xl text-sm sm:text-base text-zinc-300 leading-snug">
               Crimen a plena luz del día acompañado de un comentario sarcástico.{' '}
               <span className="text-gold italic">Si esto no es noir de autor, no sé qué lo será.</span>
             </p>
@@ -316,7 +318,7 @@ export default function Universo() {
           <div
             role="tablist"
             aria-label="Vistas de Boke Noir"
-            className="inline-flex flex-wrap rounded-xl border border-white/15 bg-[#0c0f15]/90 backdrop-blur-md p-1 self-start lg:mt-[42px]"
+            className="inline-flex flex-wrap rounded-xl border border-white/15 bg-[#0c0f15]/90 backdrop-blur-md p-1 self-start lg:mt-[34px]"
           >
             <button
               type="button"
@@ -364,10 +366,10 @@ export default function Universo() {
         </div>
 
         {/* Contenido de la pestaña activa centrado verticalmente */}
-        <div className="mt-6 lg:my-auto">
+        <div className="mt-4 lg:my-auto">
           {tab === 'fenicia' && (
             <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr] items-stretch">
-              <div className="rounded-2xl border border-gold/30 bg-[#0d1016]/90 backdrop-blur-md p-5 space-y-4 flex flex-col justify-between">
+              <div className="rounded-2xl border border-gold/30 bg-[#0d1016]/90 backdrop-blur-md p-4 sm:p-5 space-y-3.5 flex flex-col justify-between">
                 <div className="space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold font-bold">
@@ -443,9 +445,9 @@ export default function Universo() {
 
               </div>
 
-              <div className="rounded-2xl border border-cyan/30 bg-[#0d1016]/90 backdrop-blur-md p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-cyan/30 bg-[#0d1016]/90 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between gap-3">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan">
                       Notas del autor
                     </span>
@@ -565,9 +567,9 @@ export default function Universo() {
       {/* PANTALLA 03 — UNIVERSO 02: LA SANGRE DEL LOBO (Plantilla 75/25) */}
       <section
         id="universo-lobo"
-        className="relative z-10 overflow-hidden border-b border-white/10 pt-24 pb-12 lg:pt-[104px] lg:pb-9 lg:h-dvh lg:flex lg:flex-col"
+        className="relative z-10 border-b border-white/10 pt-20 pb-10 lg:pt-[88px] lg:pb-7 lg:min-h-dvh lg:flex lg:flex-col"
       >
-        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
+        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 md:pr-16 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
           <div className="flex flex-col justify-between gap-8 h-full">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-gold shadow-[0_0_16px_rgba(212,175,55,0.14)]">
@@ -707,9 +709,9 @@ export default function Universo() {
       {/* PANTALLA 04 — UNIVERSO 03: JUSTICIEROS + PIE REDUCIDO HORIZONTAL (100dvh) */}
       <section
         id="universo-justicieros"
-        className="relative z-10 overflow-hidden pt-24 lg:pt-[104px] lg:h-dvh flex flex-col justify-between"
+        className="relative z-10 pt-20 lg:pt-[88px] lg:min-h-dvh flex flex-col justify-between"
       >
-        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 pb-8 lg:pb-6 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
+        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 md:pr-16 pb-8 lg:pb-6 flex-1 grid gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[1fr_270px] items-stretch">
           <div className="flex flex-col justify-between gap-8 h-full">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0a0a0c]/80 backdrop-blur-md px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300">
@@ -854,7 +856,7 @@ export default function Universo() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
               <span className="text-gold font-bold whitespace-nowrap">3 universos narrativos</span>
               <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
-              <span className="text-zinc-300 whitespace-nowrap">
+              <span className="text-zinc-300 sm:whitespace-nowrap">
                 Boke Noir (Activo) · La Sangre del Lobo · Justicieros
               </span>
             </div>

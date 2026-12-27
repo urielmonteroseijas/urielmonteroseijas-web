@@ -9,7 +9,12 @@
     @apply border-gold-border;
   }
   html {
-    scroll-padding-top: 4.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
   body {
     overflow-x: clip;
@@ -203,29 +208,20 @@
   }
 }
 
-/* Ocultar barra de scroll del documento en escritorio en todo el portal para 0 px de salto en la cabecera */
-@media (min-width: 1024px) {
-  html,
-  html.home-hide-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  html::-webkit-scrollbar,
-  html.home-hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Custom scrollbar */
+/* Scroll discreto neutro únicamente dentro de paneles internos (p. ej. modales de lectura larga) */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4AF37;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 /* Film grain overlay */

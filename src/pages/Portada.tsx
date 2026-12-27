@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Carta from '../components/Carta';
 import EscenaApertura from '../components/EscenaApertura';
+import SectionRailNav, { type RailSection } from '../components/SectionRailNav';
 import ContactModal from '../components/ContactModal';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
 import { allNovelas } from '../data/novelas';
@@ -12,6 +13,50 @@ import './portada.css';
 
 const EMPIEZA_POR = 'la-sota-de-corazones';
 const DIARIO = '—Me han seguido. Ordene regresar a las tropas, no saben el peligro al que se enfrentan. Están aquí.';
+
+const PORTADA_SECTIONS: RailSection[] = [
+  {
+    id: 'portada-mesa',
+    index: '01',
+    label: 'La mesa del autor',
+    subtitle: 'Desnudado 35mm → 3D → Papel',
+    thumb: '/images/mesa-autor/mesa-35mm.webp',
+  },
+  {
+    id: 'portada-canalla',
+    index: '02',
+    label: 'Boke Noir a pleno sol',
+    subtitle: 'La Sota de Corazones',
+    thumb: '/images/sota-corazones.webp',
+  },
+  {
+    id: 'portada-castillo',
+    index: '03',
+    label: 'Terror en el frente',
+    subtitle: 'Siete noches en el castillo',
+    thumb: '/images/siete-noches.webp',
+  },
+  {
+    id: 'portada-reflexivo',
+    index: '04',
+    label: 'Criterio propio',
+    subtitle: 'Ensayo «¿Útil para quién?»',
+  },
+  {
+    id: 'portada-novelas',
+    index: '05',
+    label: 'Las novelas',
+    subtitle: '4 publicadas + piloto abierto',
+    thumb: '/images/pequena-fenicia.webp',
+  },
+  {
+    id: 'portada-firma',
+    index: '06',
+    label: 'Firma y contacto',
+    subtitle: 'Novelas, guiones y coartadas',
+    thumb: '/images/autor.webp',
+  },
+];
 
 /** El texto se descompone palabra a palabra mientras está en pantalla. */
 function DiarioMuller() {
@@ -77,9 +122,10 @@ export default function Portada() {
 
   return (
     <div className="portada">
+      <SectionRailNav sections={PORTADA_SECTIONS} />
       <EscenaApertura onLeer={() => openPiece(EMPIEZA_POR)} onAbrirPieza={openPiece} />
 
-      <section className="canalla" aria-labelledby="canalla-titulo">
+      <section id="portada-canalla" className="canalla" aria-labelledby="canalla-titulo">
         <div className="canalla-texto">
           <h2 id="canalla-titulo"><em>¿Me afeito?</em> Las fuerzas del orden no merecen tanta atención.</h2>
           <p>
@@ -91,7 +137,7 @@ export default function Portada() {
         <img src="/images/sota-corazones.webp" alt="Portada de La Sota de Corazones" loading="lazy" width={1024} height={1536} />
       </section>
 
-      <section className="psico" aria-labelledby="psico-titulo">
+      <section id="portada-castillo" className="psico" aria-labelledby="psico-titulo">
         <DiarioMuller />
         <h2 id="psico-titulo">Huid de este lugar, las bestias llegarán pronto.</h2>
         <button type="button" onClick={() => openPiece('siete-noches-en-el-castillo')}>
@@ -99,7 +145,7 @@ export default function Portada() {
         </button>
       </section>
 
-      <section className="reflexivo" aria-labelledby="reflexivo-titulo">
+      <section id="portada-reflexivo" className="reflexivo" aria-labelledby="reflexivo-titulo">
         <div>
           <h2 id="reflexivo-titulo">En las últimas elecciones no voté.</h2>
           <p>
@@ -112,7 +158,7 @@ export default function Portada() {
         </div>
       </section>
 
-      <section className="estante" aria-labelledby="estante-titulo">
+      <section id="portada-novelas" className="estante" aria-labelledby="estante-titulo">
         <h2 id="estante-titulo">Las novelas</h2>
         <p className="estante-intro">Las primeras páginas de todas se leen gratis aquí mismo.</p>
         <ul>
@@ -145,7 +191,7 @@ export default function Portada() {
         <Link to="/novelas">Ver sinopsis y dónde comprarlas</Link>
       </section>
 
-      <section className="firma" aria-labelledby="firma-titulo">
+      <section id="portada-firma" className="firma" aria-labelledby="firma-titulo">
         <img src="/images/autor.webp" alt="Retrato ilustrado de Uriel Montero Seijas con camisa de flores" loading="lazy" width={768} height={1344} />
         <div>
           <h2 id="firma-titulo">

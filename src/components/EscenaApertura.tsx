@@ -239,6 +239,7 @@ export default function EscenaApertura({ onLeer, onAbrirPieza }: EscenaAperturaP
 
   return (
     <section
+      id="portada-mesa"
       ref={trackRef}
       data-portada-hero="true"
       className={`mesa-recorrido ${quieto ? 'mesa-recorrido-quieto' : ''}`}

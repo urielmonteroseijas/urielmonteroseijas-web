@@ -122,7 +122,7 @@ export default function Autor() {
   };
 
   return (
-    <div className="relative min-h-screen lg:h-dvh lg:overflow-hidden bg-noir-deep text-text-main flex flex-col justify-between">
+    <div className="relative min-h-dvh bg-noir-deep text-text-main flex flex-col justify-between">
       <AtmosphereBackdrop
         imageSrc={
           mode === 'real'

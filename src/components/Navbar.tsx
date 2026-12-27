@@ -36,8 +36,8 @@ export default function Navbar() {
       badge: '03 · MENTE INQUIETA',
       thumb: '/images/autor-fama/nobel-camisa-flores.jpg',
       thumbClass: 'object-cover object-[50%_20%]',
-      subtitle: 'Zoológico, Cine e IA sin humo',
-      desc: 'No es un blog: sátiras cotidianas, autopsias de guion y ensayos anti-hype.',
+      subtitle: 'Mi vida, Sci-Fi y Críticas',
+      desc: 'Anécdotas animadas, órbita Quantum Core y cine destripado sin formato blog.',
     },
     {
       to: '/autor',

@@ -2,9 +2,15 @@ import { allNovelas, type Novela } from './novelas';
 import { FENICIA_EXPEDIENTE_I } from './feniciaExpediente';
 import { EXPEDIENTES, type Expediente } from './milVueltas';
 import { ENSAYOS } from './ensayos';
-import { DELIRIO_FICCION_ISSUE, DELIRIO_VIDA_ISSUE } from './deliriosReaderData';
+import {
+  CAPSULE_ISSUES_DELIRIOS,
+  DELIRIO_FICCION_ISSUE,
+  DELIRIO_SCIFI_ISSUE,
+  DELIRIO_VIDA_ISSUE,
+} from './deliriosReaderData';
 import { buildVideoReaderPieces } from './mediaShowcase';
 import type { ReaderSpreadPage } from './autorReaderData';
+import type { GagId } from '../components/milvueltas/GagVisualStage';
 import type { ReaderEndCard, ReaderPiece, VisualTourSlide } from './readerTypes';
 import elDedoEssayMarkdown from '../../docs/MIS_LOCURAS_EL_DEDO_ACUSADOR.md?raw';
 import votoEssayMarkdown from '../../docs/MIS_LOCURAS_UTIL_PARA_QUIEN.md?raw';
@@ -431,9 +437,22 @@ function buildDelirioTourPiece(
   badge: string,
   nextPieceId: string,
   nextLabel: string,
+  gagId?: GagId,
+  secondaryPath = '/delirios',
 ): ReaderPiece {
-  const slides: VisualTourSlide[] = [
-    {
+  const slides: VisualTourSlide[] = [];
+
+  if (gagId) {
+    slides.push({
+      kind: 'gag-stage',
+      id: `${id}-gag`,
+      title: 'Escena interactiva',
+      headline: page.title,
+      caption: page.lead,
+      gagId,
+    });
+  } else {
+    slides.push({
       kind: 'milvueltas-scene',
       id: `${id}-tesis`,
       title: 'La premisa',
@@ -443,8 +462,8 @@ function buildDelirioTourPiece(
         kicker: eyebrow,
         text: page.lead,
       },
-    },
-  ];
+    });
+  }
 
   if (page.animation) {
     slides.push({
@@ -521,13 +540,13 @@ function buildDelirioTourPiece(
     },
     endCard: {
       kind: 'next-piece',
-      eyebrow: 'Sigue en la sala',
-      title: '¿Otro trago corto o prefieres ficción criminal?',
-      description: 'Salta a otra pieza visual o entra directo en el universo Boke Noir.',
+      eyebrow: 'Sigue en Mil Vueltas',
+      title: '¿Otra vuelta de tuerca o saltamos a las novelas?',
+      description: 'Pasa a la siguiente pieza animada o entra directo en la ficción.',
       targetPieceId: nextPieceId,
       ctaLabel: nextLabel,
-      secondaryPath: '/delirios',
-      secondaryLabel: 'Volver a Delirios y Ensayos',
+      secondaryPath,
+      secondaryLabel: 'Volver a Mil Vueltas',
     },
   };
 }
@@ -931,40 +950,16 @@ const EL_MOMENTO_LUMIERE_PIECE: ReaderPiece = {
 
 const delirioDetectivePage = DELIRIO_FICCION_ISSUE.pages[1];
 
-const DELIRIO_DETECTIVE_PIECE: ReaderPiece = {
-  id: 'delirio-detective',
-  mode: 'text',
-  title: delirioDetectivePage.title,
-  subtitle: delirioDetectivePage.subtitle,
-  eyebrow: 'Autopsias de ficción · Arquetipos',
-  badge: 'Lectura · 3 min',
-  durationLabel: delirioDetectivePage.readTime,
-  text: {
-    chapters: [
-      {
-        id: 1,
-        title: delirioDetectivePage.title,
-        subtitle: delirioDetectivePage.subtitle,
-        epigraph: delirioDetectivePage.highlightBox
-          ? { quote: delirioDetectivePage.highlightBox.text }
-          : undefined,
-        content: [
-          [delirioDetectivePage.lead, ...delirioDetectivePage.paragraphs].join('\n\n'),
-        ],
-      },
-    ],
-  },
-  endCard: {
-    kind: 'next-piece',
-    eyebrow: 'De la crítica al thriller real',
-    title: 'Lee cómo trabaja un detective sin inmunidad mágica de guion.',
-    description: 'Abre el arranque real de Las Reglas de la Noche en Marbella.',
-    targetPieceId: 'las-reglas-de-la-noche',
-    ctaLabel: 'Leer Las Reglas de la Noche',
-    secondaryPath: '/delirios?col=autopsias',
-    secondaryLabel: 'Volver a Autopsias de ficción',
-  },
-};
+const DELIRIO_DETECTIVE_PIECE: ReaderPiece = buildDelirioTourPiece(
+  'delirio-detective',
+  delirioDetectivePage,
+  'Críticas a contrapelo · Arquetipos',
+  'Animado · 3 min',
+  'delirio-christie',
+  'Ver Asesinatos de salón sin forense',
+  'detective-alcoholico',
+  '/delirios?col=criticas',
+);
 
 const FENICIA_EXPEDIENTE_PIECE: ReaderPiece = {
   id: FENICIA_EXPEDIENTE_I.id,
@@ -1089,7 +1084,7 @@ const ALL_PIECES: ReaderPiece[] = [
           id: 'clausula',
           title: 'La cláusula honesta (y Stripe)',
           headline: 'Publico la historia en Internet y, si gusta y me dan dinero, la termino… o no.',
-          question: 'Sí: tengo hasta la cuenta de Stripe creada, pero me dio pereza configurar el enlace. Pulsa abajo en «Leer ensayo completo».',
+          question: 'Sí: tenía la cuenta de Stripe muerta de risa y el enlace de pago me lo ha tenido que configurar el asistente porque a mí me daba pereza rellenar los formularios. Pulsa abajo en «Leer ensayo completo».',
         },
       ],
       fullEssayTitle: 'El método ShowRunner (o por qué solo terminé novelas en pandemia)',
@@ -1130,34 +1125,82 @@ const ALL_PIECES: ReaderPiece[] = [
   buildDelirioTourPiece(
     'delirio-bruselas',
     DELIRIO_VIDA_ISSUE.pages[0],
-    'Zoológico humano · Efecto rebaño',
-    'Visual · 2 min',
+    'Mi vida · Efecto rebaño',
+    'Interactivo · 2 min',
     'delirio-patinete',
     'Ver El patinete y el semáforo',
+    'bruselas',
+    '/delirios?col=mi-vida',
   ),
   buildDelirioTourPiece(
     'delirio-patinete',
     DELIRIO_VIDA_ISSUE.pages[1],
-    'Zoológico humano · Moral de goma',
-    'Visual · 2 min',
+    'Mi vida · Moral de goma',
+    'Interactivo · 2 min',
     'delirio-tres-favores',
-    'Ver Teoría de los 3 favores',
+    'Ver La teoría de los 3 favores',
+    'patinete',
+    '/delirios?col=mi-vida',
   ),
   buildDelirioTourPiece(
     'delirio-tres-favores',
     DELIRIO_VIDA_ISSUE.pages[2],
-    'Zoológico humano · Gratitud inversa',
-    'Visual · 2 min',
+    'Mi vida · Gratitud inversa',
+    'Interactivo · 2 min',
     'el-dedo-acusador',
     'Ver El dedo acusador',
+    'tres-favores',
+    '/delirios?col=mi-vida',
+  ),
+  buildDelirioTourPiece(
+    'delirio-quantum-core',
+    DELIRIO_SCIFI_ISSUE.pages[0],
+    'Órbita Quantum Core · Conciencia y silicio',
+    'Interactivo · 3 min',
+    'delirio-cerebro-trilero',
+    'Ver El cerebro como trilero',
+    'quantum-core',
+    '/delirios?col=scifi',
+  ),
+  buildDelirioTourPiece(
+    'delirio-cerebro-trilero',
+    DELIRIO_SCIFI_ISSUE.pages[1],
+    'Órbita Quantum Core · Mente biológica',
+    'Interactivo · 3 min',
+    'delirio-sociedad-algoritmo',
+    'Ver Sociedades en caja negra',
+    'cerebro-trilero',
+    '/delirios?col=scifi',
+  ),
+  buildDelirioTourPiece(
+    'delirio-sociedad-algoritmo',
+    CAPSULE_ISSUES_DELIRIOS['delirio-cap-sociedad-algoritmo'].pages[0],
+    'Órbita Quantum Core · Sociedad',
+    'Interactivo · 2 min',
+    'las-dos-piramides',
+    'Ver Las Dos Pirámides',
+    'sociedad-algoritmo',
+    '/delirios?col=scifi',
   ),
   buildDelirioTourPiece(
     'delirio-terminator',
     DELIRIO_FICCION_ISSUE.pages[0],
-    'Autopsias de ficción · 1984',
-    'Visual · 2 min',
+    'Críticas a contrapelo · Cine 1984',
+    'Interactivo · 2 min',
     'delirio-detective',
     'Ver El detective alcohólico inmortal',
+    'terminator',
+    '/delirios?col=criticas',
+  ),
+  buildDelirioTourPiece(
+    'delirio-christie',
+    CAPSULE_ISSUES_DELIRIOS['delirio-cap-misterios-salon'].pages[0],
+    'Críticas a contrapelo · Novela clásica',
+    'Interactivo · 2 min',
+    'las-reglas-de-la-noche',
+    'Leer Las Reglas de la Noche',
+    'christie-forense',
+    '/delirios?col=criticas',
   ),
   EL_MOMENTO_LUMIERE_PIECE,
   DELIRIO_DETECTIVE_PIECE,

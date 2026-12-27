@@ -249,10 +249,11 @@ export const DELIRIO_SCIFI_ISSUE: ReaderIssue = {
       mediaType: 'animation',
       readTime: '3 min',
       dropCap: true,
-      lead: 'En el centro de mi novela Quantum Core late una controversia que hoy ha dejado de ser ficción: si un sistema computacional predice la siguiente palabra con una precisión del 99,9%, ¿está sintiendo algo o solo está barajando naipes a velocidad de la luz?',
+      lead: 'Mi novela Quantum Core arranca de una sospecha bastante simple: si un ordenador clava la siguiente palabra con un 99,9% de acierto, ¿está sintiendo algo o solo reparte cartas más rápido que el crupier?',
       paragraphs: [
-        'El error recurrente del entusiasmo tecnológico es atribuir alma a cualquier entidad que responda con educación. El lenguaje humano tiene trucos: con tres frases bien hiladas sobre el dolor de la existencia podemos convencer a un tribunal de que un procesador tiene lágrimas.',
-        'La verdadera fractura no es si la máquina tiene sentimientos; la fractura es que a los humanos ya no les importa la diferencia siempre que el simulacro sea barato y no rechiste los domingos.',
+        'El error recurrente del entusiasmo tecnológico es atribuir alma a cualquier cacharro que responda con buena educación. El lenguaje humano tiene trampa: con tres frases bien hiladas sobre la angustia de existir puedes convencer a medio jurado de que una tarjeta gráfica llora por las noches.',
+        'En Quantum Core quise apartar los rayos láser para mirar el problema real: la máquina no sufre, ni teme quedarse en paro el día veintiocho, ni carga con ninguna culpa cuando se equivoca. Solo calcula qué sílaba suena más verosímil después de la anterior.',
+        'La fractura peligrosa no es que el silicio despierte; es que a nosotros deje de importarnos la diferencia mientras el simulacro salga barato, nos dé la razón y no proteste los domingos.',
       ],
       highlightBox: {
         label: 'TESIS QUANTUM CORE',
@@ -289,8 +290,8 @@ export const DELIRIO_SCIFI_ISSUE: ReaderIssue = {
           ],
           rightTitle: 'REALIDAD DE QUANTUM CORE',
           rightItems: [
-            'Un motor estadístico titánico que simula modales para fidelizar usuarios',
-            'La conciencia sigue exigiendo carne, cicatrices, culpa y finitud',
+            'Una calculadora rapidísima con modales impecables de conserje suizo',
+            'La conciencia sigue exigiendo carne, cicatrices, culpa y facturas a fin de mes',
           ],
         },
         stampText: 'ALERTA QUANTUM: SIMULACRO DETECTADO',
@@ -307,8 +308,8 @@ export const DELIRIO_SCIFI_ISSUE: ReaderIssue = {
       dropCap: true,
       lead: 'Nos gusta pensar que somos observadores objetivos que analizan la realidad con lupa científica. La neurobiología demuestra exactamente lo contrario: el cerebro humano es un órgano vagabundo que consume el 20% de la energía corporal y hace trampas para no gastar fósforo.',
       paragraphs: [
-        'Cuando una creencia desafía nuestro orgullo, el cerebro no revisa las premisas; activa los mecanismos de defensa emocional, recluta prejuicios y redacta una justificación a medida en décimas de segundo.',
-        'Por eso las discusiones en redes sociales son estériles: nadie debate para acercarse a la verdad; debaten para proteger la imagen de sí mismos que han construido en el retrovisor.',
+        'Cuando un dato pone en peligro nuestro orgullo, el cerebro no revisa las premisas; cierra la ventanilla de pensar (demasiado cara) y redacta una coartada a medida en dos décimas de segundo.',
+        'Por eso casi todas las discusiones en redes sociales nacen muertas: nadie debate para averiguar qué pasó de verdad; debaten para defender al personaje que llevan años interpretando frente al espejo.',
       ],
       highlightBox: {
         label: 'AXIOMA BIOLÓGICO',
@@ -737,9 +738,10 @@ export const CAPSULE_ISSUES_DELIRIOS: Record<string, ReaderIssue> = {
         mediaType: 'text',
         readTime: '2 min',
         dropCap: true,
-        lead: 'Si todos consumimos el mismo flujo de información curado por tres modelos de lenguaje centrales, la originalidad se extingue por obsolescencia natural.',
+        lead: 'Si millones de personas desayunan el mismo resumen masticado por tres modelos centrales, llevar la contraria acaba pareciendo una avería técnica.',
         paragraphs: [
-          'La verdadera resistencia hoy no consiste en desconectarse de la red, sino en conservar la capacidad de dudar de lo que el algoritmo te asegura que es obvio.',
+          'Los sistemas de recomendación no quieren ciudadanos que duden; quieren usuarios predecibles (son mucho más fáciles de monetizar). Cada vez que delegamos qué leer, qué comprar o qué opinar en una caja negra que nadie puede auditar, estrechamos el pasillo.',
+          'La resistencia hoy no pasa por irse a una cueva sin cobertura; pasa por conservar la mala costumbre de dudar justo cuando la pantalla te jura que algo es evidente.',
         ],
         highlightBox: {
           label: 'DEFENSA DEL CRITERIO',
@@ -900,9 +902,11 @@ export const CAPSULE_ISSUES_DELIRIOS: Record<string, ReaderIssue> = {
         mediaType: 'text',
         readTime: '2 min',
         dropCap: true,
-        lead: 'En los crímenes victorianos de salón, el asesino siempre deja un pañuelo bordado con sus iniciales al lado del cadáver.',
+        lead: 'En una mansión inglesa de novela clásica aparece el anfitrión con el cráneo abierto junto a la chimenea y doce invitados aceptan quedarse todo el fin de semana tomando té con el asesino.',
         paragraphs: [
-          'El crimen en el siglo XXI no se resuelve reuniendo a los herederos en la biblioteca para acusar a la tía solterona; se resuelve analizando geolocalizaciones de repetidores móviles y transferencias bancarias en paraísos fiscales.',
+          'Nadie llama a un abogado, nadie pisa un charco de sangre por accidente y el criminal tiene siempre la delicadeza de dejar un pañuelo bordado con sus iniciales o una colilla exótica a treinta centímetros de la alfombra.',
+          'Si metieras a un policía científico actual en cualquier salón de Agatha Christie, el libro duraría cuatro páginas: cuarenta segundos para sacar la huella completa del sobrino en el candelabro, minuto y medio para triangular el móvil del mayordomo en el bar del pueblo y a las siete y cuarto todo el mundo en el juzgado de guardia; Poirot se quedaría con el discurso a medias y la bandeja de pastas intacta.',
+          'Me encantan como relojería de salón, pero tienen el mismo parecido con un crimen de verdad que una partida de Cluedo con una autopsia.',
         ],
         highlightBox: {
           label: 'CONTRASTE DE GÉNEROS',

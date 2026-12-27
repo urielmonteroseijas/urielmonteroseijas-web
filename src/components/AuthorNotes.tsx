@@ -25,12 +25,12 @@ export default function AuthorNotes({
   const isPaper = theme === 'paper';
 
   return (
-    <div className={compact ? 'space-y-2.5' : 'space-y-3'}>
+    <div className={compact ? 'space-y-2' : 'space-y-3'}>
       <p className={`text-sm font-semibold ${isPaper ? 'text-[#1b1917]' : 'text-white'}`}>
         {question}
       </p>
 
-      <div className="space-y-2">
+      <div className={compact ? 'space-y-1.5' : 'space-y-2'}>
         {options.map((option) => {
           const open = openId === option.id;
           return (
@@ -39,7 +39,9 @@ export default function AuthorNotes({
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenId(open ? null : option.id)}
-                className={`w-full rounded-lg border px-4 py-2.5 text-left text-xs sm:text-sm transition-colors ${
+                className={`w-full rounded-lg border text-left transition-colors ${
+                  compact ? 'px-3.5 py-2 text-xs sm:text-[13px] leading-snug' : 'px-4 py-2.5 text-xs sm:text-sm'
+                } ${
                   open
                     ? 'border-cyan bg-cyan/10 font-semibold'
                     : isPaper

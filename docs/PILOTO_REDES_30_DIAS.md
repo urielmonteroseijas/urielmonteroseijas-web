@@ -1,123 +1,182 @@
-# Kit Editorial · Piloto de 30 Días (Instagram & YouTube)
+# Kit de redes · 30 días (Instagram y YouTube)
 
-Documento operativo de la **Fase 3** para promocionar el portal de **Uriel Montero Seijas** exclusivamente desde tus dos canales reales:
-- **Instagram**: `https://www.instagram.com/urielmonteroseijas/`
-- **YouTube**: `https://www.youtube.com/@urielmonteroseijas`
+Canales reales (no abrimos ninguno más hasta el día 30):
+- **Instagram**: https://www.instagram.com/urielmonteroseijas/
+- **YouTube**: https://www.youtube.com/@urielmonteroseijas
 
-Objetivo de negocio: llevar tráfico curioso hacia `/enlaces` o directamente al **ContentReaderModal** del portal (`?ver=` / `?leer=1`), medir tasa de lectura completa, votos en *La Pequeña Fenicia*, altas en el *Club de Cómplices* y clics salientes a Amazon sin quemarte produciendo formatos incompatibles.
+**Enlace de la bio en ambos**: `https://urielmonteroseijas.com/enlaces?utm_source=instagram&utm_medium=bio&utm_campaign=bio` (en YouTube cambia `utm_source=youtube`). Desde ahí cada pieza se abre con un toque en ShowReader.
 
-**Regla de producción en solitario**: **1 pieza madre cada 7–10 días** reutilizada en Instagram (Reel + Carrusel + Story con link) y YouTube (Short + vídeo 16:9 cuando aplique). Todos los enlaces incluyen parámetros UTM para leer los resultados en `/estudio?tab=piloto`.
+**Regla de producción**: 6 piezas madre, una cada 5 días. Cada pieza madre se corta en un Reel/Short vertical (30–50 s), un carrusel o Story con enlace, y un comentario fijado. Si un día no hay ganas, se publica la Story y listo; el método ShowRunner también vale para las redes.
 
----
+**Botón «Compartir» del lector**: cualquier pieza abierta en la web tiene ahora un botón *Compartir* en la cabecera (en móvil abre el menú nativo; en ordenador copia el enlace `?ver=...`). Úsalo para sacar los enlaces sin pelearte con la barra de direcciones, y añade después el `&utm_...` de la tabla.
 
-## Semana 1 · Serie «El Impostor Documentado» *(Humor + Identidad de Autor)*
-
-- **Objetivo**: romper el hielo con humor sin postureo usando las imágenes ya disponibles en `public/images/autor-fama/`.
-- **Destino web**: `/autor?ver=biografia-apocrifa` (abre directamente la *Biografía Apócrifa* y salta al final a leer *Las Reglas de la Noche*).
-- **Enlaces UTM exactos**:
-  - Instagram Reel: `https://urielmonteroseijas.com/autor?ver=biografia-apocrifa&utm_source=instagram&utm_medium=reel&utm_campaign=piloto-s1-impostor`
-  - Instagram Carrusel: `https://urielmonteroseijas.com/autor?ver=biografia-apocrifa&utm_source=instagram&utm_medium=carrusel&utm_campaign=piloto-s1-impostor`
-  - YouTube Short: `https://urielmonteroseijas.com/autor?ver=biografia-apocrifa&utm_source=youtube&utm_medium=short&utm_campaign=piloto-s1-impostor`
-
-### Pieza 1A · Carrusel de Instagram (6 láminas listas)
-
-| Orden | Imagen local existente (`public/images/autor-fama/`) | Texto breve sobre la imagen / pie |
-|---|---|---|
-| 1 | `midnight-mansion-cover.jpg` | «Todo autor serio tiene una biografía solemne en la solapa.» |
-| 2 | `oscar-spielberg.jpg` | «Yo opté por discutirle el Óscar a Spielberg en camisa de flores.» |
-| 3 | `cemento-paseo-fama.jpg` | «Y dejar huella en la acera antes de esperar al permiso municipal.» |
-| 4 | `nobel-camisa-flores.jpg` | «Estocolmo pedía frac; la Costa del Sol pedía camisa hawaiana.» |
-| 5 | `nobel-academica.jpg` | «La Academia no comentó nada del protocolo tropical.» |
-| 6 | `gintonic-yate.jpg` | «Biografía 100% falsa. Mis novelas negras en Málaga y Marbella sí son reales. Léelas gratis en el enlace de la bio.» |
-
-### Pieza 1B · Guion Reel 9:16 y YouTube Short (35 s · voz en off seca)
-
-- **00–04 s** *(Imagen `oscar-spielberg.jpg`, zoom lento)*: «La mayoría de escritores pone en su bio que estudió Filología y vive rodeado de gatos.»
-- **04–12 s** *(Cortes de `cemento-paseo-fama.jpg` y `nobel-academica.jpg`)*: «Yo prefiero admitir de entrada que me tomo muy en serio las historias… y casi nada el postureo literario.»
-- **12–25 s** *(Plano de `nobel-camisa-flores.jpg` → salto a portada `reglas-noche-optimized.webp`)*: «Toda esta historia del Nobel en camisa hawaiana es mentira. Lo que sí es verdad son cuatro novelas negras ambientadas en la Costa del Sol.»
-- **25–35 s** *(Tú a cámara breve o texto sobre `gintonic-yate.jpg`)*: «Y la mejor noticia: puedes leer el arranque gratis en dos minutos en mi portal y votar cuánto te crees de este dossier. Enlace en la bio.»
-
-**Copy sugerido (IG / YT Shorts)**:
-> «He decidido ser tan honesto con mi biografía como lo son los currículums de LinkedIn. Spoiler: todo esto es falso salvo cuatro novelas publicadas (de verdad) en la Costa del Sol. Pasa a votar en el expediente interactivo y lee gratis el prólogo de *Las Reglas de la Noche* desde el enlace de la bio.»
+**Tarjeta al compartir**: al pegar `urielmonteroseijas.com` en WhatsApp, Telegram o X sale la mesa en 35 mm con «Escritor, guionista y showrunner» y la frase de matar gente sin pisar la cárcel.
 
 ---
 
-## Semana 2 · Serie «Crimen a 30 grados» *(Marketing directo de novela)*
+## Calendario
 
-- **Objetivo**: convertir curiosidad en lectura real del prólogo / Cap. 1 de ***Las Reglas de la Noche*** y evaluar clics a Amazon.
-- **Material canonizado utilizado**: Marbella, oficina en la isleta del Distrito 9, Abigaíl (hacker/secretaria), Federico «Gordo» Gordillo y la amenaza final con **Laslo**.
-- **Destino web**: `/novelas/las-reglas-de-la-noche?leer=1`
-- **Enlaces UTM exactos**:
-  - YouTube Booktrailer 16:9 (descripción): `https://urielmonteroseijas.com/novelas/las-reglas-de-la-noche?leer=1&utm_source=youtube&utm_medium=booktrailer&utm_campaign=piloto-s2-reglas`
-  - YouTube Short: `https://urielmonteroseijas.com/novelas/las-reglas-de-la-noche?leer=1&utm_source=youtube&utm_medium=short&utm_campaign=piloto-s2-reglas`
-  - Instagram Reel: `https://urielmonteroseijas.com/novelas/las-reglas-de-la-noche?leer=1&utm_source=instagram&utm_medium=reel&utm_campaign=piloto-s2-reglas`
-
-### Pieza 2A · Booktrailer YouTube 16:9 (50 s · también se incrusta en el Reader)
-
-- **00–08 s** *(Luz cegadora de Marbella / autovía + texto: «En la Costa del Sol no llueve para matar»)*: «El oficio de detective en una ciudad como Marbella tiene sus ventajas: conoces a los ricos más ricos, a los peores asesinos y a gente normal que nunca debería haberse cruzado contigo.»
-- **08–22 s** *(Silueta en despacho Distrito 9 + flashes de fotos sobre mesa de madera)*: «Vigilar infidelidades aburre… hasta que el banquero favorito de las mafias locales irrumpe en tu oficina del Distrito 9 con un matón sudando bajo el abrigo.»
-- **22–38 s** *(Tensión creciente; sonido seco de carpeta cayendo)*: «Te tira tus propias fotos sobre la mesa, te ofrece pagar la mitad de la tarifa y suelta el nombre equivocado: *“Si no haces lo que te digo, llamaré a Laslo. Ese tío te mataría gratis.”*»
-- **38–50 s** *(Portada `/images/reglas-noche-optimized.webp` + CTA)*: «*Las Reglas de la Noche*. Regla número 1: nunca aceptes trabajos en los que puedan matarte; el dinero solo sirve cuando estás vivo. Lee el prólogo y el primer capítulo gratis en el enlace.»
-
-### Cómo activar este Booktrailer en el portal (2 líneas)
-
-En cuanto subas el vídeo a YouTube:
-1. Abre [`src/data/mediaShowcase.ts`](../src/data/mediaShowcase.ts).
-2. Rellena `NOVEL_VIDEO_TEASERS['las-reglas-de-la-noche']` con tu `youtubeId`. Automáticamente aparecerá el botón **«Ver booktrailer»** tanto en `/novelas` como en `/novelas/las-reglas-de-la-noche`, abriéndose dentro de `ContentReaderModal` en formato 16:9 sin privacidad rota.
-
-### Pieza 2B · Adaptación vertical 9:16 (IG Reel / YT Short, 40 s)
-
-Misma locución recortada centrándose solo en el choque de Distrito 9 («Te entran con un matón a la oficina, te tiran fotos tuyas sobre la mesa y mencionan a Laslo...») + cierre con portada y texto fijo en pantalla: **«Lee el capítulo gratis sin registro · link en bio»**.
-
----
-
-## Semana 3 · Serie «Delirios en 60 segundos» *(Alcance orgánico y debate)*
-
-- **Objetivo**: captar público nuevo que conecta primero con tu mirada satírica sobre comportamiento humano y redirigirlo al Reader visual de `/delirios`.
-- **Pieza elegida**: ***El dedo acusador*** (alternativa secundaria rápida: *El Síndrome de Bruselas*).
-- **Destino web**: `/delirios?ver=el-dedo-acusador`
-- **Enlaces UTM exactos**:
-  - Instagram Reel: `https://urielmonteroseijas.com/delirios?ver=el-dedo-acusador&utm_source=instagram&utm_medium=reel&utm_campaign=piloto-s3-dedo`
-  - Instagram Carrusel: `https://urielmonteroseijas.com/delirios?ver=el-dedo-acusador&utm_source=instagram&utm_medium=carrusel&utm_campaign=piloto-s3-dedo`
-  - YouTube Short: `https://urielmonteroseijas.com/delirios?ver=el-dedo-acusador&utm_source=youtube&utm_medium=short&utm_campaign=piloto-s3-dedo`
-
-### Guion Reel / Short (55 s · estética minimalista negro/cian/oro igual al portal)
-
-- **00–05 s** *(Bloques visuales: 99 piezas azules vs. 1 pieza dorada)*: «Fíjate en esto: en cualquier oficina hay alguien que saca noventa y nueve partes del trabajo y otro que vigila la pausa del café.»
-- **05–20 s**: «Cuando el segundo señala en voz alta un desliz mínimo del primero, todo el grupo deja de mirar las noventa y nueve piezas entregadas.»
-- **20–38 s**: «El truco psicológico es brutal: consigue que quienes producen tengan que demostrar perfección solo para atreverse a pedirle cuentas.»
-- **38–55 s** *(Tú a cámara breve o placa final)*: «¿A quién te recuerda esto en tu trabajo? He montado este expediente interactivo con el ensayo completo y una encuesta abierta en mi web. Link en bio.»
-
-**Copy sugerido para comentarios**:
-> «¿Has trabajado alguna vez al lado de un “vigilante de pausas”? Cuéntamelo abajo o vota en la encuesta anónima del portal (`/delirios`).»
-
----
-
-## Semana 4 · Serie «Diario de La Pequeña Fenicia» *(Comunidad + Club de Cómplices)*
-
-- **Objetivo**: convertir lectores esporádicos en miembros del *Club de Cómplices* y generar participación en vivo antes de publicar la tercera entrega de *Boke Noir*.
-- **Destino web**: `/universo` (pestaña por defecto: *La Pequeña Fenicia en vivo*, con barras de progreso al 85%, prólogo de Málaga 1962 abierto, votación `fenicia-sospechoso` y desbloqueo inmediato del *Expediente I: La Isla de la Libertad*).
-- **Enlaces UTM exactos**:
-  - Instagram Reel / Story: `https://urielmonteroseijas.com/universo?utm_source=instagram&utm_medium=reel&utm_campaign=piloto-s4-fenicia`
-  - YouTube Short: `https://urielmonteroseijas.com/universo?utm_source=youtube&utm_medium=short&utm_campaign=piloto-s4-fenicia`
-
-### Guion a cámara / libreta y mapa (45 s)
-
-- **00–10 s** *(Plano real tuyo con mapa o libreta, tono cercano)*: «Estoy puliendo el borrador final de *La Pequeña Fenicia*, mi próxima novela de *Boke Noir*.»
-- **10–25 s** *(Captura rápida del Reader abriendo Málaga, diciembre de 1962 y el mapa SVG de `/universo`)*: «Todo arranca en diciembre de 1962 en los sótanos del Gobierno Civil de Málaga, con Mario Salazar sellando el pacto que montó el negocio de la Costa del Sol… y salta a 1995 con Ray Salazar bajando de un Ferrari amarillo en camisa hawaiana.»
-- **25–45 s**: «Ya puedes leer el prólogo y el capítulo 1 gratis en el portal, votar de qué personaje te fías menos y desbloquear el dossier policial clasificado de Torremolinos (*La Isla de la Libertad*) entrando gratis al Club de Cómplices.»
-
----
-
-## Evaluación al Día 30 (Cómo leer el embudo en `/estudio?tab=piloto`)
-
-Abre `/estudio?tab=piloto` en tu navegador para inspeccionar el desglose acumulado sin rastreo invasivo (y recuerda ejecutar la migración `supabase/migrations/20261119173000_portal_analytics_and_editions.sql` en el SQL Editor de Supabase si quieres recoger el histórico global de visitantes en la nube):
-
-| Métrica | Dónde se mira | Señal positiva para escalar | Acción si sale baja |
+| Día | Pieza | Formato principal | Destino |
 |---|---|---|---|
-| **Origen ganador** | Tabla *Desglose por origen (UTM)* (`instagram` vs `youtube`) | Identifica qué red aporta más `reader_open` y conversiones | Prioriza el formato ganador durante el mes 2 |
-| **Tasa de lectura completa** | KPI *Lectura completa (%)* (`reader_complete / reader_open`) | > 35–40% en extractos y tours | Recorta párrafos iniciales lentos o cambia el punto de entrada |
-| **Intención de compra** | Clics en Amazon (`amazon_click`) por pieza | Qué novela convierte mejor tras leer la muestra gratis | Refuerza *Crimen a 30 grados* en esa obra |
-| **Comunidad inédita** | Votos (`poll_vote`) + Altas (`club_join`) | Interés sostenido en *La Pequeña Fenicia* | Libera *Expediente II* o nueva encuesta de personaje antes del lanzamiento |
+| 1 | La Mesa del Autor y las camisas de mi padre | Reel/Short + carrusel | `/?ver=las-heridas-y-el-alcohol` |
+| 6 | El método ShowRunner (y el Stripe que me montó el asistente) | Reel/Short a cámara | `/?ver=el-metodo-showrunner` |
+| 11 | Terminator: «Ahí quería yo llegar» | Short de voz en off + carrusel | `/delirios?col=criticas&ver=delirio-terminator` |
+| 16 | Mi vida en tres tomas (Bruselas, patinete, 3 favores) | 3 Shorts encadenados | `/delirios?col=mi-vida&ver=...` |
+| 21 | Boke Noir a pleno sol y el reloj de oro | Reel/Short + Story | `/novelas/las-reglas-de-la-noche?leer=1` |
+| 26 | El Momento Lumière y Quantum Core | Short 50/50 + vídeo 16:9 | `/delirios?col=scifi&ver=el-momento-lumiere` |
+| 30 | Lectura de resultados | (privado) | `/estudio?tab=piloto` |
 
-**Regla de corte tras 30 días**: quédate solo con las **2 series** que mejor ratio `(reader_complete + conversiones) / esfuerzo de producción` hayan dado. No abras ninguna red adicional mientras esas dos ruedas giren solas.
+Plantilla de UTM: `utm_source=instagram|youtube`, `utm_medium=reel|short|carrusel|story|video`, `utm_campaign=s30-<pieza>`.
+
+---
+
+## Pieza 1 · La Mesa del Autor y las camisas de mi padre
+
+- **Material**: `public/images/mesa-autor/mesa-35mm.webp` → `mesa-3d-clay.webp` → `mesa-3d-wire.webp` (la misma mesa, primero foto, luego arcilla, luego alambre). Grabación de pantalla haciendo scroll en la portada de la web.
+- **Enlaces**:
+  - Reel: `https://urielmonteroseijas.com/?ver=las-heridas-y-el-alcohol&utm_source=instagram&utm_medium=reel&utm_campaign=s30-mesa`
+  - Short: `https://urielmonteroseijas.com/?ver=las-heridas-y-el-alcohol&utm_source=youtube&utm_medium=short&utm_campaign=s30-mesa`
+  - Carrusel: `...&utm_source=instagram&utm_medium=carrusel&utm_campaign=s30-mesa`
+
+### Guion (40 s · voz en off sobre el scroll de la mesa)
+
+- **0–5 s** (foto 35 mm, quieta): «Esta es mi mesa. Ni whisky ni cenicero; una infusión, un portátil y una camisa hawaiana en la silla.»
+- **5–15 s** (zoom a la taza): «El tópico dice que para escribir novela negra tienes que beber. Hay historias que nacen de las heridas del autor; eso no implica que tengas que ser alcohólico. Las heridas bañadas en alcohol nunca sanan.»
+- **15–30 s** (zoom a la camisa): «La camisa es de mi padre. Un conocido suyo vestía de negro desde que perdió a un hijo, y el médico le dijo que esa ropa lo estaba hundiendo. Cuando murió mi madre, mi padre se acordó y empezó a vestirse de colores. Acabó con una colección de hawaianas.»
+- **30–40 s** (transición a arcilla y alambre): «Y debajo de la foto está el andamio: cómo monto cada escena. Lo cuento todo en la web; enlace en la bio.»
+
+### Carrusel (5 láminas)
+
+1. Mesa 35 mm: «Mi mesa de trabajo no tiene ni una botella.»
+2. Detalle de la taza: «Las heridas bañadas en alcohol nunca sanan.»
+3. Detalle de la camisa: «Esta camisa es de mi padre (y tiene historia).»
+4. Mesa en arcilla: «Debajo de cada escena hay un andamio.»
+5. Mesa en alambre: «El texto completo, gratis, en el enlace de la bio.»
+
+**Copy**: «Escribo novela negra y bebo infusiones. Mi padre se vistió de hawaiano cuando murió mi madre, y lo hizo por prescripción médica (más o menos). La historia entera está en la web.»
+
+---
+
+## Pieza 2 · El método ShowRunner
+
+- **Material**: tú a cámara en la mesa. Inserto de pantalla con la barra de *La Pequeña Fenicia* al 85 % (`/universo`) y el botón del Pacto ShowRunner al final del piloto.
+- **Enlaces**:
+  - Reel: `https://urielmonteroseijas.com/?ver=el-metodo-showrunner&utm_source=instagram&utm_medium=reel&utm_campaign=s30-showrunner`
+  - Short: `https://urielmonteroseijas.com/?ver=el-metodo-showrunner&utm_source=youtube&utm_medium=short&utm_campaign=s30-showrunner`
+  - Story (directo al piloto): `https://urielmonteroseijas.com/universo?ver=la-pequena-fenicia&utm_source=instagram&utm_medium=story&utm_campaign=s30-showrunner`
+
+### Guion (45 s · a cámara, tono de confesión)
+
+- **0–6 s**: «Tengo cuatro novelas publicadas. Las cuatro las terminé en pandemia, cuando no me dejaban salir de casa.»
+- **6–18 s**: «En condiciones normales empiezo un capítulo y al tercer día ya tengo otros cuatro proyectos abiertos. Así que he dejado de pelearme con eso.»
+- **18–32 s** (inserto de la barra al 85 %): «Hago lo que hacen en televisión: publico el piloto gratis. Si la historia gusta y alguien pone dinero, la termino… o no. Esa cláusula va por escrito.»
+- **32–45 s**: «Y para que veáis el nivel de compromiso: tenía la cuenta de Stripe creada hace meses y el enlace de pago me lo ha tenido que configurar el asistente. Piloto y confesión completa, en la bio.»
+
+**Copy**: «Showrunner por incapacidad. Si me encierran, termino novelas; si no, publico pilotos. Tú decides cuál se acaba.»
+
+---
+
+## Pieza 3 · Terminator: «Ahí quería yo llegar»
+
+- **Material**: la pieza interactiva de *Críticas a contrapelo* grabada desde la web (pantalla de móvil). Nada de fotogramas de la película (derechos); basta con texto y la animación del portal.
+- **Enlaces**:
+  - Short: `https://urielmonteroseijas.com/delirios?col=criticas&ver=delirio-terminator&utm_source=youtube&utm_medium=short&utm_campaign=s30-terminator`
+  - Reel: `...&utm_source=instagram&utm_medium=reel&utm_campaign=s30-terminator`
+  - Carrusel: `...&utm_source=instagram&utm_medium=carrusel&utm_campaign=s30-terminator`
+
+### Guion (35 s · voz en off seca)
+
+- **0–5 s**: «Terminator, 1984. Os han contado mal la película.»
+- **5–20 s**: «Un tío aparece desnudo en un callejón de Los Ángeles, roba unos pantalones y se pasa días siguiendo a una camarera rubia. Cuando por fin habla con ella, le suelta que viene del futuro, que las máquinas se han rebelado y que el hijo de ella lidera la resistencia.»
+- **20–30 s**: «Ella le dice: "Yo no tengo ningún hijo". Y él contesta: "Ahí quería yo llegar".»
+- **30–35 s**: «La autopsia completa, con más pruebas, en la web.»
+
+### Carrusel (4 láminas)
+
+1. «Terminator (1984), versión sin sintetizadores.»
+2. «Un indigente persigue a una rubia por Los Ángeles.»
+3. «Le cuenta una milonga sobre robots y el año 2029.»
+4. «—Yo no tengo ningún hijo. —Ahí quería yo llegar.»
+
+**Comentario fijado**: «¿Qué otra película os cuento al revés? Las tres más votadas entran en Críticas a contrapelo.»
+
+---
+
+## Pieza 4 · Mi vida en tres tomas
+
+Tres Shorts cortos (20–30 s) publicados en días seguidos (16, 17 y 18). Mismo encuadre a cámara, misma música; así funcionan como serie.
+
+| Toma | Enlace (Short) |
+|---|---|
+| Bruselas | `https://urielmonteroseijas.com/delirios?col=mi-vida&ver=delirio-bruselas&utm_source=youtube&utm_medium=short&utm_campaign=s30-mivida` |
+| Patinete | `https://urielmonteroseijas.com/delirios?col=mi-vida&ver=delirio-patinete&utm_source=youtube&utm_medium=short&utm_campaign=s30-mivida` |
+| 3 favores | `https://urielmonteroseijas.com/delirios?col=mi-vida&ver=delirio-tres-favores&utm_source=youtube&utm_medium=short&utm_campaign=s30-mivida` |
+
+(Para Instagram, cambia `utm_source=instagram&utm_medium=reel`.)
+
+### Toma 1 · Aeropuerto de Bruselas (25 s)
+
+«Aeropuerto de Bruselas. Bajamos del avión y el primero de la fila tira para la izquierda; detrás va todo el pasaje. El cartel de salida estaba a la derecha, enorme. ¿Dónde va Vicente? Donde va la gente. Y la gente iba en dirección contraria, sin que nadie levantara la vista hacia el cartel.»
+
+### Toma 2 · El hombre del patinete (25 s)
+
+«Un señor en Facebook: "Los del patinete no tienen vergüenza". Y lo explica: un día se saltó un semáforo sin darse cuenta y casi atropella a uno en patinete. Le contesté que entonces el que no tenía vergüenza era él. Se enfadó muchísimo. Confundimos lo que nos conviene con lo que es justo.»
+
+### Toma 3 · La teoría de los 3 favores (25 s)
+
+«Primer favor: te hacen reverencias. Segundo favor: "gracias", sin mucho entusiasmo. Tercer favor: te lo exigen, como si sus problemas fueran tu obligación. No falla. Contadme en qué favor estáis vosotros.»
+
+---
+
+## Pieza 5 · Boke Noir a pleno sol y el reloj de oro
+
+- **Material**: plano de sol duro en la costa (móvil, a mediodía; cualquier paseo marítimo de Málaga vale), portada `public/images/reglas-noche-optimized.webp`.
+- **Enlaces**:
+  - Reel: `https://urielmonteroseijas.com/novelas/las-reglas-de-la-noche?leer=1&utm_source=instagram&utm_medium=reel&utm_campaign=s30-bokenoir`
+  - Short: `https://urielmonteroseijas.com/novelas/las-reglas-de-la-noche?leer=1&utm_source=youtube&utm_medium=short&utm_campaign=s30-bokenoir`
+  - Story (universo completo): `https://urielmonteroseijas.com/universo?utm_source=instagram&utm_medium=story&utm_campaign=s30-bokenoir`
+
+### Guion (35 s · voz en off sobre el plano de sol)
+
+- **0–8 s**: «El noir clásico se esconde en callejones oscuros. En la Costa del Sol no hace falta: aquí los peores delitos se cometen a mediodía, con gafas de sol y sin prisa.»
+- **8–22 s**: «Eso es Boke Noir: crimen a plena luz del día acompañado de un comentario sarcástico.»
+- **22–30 s**: «En Hollywood los detectives no cobran horas extras. En el universo Boke Noir, si te descuidas, se quedan con el reloj de oro de tu abuelo.»
+- **30–35 s** (portada): «Las Reglas de la Noche. Prólogo y primer capítulo gratis en la bio.»
+
+**Copy**: «Si esto no es noir de autor, no sé qué lo será.»
+
+---
+
+## Pieza 6 · El Momento Lumière y Quantum Core
+
+- **Material**: `public/videos/piloto-lumiere/la-isla-50-50.mp4` (mitad Blender, mitad 35 mm) para el Short; `la-isla-35mm.mp4` para el cierre. En YouTube 16:9, el mismo clip con la explicación ampliada.
+- **Enlaces**:
+  - Short: `https://urielmonteroseijas.com/delirios?col=scifi&ver=el-momento-lumiere&utm_source=youtube&utm_medium=short&utm_campaign=s30-lumiere`
+  - Reel: `...&utm_source=instagram&utm_medium=reel&utm_campaign=s30-lumiere`
+  - Vídeo 16:9 (descripción): `https://urielmonteroseijas.com/delirios?col=scifi&ver=delirio-quantum-core&utm_source=youtube&utm_medium=video&utm_campaign=s30-quantum`
+
+### Guion Short (40 s · voz en off sobre el 50/50)
+
+- **0–8 s**: «A la izquierda, una escena en Blender: cajas grises, luces y una cámara. A la derecha, la misma escena convertida en película de 35 mm.»
+- **8–22 s**: «Los hermanos Lumière proyectaron un tren y la gente se levantó de la silla. Hoy un escritor puede rodar su propia escena desde casa, con IA. Eso no quita mérito; el trabajo es decidir qué se cuenta y cómo.»
+- **22–34 s**: «Nadie le dice a la máquina "escríbeme una novela" y se va a la playa. Bueno, alguno sí; se nota.»
+- **34–40 s**: «Cómo se hizo, paso a paso, en la web.»
+
+### Vídeo 16:9 (3–5 min, opcional)
+
+Recorrido por la mesa (scroll de la portada), el 50/50 de *La Isla* y la pieza *Órbita Quantum Core*. Estructura: qué hace la IA, qué hago yo, y qué no haría nunca (dejar que decida el final).
+
+---
+
+## Día 30 · Cómo leer los resultados
+
+Abre `/estudio?tab=piloto` (solo en local).
+
+| Qué miras | Dónde | Qué decisión tomas |
+|---|---|---|
+| Red que trae lectores | Desglose por `utm_source` | Repetir el formato ganador en el mes 2 |
+| Pieza con más lectura completa | `reader_complete / reader_open` por `utm_campaign` | Convertir la ganadora en serie (más críticas, más «Mi vida») |
+| Compartidos | `social_click` con `action: share_piece` | Las piezas que la gente reenvía van primero en `/enlaces` |
+| Dinero y votos | Pacto ShowRunner (Stripe, todavía en modo prueba) + votos de *La Pequeña Fenicia* | Pasar el enlace de pago a modo real si hay respuesta |
+
+**Regla de corte**: quédate con las 2 series que mejor relación den entre lecturas completas y esfuerzo de grabación. El resto, al cajón de los pilotos.

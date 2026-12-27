@@ -11,6 +11,7 @@ import {
 import type { Chapter } from '../../data/novelas';
 import type { ReaderEndCard as ReaderEndCardType, VisualTourSlide } from '../../data/readerTypes';
 import SceneRenderer from '../milvueltas/SceneRenderer';
+import GagVisualStage from '../milvueltas/GagVisualStage';
 import ReaderEndCard from './ReaderEndCard';
 
 interface ReaderVisualTourModeProps {
@@ -536,6 +537,27 @@ export default function ReaderVisualTourMode({
                   </h3>
                   <p className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
                     {slide.detail}
+                  </p>
+                </>
+              }
+            />
+          )}
+
+          {slide.kind === 'gag-stage' && (
+            <Lamina
+              extra={extra}
+              stage={
+                <div className="w-full max-w-2xl rounded-xl border border-white/10 bg-[#0e1219] p-4 sm:p-6">
+                  <GagVisualStage key={slide.id} gagId={slide.gagId} />
+                </div>
+              }
+              text={
+                <>
+                  <h3 className="font-heading text-xl sm:text-2xl text-gold">
+                    {slide.headline}
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                    {slide.caption}
                   </p>
                 </>
               }

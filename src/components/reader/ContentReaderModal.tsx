@@ -10,6 +10,7 @@ import ReaderVisualTourMode from './ReaderVisualTourMode';
 import ReaderVideoMode from './ReaderVideoMode';
 import ReaderAudioMode from './ReaderAudioMode';
 import ShowReaderNovelMode from './ShowReaderNovelMode';
+import ReaderShareButton from './ReaderShareButton';
 
 const PREFS_STORAGE_KEY = 'ums_reader_prefs_v1';
 const PROGRESS_STORAGE_KEY = 'ums_reader_progress_v1';
@@ -432,7 +433,23 @@ function ReaderSession({
                 </Popover.Root>
               )}
 
-              {/* Control 3: Cerrar */}
+              {/* Compartir enlace directo */}
+              <ReaderShareButton
+                pieceId={piece.id}
+                pieceTitle={piece.title}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  isPaperText
+                    ? 'border-black/20 text-[#1b1917] hover:bg-black/5'
+                    : 'border-white/15 text-zinc-200 hover:border-cyan hover:text-cyan'
+                }`}
+                copiedClassName={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  isPaperText
+                    ? 'border-[#8a5d00] bg-[#8a5d00]/10 text-[#6e4a00]'
+                    : 'border-gold/60 bg-gold/15 text-gold'
+                }`}
+              />
+
+              {/* Cerrar */}
               <Dialog.Close asChild>
                 <button
                   type="button"

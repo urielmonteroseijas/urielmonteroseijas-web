@@ -17,6 +17,7 @@ import type {
 } from '../../data/readerTypes';
 import DossierMotionStage from './DossierMotionStage';
 import ReaderEndCard from './ReaderEndCard';
+import ReaderShareButton from './ReaderShareButton';
 
 type ScreenView = 'index' | 'scene-card' | 'reader';
 type ThemeMode = 'light' | 'sepia' | 'dark';
@@ -267,13 +268,19 @@ export default function ShowReaderNovelMode({
       {screen === 'index' && (
         <>
           <header className={`shrink-0 h-14 px-5 sm:px-8 border-b ${pal.border} flex items-center justify-between gap-4`}>
-            <span className={`font-mono text-[11px] uppercase tracking-[0.22em] ${pal.muted}`}>
+            <span className={`hidden sm:inline font-mono text-[11px] uppercase tracking-[0.22em] ${pal.muted}`}>
               SHOWREADER
             </span>
-            <h1 className={`font-body text-sm sm:text-base font-semibold tracking-tight truncate ${pal.text}`}>
-              {piece.title} — <span className="uppercase tracking-wider text-xs">ÍNDICE DE NOVELA</span>
+            <h1 className={`min-w-0 font-body text-sm sm:text-base font-semibold tracking-tight truncate ${pal.text}`}>
+              {piece.title}<span className="hidden sm:inline"> — <span className="uppercase tracking-wider text-xs">ÍNDICE DE NOVELA</span></span>
             </h1>
             <div className="flex items-center gap-2">
+              <ReaderShareButton
+                pieceId={piece.id}
+                pieceTitle={piece.title}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border ${pal.border} ${pal.surfaceBg} px-2.5 text-xs font-medium hover:opacity-80 transition-opacity`}
+                copiedClassName={`inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#b08a47] ${pal.surfaceBg} px-2.5 text-xs font-semibold ${pal.accent}`}
+              />
               <button
                 type="button"
                 onClick={() => updateSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })}
@@ -400,6 +407,13 @@ export default function ShowReaderNovelMode({
               {piece.title} — <span className="uppercase tracking-wider text-xs">{scene.chapterLabel}</span>
             </h1>
             <div className="flex items-center gap-2.5">
+              <ReaderShareButton
+                pieceId={piece.id}
+                pieceTitle={piece.title}
+                showLabelOnDesktop={false}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${pal.border} ${pal.surfaceBg} hover:opacity-80 transition-opacity`}
+                copiedClassName={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#b08a47] ${pal.surfaceBg} ${pal.accent}`}
+              />
               <button
                 type="button"
                 onClick={() => setScreen('index')}
@@ -678,10 +692,11 @@ export default function ShowReaderNovelMode({
               onClick={() => setScreen('index')}
               className={`font-mono text-[10px] uppercase tracking-[0.22em] ${pal.muted} hover:opacity-75`}
             >
-              VOLVER AL ÍNDICE
+              <span className="sm:hidden">ÍNDICE</span>
+              <span className="hidden sm:inline">VOLVER AL ÍNDICE</span>
             </button>
 
-            <h1 className={`font-body text-sm sm:text-base font-bold truncate ${pal.text}`}>
+            <h1 className={`min-w-0 font-body text-sm sm:text-base font-bold truncate ${pal.text}`}>
               {piece.title}
             </h1>
 
@@ -695,6 +710,14 @@ export default function ShowReaderNovelMode({
                 <Columns2 size={13} />
                 <span>Escena</span>
               </button>
+
+              <ReaderShareButton
+                pieceId={piece.id}
+                pieceTitle={piece.title}
+                showLabelOnDesktop={false}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${pal.border} ${pal.surfaceBg} hover:opacity-80 transition-opacity`}
+                copiedClassName={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#b08a47] ${pal.surfaceBg} ${pal.accent}`}
+              />
 
               <button
                 type="button"

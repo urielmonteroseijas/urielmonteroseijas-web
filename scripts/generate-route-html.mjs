@@ -57,24 +57,24 @@ const ROUTES_META = [
   },
   {
     route: '/delirios',
-    title: 'Delirios, Ensayos y Mil Vueltas · Uriel Montero Seijas',
+    title: 'Mil vueltas · Mi vida, Sci-Fi y críticas a contrapelo | Uriel Montero Seijas',
     description:
-      'Sala de proyección editorial con piezas visuales de Zoológico Humano, Autopsias de Ficción y Mil Vueltas (IA y oficio sin humo).',
+      'Diecisiete piezas animadas sin formato blog: anécdotas de aeropuerto y patinetes, Sci-Fi desde Quantum Core y críticas a contrapelo como Terminator.',
     image: '/images/autor-fama/nobel-camisa-flores.jpg',
   },
   {
     route: '/autor',
-    title: 'El Autor · Versión Real ⇄ Versión Apócrifa',
+    title: 'El Autor · Versión Real y Versión Apócrifa | Uriel Montero Seijas',
     description:
-      'Conoce a Uriel Montero Seijas: Manifiesto Imprudente, enlaces oficiales de Instagram y YouTube, contacto editorial y Biografía Apócrifa visual.',
+      'Conoce a Uriel Montero Seijas: Manifiesto, enlaces oficiales de Instagram y YouTube, contacto editorial y Biografía Apócrifa visual.',
     image: '/images/autor.webp',
   },
   {
     route: '/enlaces',
-    title: 'Enlaces Directos · Uriel Montero Seijas',
+    title: 'Enlaces · Uriel Montero Seijas',
     description:
-      'Accesos directos desde Instagram y YouTube: avance inédito de La Pequeña Fenicia, lecturas gratis de Boke Noir y novelas en Amazon.',
-    image: '/images/boke-noir-hero.webp',
+      'Accesos directos desde Instagram y YouTube: piloto abierto de La Pequeña Fenicia, Mil vueltas, Boke Noir y novelas en Amazon.',
+    image: '/images/mesa-autor/mesa-35mm.webp',
   },
 ];
 

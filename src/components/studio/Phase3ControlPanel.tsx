@@ -30,32 +30,52 @@ import ContentReaderModal from '../reader/ContentReaderModal';
 
 const UTM_DESTINATIONS = [
   {
-    label: 'Semana 1 · Biografía Apócrifa (/autor?ver=biografia-apocrifa)',
-    path: '/autor?ver=biografia-apocrifa',
+    label: 'Día 1 · La Mesa y las camisas de mi padre (/?ver=las-heridas-y-el-alcohol)',
+    path: '/?ver=las-heridas-y-el-alcohol',
   },
   {
-    label: 'Semana 2 · Las Reglas de la Noche (/novelas/las-reglas-de-la-noche?leer=1)',
+    label: 'Día 6 · El método ShowRunner (/?ver=el-metodo-showrunner)',
+    path: '/?ver=el-metodo-showrunner',
+  },
+  {
+    label: 'Día 11 · Terminator: «Ahí quería yo llegar» (/delirios?col=criticas&ver=delirio-terminator)',
+    path: '/delirios?col=criticas&ver=delirio-terminator',
+  },
+  {
+    label: 'Día 16 · Mi vida: Bruselas (/delirios?col=mi-vida&ver=delirio-bruselas)',
+    path: '/delirios?col=mi-vida&ver=delirio-bruselas',
+  },
+  {
+    label: 'Día 17 · Mi vida: El patinete (/delirios?col=mi-vida&ver=delirio-patinete)',
+    path: '/delirios?col=mi-vida&ver=delirio-patinete',
+  },
+  {
+    label: 'Día 18 · Mi vida: Los 3 favores (/delirios?col=mi-vida&ver=delirio-tres-favores)',
+    path: '/delirios?col=mi-vida&ver=delirio-tres-favores',
+  },
+  {
+    label: 'Día 21 · Las Reglas de la Noche (/novelas/las-reglas-de-la-noche?leer=1)',
     path: '/novelas/las-reglas-de-la-noche?leer=1',
   },
   {
-    label: 'Semana 3 · El dedo acusador (/delirios?ver=el-dedo-acusador)',
-    path: '/delirios?ver=el-dedo-acusador',
+    label: 'Día 26 · El Momento Lumière (/delirios?col=scifi&ver=el-momento-lumiere)',
+    path: '/delirios?col=scifi&ver=el-momento-lumiere',
   },
   {
-    label: 'Semana 4 · Universo / La Pequeña Fenicia (/universo)',
-    path: '/universo',
+    label: 'Órbita Quantum Core (/delirios?col=scifi&ver=delirio-quantum-core)',
+    path: '/delirios?col=scifi&ver=delirio-quantum-core',
   },
   {
     label: 'Hub Enlaces Bio (/enlaces)',
     path: '/enlaces',
   },
   {
-    label: 'La Sota de Corazones (/novelas/la-sota-de-corazones?leer=1)',
-    path: '/novelas/la-sota-de-corazones?leer=1',
+    label: 'La Pequeña Fenicia (/universo?ver=la-pequena-fenicia)',
+    path: '/universo?ver=la-pequena-fenicia',
   },
   {
-    label: 'La Pequeña Fenicia (/novelas/la-pequena-fenicia?leer=1)',
-    path: '/novelas/la-pequena-fenicia?leer=1',
+    label: 'La Sota de Corazones (/novelas/la-sota-de-corazones?leer=1)',
+    path: '/novelas/la-sota-de-corazones?leer=1',
   },
   {
     label: 'Siete noches en el castillo (/novelas/siete-noches-en-el-castillo?leer=1)',
@@ -73,15 +93,18 @@ const UTM_FORMATS = [
   'story',
   'bio',
   'short',
+  'video',
   'booktrailer',
-  'descripcion',
 ] as const;
 
 const UTM_CAMPAIGNS = [
-  'piloto-s1-impostor',
-  'piloto-s2-reglas',
-  'piloto-s3-dedo',
-  'piloto-s4-fenicia',
+  's30-mesa',
+  's30-showrunner',
+  's30-terminator',
+  's30-mivida',
+  's30-bokenoir',
+  's30-lumiere',
+  's30-quantum',
 ] as const;
 
 function buildUtmRelativeUrl(

@@ -57,9 +57,9 @@ const ROUTES_META = [
   },
   {
     route: '/delirios',
-    title: 'Mil vueltas · Mi vida, Sci-Fi y críticas a contrapelo | Uriel Montero Seijas',
+    title: 'Mil vueltas · Esto no es un blog | Uriel Montero Seijas',
     description:
-      'Diecisiete piezas animadas sin formato blog: anécdotas de aeropuerto y patinetes, Sci-Fi desde Quantum Core y críticas a contrapelo como Terminator.',
+      'Sin fechas ni novedades: diecisiete asuntos enredados en cuatro hilos. Los demás, la cabeza y la máquina, el oficio y la ficción que me miente.',
     image: '/images/autor-fama/nobel-camisa-flores.jpg',
   },
   {

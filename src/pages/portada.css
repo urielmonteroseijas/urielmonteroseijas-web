@@ -554,7 +554,7 @@
 .reflexivo button:hover { background-size: 100% 82%; }
 
 /* 5. Novelas */
-.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(6rem, 13vh, 8.5rem) var(--lateral) clamp(4rem, 11vh, 8rem); }
+.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(2.5rem, 6vh, 4rem) var(--lateral) clamp(3rem, 8vh, 5rem); }
 .estante h2 { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
 .estante-intro { margin: .9rem 0 2.5rem; font-size: 1.25rem; color: #c4cad1; }
 .estante ul { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.25rem); align-items: end; }
@@ -598,7 +598,23 @@
 .pie-redes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .pie a { display: inline-flex; align-items: center; color: #fff; text-decoration: underline; text-underline-offset: .3em; }
 
-@media (max-width: 1100px) {
+/* Con ancho de sobra, la estantería entera cabe en una pantalla: las portadas miden lo que deja el alto de la ventana */
+@media (min-width: 900px) {
+  .estante {
+    --alto: max(11rem, calc(100svh - 27.75rem));
+    display: flex; flex-wrap: wrap; align-items: baseline; align-content: space-evenly; column-gap: 2rem; row-gap: 1.1rem;
+    min-height: calc(100vh - 4.5rem); min-height: calc(100svh - 4.5rem); padding-block: 1.25rem;
+  }
+  .estante h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+  .estante-intro, .estante-nota, .estante > a { margin: 0; }
+  .estante ul { flex: 0 0 100%; grid-template-columns: repeat(5, 1fr); align-items: start; }
+  .estante img { width: min(100%, calc(var(--alto) / 1.5)); }
+  .estante-nombre { margin-top: .75rem; font-size: 1.2rem; }
+  .estante-frase { min-height: 0; font-size: 1rem; }
+  .estante-primera .estante-frase { color: var(--sol); }
+  .estante-nota { flex: 0 1 62ch; font-size: 1rem; }
+}
+@media (max-width: 899px) {
   .estante ul { grid-template-columns: repeat(4, 1fr); }
   .estante-primera { grid-column: 1 / -1; }
   .estante-primera button { flex-direction: row !important; flex-wrap: wrap; column-gap: 1.75rem; align-content: center; }

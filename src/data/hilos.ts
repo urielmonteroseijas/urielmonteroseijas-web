@@ -5,7 +5,7 @@ export interface PiezaHilo {
   titulo: string;
   gancho: string;
   /** Remate del autor para cerrar la lectura. */
-  remate?: string;
+  remate: string;
   /** Salida hacia otro hilo al terminar la pieza. */
   cruce?: { pieza: string; motivo: string };
 }
@@ -54,6 +54,7 @@ export const HILOS: Hilo[] = [
         id: 'util-para-quien',
         titulo: '¿Útil para quién?',
         gancho: 'Cambia las siglas del titular y vuelve a leerlo.',
+        remate: 'Si he descubierto un defecto, más me vale recordar que ya estaba ahí cuando las llaves las tenían los míos.',
       },
     ],
   },
@@ -79,6 +80,7 @@ export const HILOS: Hilo[] = [
         id: 'delirio-sociedad-algoritmo',
         titulo: 'Sociedades en caja negra',
         gancho: 'Cuando discrepar empieza a tratarse como una avería.',
+        remate: 'En una sociedad gobernada por promedios estadísticos, el pensamiento crítico siempre parecerá un error de compilación.',
       },
     ],
   },
@@ -92,6 +94,7 @@ export const HILOS: Hilo[] = [
         id: 'el-momento-lumiere',
         titulo: 'El Momento Lumière',
         gancho: 'Dejar de aplaudir el truco y rodar la película.',
+        remate: 'La tecnología desaparece; lo que importa es la película.',
       },
       {
         id: 'las-dos-piramides',
@@ -103,21 +106,25 @@ export const HILOS: Hilo[] = [
         id: 'vibe-coding-con-cabeza',
         titulo: 'Vibe coding con cabeza',
         gancho: 'Una maravilla, hasta que revienta un domingo de madrugada.',
+        remate: 'El agente es un acelerador de titanio. El volante sigue siendo tuyo.',
       },
       {
         id: 'manifiesto-anti-hype',
         titulo: 'Manifiesto anti‑hype',
         gancho: 'Menos loros cada martes y más horas de prueba.',
+        remate: 'Más obra y menos ruido.',
       },
       {
         id: 'el-metodo-showrunner',
         titulo: 'El método ShowRunner',
         gancho: 'Solo acabé novelas en pandemia.',
+        remate: 'Ruedas el episodio piloto, lo sacas en abierto y miras quién se queda sentado en la butaca.',
       },
       {
         id: 'las-heridas-y-el-alcohol',
         titulo: 'Las heridas bañadas en alcohol nunca sanan',
         gancho: 'Por qué mis personajes piden infusión.',
+        remate: 'Sin heridas es difícil contar algo que valga la pena, pero tienes que curarlas.',
       },
     ],
   },

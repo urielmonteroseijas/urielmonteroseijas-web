@@ -7,6 +7,15 @@ import type { Lectura } from './lecturas';
 const ondaX = (t: number) => 16 + Math.sin(t * Math.PI * 5) * 9;
 const ONDA = Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${ondaX(i / 80).toFixed(1)} ${i * 10}`).join('');
 
+/** Negritas y cursivas de los textos: `**así**` y `*así*`. */
+function Texto({ children }: { children: string }) {
+  return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((t, i) => {
+    if (t.startsWith('**')) return <strong key={i}>{t.slice(2, -2)}</strong>;
+    if (t.startsWith('*')) return <em key={i}>{t.slice(1, -1)}</em>;
+    return t;
+  });
+}
+
 interface LectorHiloProps {
   lectura: Lectura;
   onAbrir: (pieza: string) => void;
@@ -14,7 +23,7 @@ interface LectorHiloProps {
 
 /** Una sola lectura: el texto manda y la viñeta representa el párrafo que toca. */
 export default function LectorHilo({ lectura, onAbrir }: LectorHiloProps) {
-  const { Vineta } = lectura;
+  const { Vineta, bloques } = lectura;
   const hilo = hiloDePieza(lectura.id)!;
   const pieza = getPiezaHilo(lectura.id)!;
   const siguiente = hilo.piezas[(hilo.piezas.indexOf(pieza) + 1) % hilo.piezas.length]!;
@@ -72,7 +81,7 @@ export default function LectorHilo({ lectura, onAbrir }: LectorHiloProps) {
   }, [seguido]);
 
   return (
-    <article className={`lector hilo-${hilo.id}${seguido ? ' lector-seguido' : ''}`}>
+    <article className={`lector hilo-${hilo.id}${seguido ? ' lector-seguido' : ''}${lectura.largo ? ' lector-largo' : ''}`}>
       <div className="lector-cuerpo">
         <div className="lector-escena">
           <header>
@@ -85,7 +94,7 @@ export default function LectorHilo({ lectura, onAbrir }: LectorHiloProps) {
             <h1 className="hilo-voz">{lectura.titulo}</h1>
             <p>{lectura.entradilla}</p>
           </header>
-          {!seguido && <Vineta paso={paso} respuesta={respuesta} />}
+          {!seguido && <Vineta paso={bloques[paso]?.escena ?? lectura.escenaFinal} respuesta={respuesta} />}
         </div>
 
         <div className="lector-hebra" aria-hidden="true">
@@ -97,12 +106,14 @@ export default function LectorHilo({ lectura, onAbrir }: LectorHiloProps) {
         </div>
 
         <div className="lector-texto" ref={textoRef}>
-          {lectura.parrafos.map((p, i) => (
+          {bloques.map((b, i) => (
             <div key={i} data-paso={i} className={i === paso ? 'leyendo' : undefined}>
-              <p>{p}</p>
+              {b.titulo && <h2 className="hilo-voz">{b.titulo}</h2>}
+              {b.texto && (b.cita ? <blockquote className="hilo-voz"><Texto>{b.texto}</Texto></blockquote> : <p><Texto>{b.texto}</Texto></p>)}
+              {b.lista && <ul>{b.lista.map((l) => <li key={l}><Texto>{l}</Texto></li>)}</ul>}
             </div>
           ))}
-          <div data-paso={lectura.parrafos.length} className={`lector-pregunta${paso === lectura.parrafos.length ? ' leyendo' : ''}`}>
+          <div data-paso={bloques.length} className={`lector-pregunta${paso === bloques.length ? ' leyendo' : ''}`}>
             <h2 className="hilo-voz">{lectura.pregunta}</h2>
             <div>
               {lectura.respuestas.map((r) => (

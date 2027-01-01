@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, useReducedMotion } from 'framer-motion';
-import type { VinetaProps } from './lecturas';
+import type { VinetaProps } from './tipos';
 
 const PASAJEROS = Array.from({ length: 50 }, (_, i) => i);
 const ESPACIO = 21;
@@ -56,7 +56,7 @@ function Lector({ sentido, quieto }: { sentido: 1 | -1; quieto: boolean | null }
   );
 }
 
-export default function VinetaBruselas({ paso, respuesta }: VinetaProps) {
+export default function Bruselas({ paso, respuesta }: VinetaProps) {
   const quieto = useReducedMotion();
   const avance = useAvance(AVANCES[Math.min(paso, AVANCES.length - 1)]!, AVANCES[0]!, quieto);
   const atascados = avance > SUBIDA + 1250;
@@ -67,9 +67,9 @@ export default function VinetaBruselas({ paso, respuesta }: VinetaProps) {
       role="img"
       aria-label="Cincuenta pasajeros en fila suben por un pasillo, ignoran el cartel de salida de la derecha y se amontonan a la izquierda contra la puerta de un cuarto de escobas."
     >
-      <path d="M62 240 H720 M62 360 H330 V540 M450 540 V360 H720" />
+      <path d="M62 240 H720 M62 360 H330 V540 M450 540 V360 H720" fill="none" stroke="#1b1500" strokeWidth={5} />
       <g className={`bruselas-cartel${paso > 0 ? ' encendido' : ''}`}>
-        <path d="M600 150 V240" />
+        <path d="M600 150 V240" stroke="#1b1500" strokeWidth={5} />
         <rect x="462" y="92" width="270" height="64" rx="5" />
         <text x="597" y="133" textAnchor="middle">SALIDA / EQUIPAJES →</text>
       </g>

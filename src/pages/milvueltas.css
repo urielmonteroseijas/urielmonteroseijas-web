@@ -211,13 +211,13 @@
   .lector-texto > div:last-child { min-height: 78vh; }
   .lector-texto h2, .lector-texto blockquote { --cuerpo: clamp(1.8rem, 2.3vw, 2.5rem); }
   .lector-largo .lector-texto { font-size: clamp(1.25rem, 1.5vw, 1.6rem); padding-top: 24vh; }
-  .lector-largo .lector-texto > div:first-child:not(.lector-pregunta) { min-height: 42vh; }
+  .lector-largo:not(.lector-seguido) .lector-texto > div:first-child:not(.lector-pregunta) { min-height: 42vh; }
   .lumiere { flex: 1; min-height: 0; }
   .lector-seguido .lector-cuerpo { display: block; max-width: 46rem; margin: 0 auto; }
   .lector-seguido .lector-hebra { display: none; }
   .lector-seguido .lector-escena { height: auto; padding: 2.5rem 0 0; }
   .lector-seguido .lector-texto { padding: 1.5rem 0 3rem; font-size: 1.4rem; }
-  .lector-seguido .lector-texto > div:is(:first-child, :last-child):is(div) { min-height: 0; }
+  .lector-seguido .lector-texto > div:is(:first-child, :last-child) { min-height: 0; }
 
   .lector-final { display: grid; grid-template-columns: 65% minmax(0, 1fr); min-height: calc(100vh - 4.5rem); min-height: calc(100svh - 4.5rem); padding: 0; }
   .lector-final > svg { display: block; position: absolute; inset: 0 auto 0 0; width: 65%; height: 100%; }

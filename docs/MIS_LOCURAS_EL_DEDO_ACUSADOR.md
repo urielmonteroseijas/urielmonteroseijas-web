@@ -1,9 +1,5 @@
 # El dedo acusador
 
-*Mis locuras · Mind / Soc (ubicación pendiente)*
-
-*Primer borrador de la teoría. Hipótesis de trabajo para desarrollar el ensayo.*
-
 > El que incumple puede conseguir que los demás tengan que ser perfectos para poder exigirle cuentas.
 
 ## 1. El que menos trabaja tiene mucho que contar

@@ -12,11 +12,11 @@ export const CONTACT_EMAIL = 'contacto@urielmonteroseijas.com';
 
 /**
  * Enlace de Stripe Payment Link para financiar pilotos del modo ShowRunner.
- * Por defecto apunta al enlace configurado en el entorno de prueba (override mediante VITE_SHOWRUNNER_STRIPE_URL al pasar a livemode).
+ * Se define con VITE_SHOWRUNNER_STRIPE_URL. Sin enlace real (vacío o de prueba, `/test_`),
+ * el botón de pago no se muestra.
  */
-export const SHOWRUNNER_STRIPE_URL: string =
-  import.meta.env.VITE_SHOWRUNNER_STRIPE_URL?.trim() ||
-  'https://buy.stripe.com/test_28E5kw92f77Y2ts8D6cMM01';
+const stripeUrl = import.meta.env.VITE_SHOWRUNNER_STRIPE_URL?.trim() ?? '';
+export const SHOWRUNNER_STRIPE_URL: string = stripeUrl.includes('/test_') ? '' : stripeUrl;
 
 /**
  * Lectura de ediciones publicadas desde Supabase. Requiere aplicar antes

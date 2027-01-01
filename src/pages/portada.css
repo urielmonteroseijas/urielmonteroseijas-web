@@ -555,7 +555,7 @@
 
 /* 5. Novelas */
 .estante { background: #0b0d12; color: #f1f3f5; padding: clamp(2.5rem, 6vh, 4rem) var(--lateral) clamp(3rem, 8vh, 5rem); }
-.estante h2 { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
+.estante :is(h1, h2) { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
 .estante-intro { margin: .9rem 0 2.5rem; font-size: 1.25rem; color: #c4cad1; }
 .estante ul { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.25rem); align-items: end; }
 .estante li button { position: relative; display: flex; flex-direction: column; text-align: left; width: 100%; }
@@ -630,7 +630,7 @@
     display: flex; flex-wrap: wrap; align-items: baseline; align-content: space-evenly; column-gap: 2rem; row-gap: 1.1rem;
     padding-block: 1.25rem;
   }
-  .estante h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+  .estante :is(h1, h2) { font-size: clamp(2.5rem, 4vw, 4rem); }
   .estante-intro, .estante-nota, .estante > .estante-comprar { margin: 0; }
   .estante ul { flex: 0 0 100%; grid-template-columns: repeat(5, 1fr); align-items: start; }
   .estante img { width: min(100%, calc(var(--alto) / 1.5)); }
@@ -640,8 +640,11 @@
   .estante-frase { font-size: 1.1rem; }
   .estante-primera .estante-frase { font-size: 1rem; }
   .estante-nota { flex: 1 1 24rem; }
+  /* Como portada de la página Novelas empieza en lo alto, detrás de la barra fija */
+  .estante-portada { min-height: 100svh; padding-top: 5.75rem; }
 }
 @media (max-width: 899px) {
+  .estante-portada { padding-top: 6.5rem; }
   .estante ul { grid-template-columns: repeat(4, 1fr); }
   .estante-primera { grid-column: 1 / -1; }
   .estante-primera button { flex-direction: row !important; flex-wrap: wrap; column-gap: 1.75rem; align-content: center; }

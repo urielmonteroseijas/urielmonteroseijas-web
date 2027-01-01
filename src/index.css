@@ -360,3 +360,10 @@ footer.fixed .group\/prev > button:hover::before {
 footer.fixed .group\/next > button:hover svg {
   transform: translateX(3px);
 }
+/* Páginas completas (Novelas): una sección por pantalla bajo la barra fija. Ver usePaginasCompletas. */
+.pagina { scroll-margin-top: 4.5rem; }
+@media (min-width: 1024px) and (min-height: 600px) {
+  html.paginas { scroll-snap-type: y mandatory; }
+  html.paginas .pagina { scroll-snap-align: start; scroll-snap-stop: always; }
+  html.paginas .pagina-pie { scroll-snap-align: end; }
+}

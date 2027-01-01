@@ -1,23 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Carta from '../components/Carta';
+import Estante, { EMPIEZA_POR } from '../components/Estante';
 import EscenaApertura from '../components/EscenaApertura';
 import SectionRailNav, { type RailSection } from '../components/SectionRailNav';
 import ContactModal from '../components/ContactModal';
 import ContentReaderModal from '../components/reader/ContentReaderModal';
-import { allNovelas } from '../data/novelas';
 import { ACTIVE_SOCIAL_PROFILES, CONTACT_EMAIL, SITE_NAME } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReaderPieceParam } from '../hooks/useReaderPieceParam';
 import './portada.css';
 
-const EMPIEZA_POR = 'la-sota-de-corazones';
-/** Cada título habla con la voz de su novela. */
-const VOZ_TITULO: Record<string, string> = {
-  'la-pequena-fenicia': 'titulo-guion',
-  'siete-noches-en-el-castillo': 'titulo-psico',
-  'la-bestia': 'titulo-bestia',
-};
 const DIARIO = '—Me han seguido. Ordene regresar a las tropas, no saben el peligro al que se enfrentan. Están aquí.';
 
 const PORTADA_SECTIONS: RailSection[] = [
@@ -122,10 +115,6 @@ export default function Portada() {
   const { activePiece, openPiece, switchPiece, closePiece } = useReaderPieceParam();
   const [contactOpen, setContactOpen] = useState(false);
 
-  const novelas = [...allNovelas].sort(
-    (a, b) => Number(b.slug === EMPIEZA_POR) - Number(a.slug === EMPIEZA_POR),
-  );
-
   return (
     <div className="portada">
       <SectionRailNav sections={PORTADA_SECTIONS} />
@@ -164,40 +153,12 @@ export default function Portada() {
         </div>
       </section>
 
-      <section id="portada-novelas" className="estante" aria-labelledby="estante-titulo">
-        <h2 id="estante-titulo">Las novelas</h2>
-        <p className="estante-intro">Las primeras páginas de todas se leen gratis aquí mismo.</p>
-        <ul>
-          {novelas.map((novela) => (
-            <li key={novela.slug} className={novela.slug === EMPIEZA_POR ? 'estante-primera' : undefined}>
-              <button type="button" onClick={() => openPiece(novela.slug)}>
-                <img src={novela.portada_url} alt="" loading="lazy" />
-                <span className={`estante-nombre ${VOZ_TITULO[novela.slug] ?? 'titulo-canalla'}`}>
-                  <span>{novela.titulo}</span>
-                </span>
-                {novela.estado !== 'publicada' && <span className="estante-piloto">Piloto abierto</span>}
-                <span className="estante-frase">
-                  {novela.slug === EMPIEZA_POR
-                    ? 'Empieza por esta. Se entiende sin haber leído ninguna otra.'
-                    : novela.frase_gancho.charAt(0) + (novela.frase_gancho === novela.frase_gancho.toUpperCase()
-                      ? novela.frase_gancho.slice(1).toLowerCase()
-                      : novela.frase_gancho.slice(1))}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="estante-nota">
-          <span className="voz-canalla">Cuatro novelas</span> terminadas porque nos encerraron en pandemia y un piloto
-          lanzado en modo{' '}
-          <button type="button" onClick={() => openPiece('el-metodo-showrunner')}>
-            ShowRunner
-          </button>
-          : lo publico gratis en Internet y, si gusta y me dan dinero, lo termino…{' '}
-          <span className="voz-psico">o no.</span>
-        </p>
-        <Link to="/novelas" className="estante-comprar">Ver sinopsis y dónde comprarlas</Link>
-      </section>
+      <Estante
+        id="portada-novelas"
+        onElegir={openPiece}
+        onShowRunner={() => openPiece('el-metodo-showrunner')}
+        accion={<Link to="/novelas" className="estante-comprar">Ver sinopsis y dónde comprarlas</Link>}
+      />
 
       <section id="portada-firma" className="firma" aria-labelledby="firma-titulo">
         <img src="/images/autor.webp" alt="Retrato ilustrado de Uriel Montero Seijas con camisa de flores" loading="lazy" width={768} height={1344} />

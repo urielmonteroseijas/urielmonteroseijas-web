@@ -12,6 +12,12 @@ import { useReaderPieceParam } from '../hooks/useReaderPieceParam';
 import './portada.css';
 
 const EMPIEZA_POR = 'la-sota-de-corazones';
+/** Cada título habla con la voz de su novela. */
+const VOZ_TITULO: Record<string, string> = {
+  'la-pequena-fenicia': 'titulo-guion',
+  'siete-noches-en-el-castillo': 'titulo-psico',
+  'la-bestia': 'titulo-bestia',
+};
 const DIARIO = '—Me han seguido. Ordene regresar a las tropas, no saben el peligro al que se enfrentan. Están aquí.';
 
 const PORTADA_SECTIONS: RailSection[] = [
@@ -166,10 +172,10 @@ export default function Portada() {
             <li key={novela.slug} className={novela.slug === EMPIEZA_POR ? 'estante-primera' : undefined}>
               <button type="button" onClick={() => openPiece(novela.slug)}>
                 <img src={novela.portada_url} alt="" loading="lazy" />
-                <span className="estante-nombre">
-                  {novela.titulo}
-                  {novela.estado !== 'publicada' && ' (piloto abierto)'}
+                <span className={`estante-nombre ${VOZ_TITULO[novela.slug] ?? 'titulo-canalla'}`}>
+                  <span>{novela.titulo}</span>
                 </span>
+                {novela.estado !== 'publicada' && <span className="estante-piloto">Piloto abierto</span>}
                 <span className="estante-frase">
                   {novela.slug === EMPIEZA_POR
                     ? 'Empieza por esta. Se entiende sin haber leído ninguna otra.'
@@ -182,13 +188,15 @@ export default function Portada() {
           ))}
         </ul>
         <p className="estante-nota">
-          Cuatro novelas terminadas porque nos encerraron en pandemia y un piloto lanzado en modo{' '}
+          <span className="voz-canalla">Cuatro novelas</span> terminadas porque nos encerraron en pandemia y un piloto
+          lanzado en modo{' '}
           <button type="button" onClick={() => openPiece('el-metodo-showrunner')}>
             ShowRunner
           </button>
-          : lo publico gratis en Internet y, si gusta y me dan dinero, lo termino… o no.
+          : lo publico gratis en Internet y, si gusta y me dan dinero, lo termino…{' '}
+          <span className="voz-psico">o no.</span>
         </p>
-        <Link to="/novelas">Ver sinopsis y dónde comprarlas</Link>
+        <Link to="/novelas" className="estante-comprar">Ver sinopsis y dónde comprarlas</Link>
       </section>
 
       <section id="portada-firma" className="firma" aria-labelledby="firma-titulo">

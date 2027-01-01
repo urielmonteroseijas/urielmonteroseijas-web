@@ -554,22 +554,39 @@
 .reflexivo button:hover { background-size: 100% 82%; }
 
 /* 5. Novelas */
-.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(6rem, 13vh, 8.5rem) var(--lateral) clamp(4rem, 11vh, 8rem); }
+.estante { background: #0b0d12; color: #f1f3f5; padding: clamp(2.5rem, 6vh, 4rem) var(--lateral) clamp(3rem, 8vh, 5rem); }
 .estante h2 { font: 400 clamp(2.5rem, 4.8vw, 4.6rem)/1 var(--pulp); color: var(--sol); }
 .estante-intro { margin: .9rem 0 2.5rem; font-size: 1.25rem; color: #c4cad1; }
 .estante ul { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.25rem); align-items: end; }
-.estante li button { display: flex; flex-direction: column; text-align: left; width: 100%; }
+.estante li button { position: relative; display: flex; flex-direction: column; text-align: left; width: 100%; }
 .estante img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; transition: transform .25s; }
 .estante li button:hover img { transform: translateY(-8px); }
 .estante-nombre { margin-top: 1rem; min-height: 2.4em; font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
 .estante-frase { margin-top: .4rem; font-size: 1.0625rem; line-height: 1.35; color: #c4cad1; min-height: 6.8em; }
-.estante > a { display: inline-flex; align-items: center; margin-top: 1.25rem; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .3em; }
-.estante-nota { margin-top: 2rem; max-width: 56ch; font-size: 1.0625rem; line-height: 1.5; color: #b8c0c8; }
+/* Las voces de cada título; el color y la letra salen de su género */
+.estante .titulo-canalla { font: 400 1.3rem/1.15 var(--pulp); color: var(--sol); }
+.estante .titulo-guion { font: 700 1.25rem/1.15 var(--guion); color: #8fd8e8; }
+.estante .titulo-psico { font: italic 800 1.45rem/1.1 'Bodoni Moda', serif; color: var(--coral); }
+.estante .titulo-bestia { font: 700 1.5rem/1.1 'Oswald', sans-serif; color: #ef3346; text-transform: uppercase; letter-spacing: .03em; }
+.estante-frase { font-style: italic; font-weight: 300; color: #e6eaee; }
+.estante-primera .estante-frase { font: 700 1rem/1.35 var(--guion); color: #fff; }
+.estante-piloto {
+  position: absolute; top: -.7rem; left: -.5rem; padding: .3rem .6rem; transform: rotate(-5deg);
+  background: #8fd8e8; color: #0b0d12; font: 700 .95rem/1.1 var(--guion); box-shadow: 0 3px 10px rgb(0 0 0 / .6);
+}
+.estante > .estante-comprar {
+  display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .5rem 1.3rem; transform: rotate(-1.5deg);
+  background: #b3261e; color: #fff; font: 400 1.25rem/1.2 var(--pulp); transition: transform .2s;
+}
+.estante > .estante-comprar:hover { transform: rotate(1.5deg) scale(1.04); }
+.estante-nota { margin-top: 2rem; max-width: 62ch; font: 400 1rem/1.45 var(--guion); color: #d3d9df; }
+.estante-nota .voz-canalla { font-size: 1.15em; }
+.estante-nota .voz-psico { font-size: 1.25em; filter: none; }
 .estante-nota button {
   min-height: 0 !important;
   padding: 0;
-  color: var(--sol);
-  font-weight: 500;
+  color: var(--coral);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -598,7 +615,33 @@
 .pie-redes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .pie a { display: inline-flex; align-items: center; color: #fff; text-decoration: underline; text-underline-offset: .3em; }
 
-@media (max-width: 1100px) {
+/* Con ancho de sobra, cada punto ocupa justo una pantalla bajo la barra fija y su contenido se adapta al alto de la ventana */
+@media (min-width: 900px) {
+  .canalla, .psico, .reflexivo, .estante { min-height: calc(100vh - 4.5rem); min-height: calc(100svh - 4.5rem); }
+  .canalla { padding-block: 1.5rem; }
+  .canalla h2 { font-size: clamp(2.4rem, min(5.1vw, 9.5svh), 5.4rem); }
+  .canalla p { margin: clamp(1rem, 3svh, 1.75rem) 0 clamp(1.25rem, 3.5svh, 2rem); }
+  .canalla img { width: min(100%, 380px, calc((100svh - 11.5rem) / 1.5)); }
+  .psico { padding-block: 2rem; }
+  .reflexivo { padding-block: 2rem; display: flex; flex-direction: column; justify-content: center; }
+  .reflexivo > div { width: 100%; }
+  .estante {
+    --alto: max(11rem, calc(100svh - 28.25rem));
+    display: flex; flex-wrap: wrap; align-items: baseline; align-content: space-evenly; column-gap: 2rem; row-gap: 1.1rem;
+    padding-block: 1.25rem;
+  }
+  .estante h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+  .estante-intro, .estante-nota, .estante > .estante-comprar { margin: 0; }
+  .estante ul { flex: 0 0 100%; grid-template-columns: repeat(5, 1fr); align-items: start; }
+  .estante img { width: min(100%, calc(var(--alto) / 1.5)); }
+  .estante-nombre { margin-top: .7rem; min-height: 3.2rem; }
+  .estante-frase { margin-top: .3rem; }
+  .estante-frase { min-height: 0; }
+  .estante-frase { font-size: 1.1rem; }
+  .estante-primera .estante-frase { font-size: 1rem; }
+  .estante-nota { flex: 1 1 24rem; }
+}
+@media (max-width: 899px) {
   .estante ul { grid-template-columns: repeat(4, 1fr); }
   .estante-primera { grid-column: 1 / -1; }
   .estante-primera button { flex-direction: row !important; flex-wrap: wrap; column-gap: 1.75rem; align-content: center; }
@@ -611,6 +654,7 @@
   .canalla, .firma { grid-template-columns: minmax(0, 1fr); }
   .canalla img { width: 62%; }
   .estante ul { grid-template-columns: repeat(2, 1fr); }
+  .estante-primera .estante-nombre { font-size: 1.5rem; }
   .firma > div { order: -1; padding: 0; }
   .firma > img { width: 68%; height: 20rem; }
   .tabla { height: 10.5rem; right: 1.75rem; }

@@ -95,13 +95,3 @@ Por eso formularía la paradoja con una condición:
 > Cuando un grupo acepta que alguien juzgue a los demás con una exigencia que no aplica a sí mismo, quien incumple puede acabar imponiendo las condiciones para pedirle cuentas.
 
 El desenlace más inquietante sería que los demás, además de hacer el trabajo que esa persona deja pendiente, tuvieran que demostrar continuamente que merecen hacerlo.
-
-## Notas para la siguiente revisión
-
-- **Tesis central:** el perjuicio puede multiplicarse cuando quien lo causa logra imponer un juicio desigual sobre la conducta ajena.
-- **Mecanismo:** perjudicar → vigilar y señalar → seleccionar el relato → conseguir que el grupo acepte ese juicio.
-- **Consecuencia por explorar:** aumento del coste de contribuir y posible retirada, silencio o conducta defensiva de quienes asumen responsabilidades.
-- **Estado:** hipótesis ensayística. Los ejemplos numéricos son ilustrativos. Las aplicaciones a instituciones requieren casos documentados y comparación con explicaciones alternativas.
-- **Preguntas abiertas:** ¿hace falta un incumplimiento inicial para que exista el mecanismo? ¿Qué obtiene el público al aceptar ese juicio? ¿Cuándo el grupo lo corrige? ¿Qué observación nos obligaría a descartar esta explicación?
-- **Relación con las secciones:** Mind permite examinar la selección y la interpretación de los hechos; Soc permite desarrollar las consecuencias del criterio que adopta el grupo.
-

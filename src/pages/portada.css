@@ -598,12 +598,20 @@
 .pie-redes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .pie a { display: inline-flex; align-items: center; color: #fff; text-decoration: underline; text-underline-offset: .3em; }
 
-/* Con ancho de sobra, la estantería entera cabe en una pantalla: las portadas miden lo que deja el alto de la ventana */
+/* Con ancho de sobra, cada punto ocupa justo una pantalla bajo la barra fija y su contenido se adapta al alto de la ventana */
 @media (min-width: 900px) {
+  .canalla, .psico, .reflexivo, .estante { min-height: calc(100vh - 4.5rem); min-height: calc(100svh - 4.5rem); }
+  .canalla { padding-block: 1.5rem; }
+  .canalla h2 { font-size: clamp(2.4rem, min(5.1vw, 9.5svh), 5.4rem); }
+  .canalla p { margin: clamp(1rem, 3svh, 1.75rem) 0 clamp(1.25rem, 3.5svh, 2rem); }
+  .canalla img { width: min(100%, 380px, calc((100svh - 11.5rem) / 1.5)); }
+  .psico { padding-block: 2rem; }
+  .reflexivo { padding-block: 2rem; display: flex; flex-direction: column; justify-content: center; }
+  .reflexivo > div { width: 100%; }
   .estante {
     --alto: max(11rem, calc(100svh - 27.75rem));
     display: flex; flex-wrap: wrap; align-items: baseline; align-content: space-evenly; column-gap: 2rem; row-gap: 1.1rem;
-    min-height: calc(100vh - 4.5rem); min-height: calc(100svh - 4.5rem); padding-block: 1.25rem;
+    padding-block: 1.25rem;
   }
   .estante h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
   .estante-intro, .estante-nota, .estante > a { margin: 0; }

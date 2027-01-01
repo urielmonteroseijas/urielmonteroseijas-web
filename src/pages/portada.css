@@ -366,6 +366,14 @@
   transform: translateY(2px);
 }
 
+.mesa-aviso {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #ffe7a1;
+  text-shadow: 0 1px 4px #000, 0 0 12px rgb(0 0 0 / 0.9);
+}
 .mesa-riel {
   width: 100%;
   max-width: 56rem;

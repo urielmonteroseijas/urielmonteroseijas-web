@@ -204,14 +204,16 @@ function FeniciaEndInteractive({
         </p>
 
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={handleBackMoney}
-            className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all"
-          >
-            Meter dinero para que la termine
-            <ArrowRight size={14} />
-          </button>
+          {SHOWRUNNER_STRIPE_URL && (
+            <button
+              type="button"
+              onClick={handleBackMoney}
+              className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all"
+            >
+              Meter dinero para que la termine
+              <ArrowRight size={14} />
+            </button>
+          )}
           <button
             type="button"
             onClick={handleVoteFree}

@@ -1206,6 +1206,24 @@ const ALL_PIECES: ReaderPiece[] = [
   DELIRIO_DETECTIVE_PIECE,
 ];
 
+type VisualSlides = NonNullable<ReaderPiece['visualTour']>['slides'];
+type VisualSlide<K> = Extract<VisualSlides[number], { kind: K }>;
+const slideLumiere = <K extends VisualSlides[number]['kind']>(kind: K) =>
+  EL_MOMENTO_LUMIERE_PIECE.visualTour!.slides.find((s): s is VisualSlide<K> => s.kind === kind)!;
+
+/** Textos, vídeos y fotogramas del Piloto #01, compartidos con el lector de Mil vueltas. */
+export const PROCESO_LUMIERE = {
+  tesis: EL_MOMENTO_LUMIERE_PIECE.visualTour!.slides.flatMap((s) =>
+    s.kind === 'milvueltas-scene' && s.scene.kind === 'statement' ? [s.scene.text] : [],
+  ),
+  contraste: EL_MOMENTO_LUMIERE_PIECE.visualTour!.slides.flatMap((s) =>
+    s.kind === 'milvueltas-scene' && s.scene.kind === 'compare' ? s.scene.columns : [],
+  ),
+  video: slideLumiere('video-showcase'),
+  tracks: slideLumiere('video-showcase').tracks,
+  items: slideLumiere('before-after-gallery').items,
+};
+
 const PIECE_BY_ID = new Map<string, ReaderPiece>(ALL_PIECES.map((piece) => [piece.id, piece]));
 
 export function getReaderPiece(id: string | null | undefined): ReaderPiece | null {
